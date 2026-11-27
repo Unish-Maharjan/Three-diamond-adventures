@@ -1,0 +1,63 @@
+import SectionHeading from "@/components/ui/SectionHeading";
+import TrekCard, { type TrekCardProps } from "@/components/ui/TrekCard";
+import MobileDragCarousel from "@/components/home/MobileDragCarousel";
+
+const treks: TrekCardProps[] = [
+  {
+    title: "Poon Hill Sunrise",
+    description:
+      "Golden dawn views over Annapurna and Dhaulagiri through rhododendron forests.",
+    image: "/home/countries/nepal.jpg",
+    elevation: "3210m",
+    duration: "5 Days",
+    href: "/treks/fast-track",
+  },
+  {
+    title: "Mardi Himal Ridge",
+    description:
+      "Quiet alpine ridge trail leading directly beneath towering Machapuchare.",
+    image: "/home/product/product-1.jpg",
+    elevation: "4500m",
+    duration: "6 Days",
+    href: "/treks/fast-track",
+  },
+  {
+    title: "Langtang Valley",
+    description:
+      "Glacial valley close to Kathmandu rich in Tamang culture and mountain vistas.",
+    image: "/about/ourstory/story-2.jfif",
+    elevation: "4984m",
+    duration: "8 Days",
+    href: "/treks/base-camp",
+  },
+  {
+    title: "Pikey Peak",
+    description:
+      "Lower Solukhumbu ridge famed for sweeping sunrise panoramas of Mt. Everest.",
+    image: "/about/ourstory/story-3.jfif",
+    elevation: "4065m",
+    duration: "7 Days",
+    href: "/treks/peak-climbing",
+  },
+];
+
+export default function Begineer() {
+  return (
+    <section
+      aria-labelledby="beginner-treks-heading"
+      className="mx-auto max-w-[1920px] bg-white px-[5%] py-16 sm:py-20 md:py-24"
+    >
+      <SectionHeading
+        id="beginner-treks-heading"
+        title="Treks For Beginners"
+        subtitle="Gentle altitudes, welcoming villages, and panoramic Himalayan views ideal for first-time trekkers."
+      />
+
+      <MobileDragCarousel className="sm:grid-cols-2 lg:grid-cols-4">
+        {treks.map((trek) => (
+          <TrekCard key={trek.title} {...trek} />
+        ))}
+      </MobileDragCarousel>
+    </section>
+  );
+}

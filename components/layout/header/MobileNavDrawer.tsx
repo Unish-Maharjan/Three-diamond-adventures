@@ -1,0 +1,130 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { aboutNavLinks, leftNavGroups, rightNavLinks } from "./navData";
+
+interface MobileNavDrawerProps {
+  isOpen: boolean;
+  pathname: string;
+  onClose: () => void;
+}
+
+export default function MobileNavDrawer({
+  isOpen,
+  pathname,
+  onClose,
+}: MobileNavDrawerProps) {
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
+  const aboutExpanded = expandedGroup === "About";
+
+  return (
+    <div
+      id="mobile-navigation"
+      className={`overflow-hidden border-t border-white/10 bg-primary transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
+        isOpen
+          ? "max-h-[80svh] overflow-y-auto opacity-100"
+          : "pointer-events-none max-h-0 opacity-0"
+      }`}
+    >
+      <nav
+        aria-label="Mobile navigation"
+        className="flex flex-col gap-1 px-[5%] py-5"
+      >
+        {leftNavGroups.map((group) => {
+          const expanded = expandedGroup === group.label;
+          return (
+            <div key={group.label} className="border-b border-white/10 pb-1">
+              <button
+                type="button"
+                onClick={() =>
+                  setExpandedGroup((prev) =>
+                    prev === group.label ? null : group.label,
+                  )
+                }
+                aria-expanded={expanded}
+                className="flex w-full items-center justify-between px-2 py-2.5 text-sm font-semibold uppercase tracking-wider text-white/95"
+              >
+                <span>{group.label}</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    expanded ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {expanded && (
+                <div className="mb-2 flex flex-col gap-1 pl-4">
+                  {group.categories.map((category) => (
+                    <Link
+                      key={category.name}
+                      href={category.href}
+                      onClick={onClose}
+                      className="rounded-md px-2 py-1.5 text-xs font-medium uppercase tracking-wide text-white/80 hover:text-[#e9d33b]"
+                    >
+                      {category.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+
+        <div className="border-b border-white/10 pb-1">
+          <button
+            type="button"
+            onClick={() =>
+              setExpandedGroup((prev) => (prev === "About" ? null : "About"))
+            }
+            aria-expanded={aboutExpanded}
+            className="flex w-full items-center justify-between px-2 py-2.5 text-sm font-semibold uppercase tracking-wider text-white/95"
+          >
+            <span>About</span>
+            <ChevronDown
+              aria-hidden="true"
+              className={`h-4 w-4 transition-transform duration-200 ${
+                aboutExpanded ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+          {aboutExpanded && (
+            <div className="mb-2 flex flex-col gap-1 pl-4">
+              {aboutNavLinks.map(({ label, href }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={pathname === href ? "page" : undefined}
+                  onClick={onClose}
+                  className={`rounded-md px-2 py-1.5 text-xs font-medium uppercase tracking-wide transition-colors hover:text-[#e9d33b] ${
+                    pathname === href ? "text-[#e9d33b]" : "text-white/80"
+                  }`}
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {rightNavLinks.map(({ label, href }) => {
+          const active = pathname === href;
+          return (
+            <Link
+              key={label}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              onClick={onClose}
+              className={`rounded-md px-2 py-2.5 text-sm font-semibold uppercase tracking-wider transition-colors hover:bg-white/10 ${
+                active ? "text-[#e9d33b]" : "text-white/95"
+              }`}
+            >
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
