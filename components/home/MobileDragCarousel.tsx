@@ -94,7 +94,6 @@ export default function MobileDragCarousel({
         onPointerLeave={() => {
           dragRef.current = null;
         }}
-        style={{ cursor: "grab" }}
       >
         {items.map((item, index) => (
           <div key={index} className="w-full shrink-0 snap-center sm:w-auto sm:shrink sm:snap-start">

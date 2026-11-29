@@ -8,11 +8,16 @@ import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function ScrollTriggerSync() {
-  useLenis(() => {
-    ScrollTrigger.update();
-  });
+// Kept outside the component so the object is never recreated
+const options = {
+  autoRaf: false, // GSAP drives the animation loop
+  lerp: 0.1, // higher = snappier, lower = floatier
+  anchors: true,
+  stopInertiaOnNavigate: true,
+};
 
+function ScrollTriggerSync() {
+  useLenis(() => ScrollTrigger.update());
   return null;
 }
 
@@ -20,32 +25,23 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<LenisRef>(null);
 
   useEffect(() => {
-    function update(time: number) {
-      lenisRef.current?.lenis?.raf(time * 1000);
-    }
+    // Stops jumps when the mobile address bar shows or hides
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
-    gsap.ticker.add(update);
+    const update = (time: number) => lenisRef.current?.lenis?.raf(time * 1000);
+
+    // Third argument: update scroll BEFORE other animations in each frame
+    gsap.ticker.add(update, false, true);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
       gsap.ticker.remove(update);
+      gsap.ticker.lagSmoothing(500, 33); // GSAP default
     };
   }, []);
 
   return (
-    <ReactLenis
-      ref={lenisRef}
-      root
-      options={{
-        autoRaf: false,
-        lerp: 0.065,
-        smoothWheel: true,
-        wheelMultiplier: 0.9,
-        touchMultiplier: 1.1,
-        anchors: true,
-        stopInertiaOnNavigate: true,
-      }}
-    >
+    <ReactLenis ref={lenisRef} root options={options}>
       <ScrollTriggerSync />
       {children}
     </ReactLenis>
