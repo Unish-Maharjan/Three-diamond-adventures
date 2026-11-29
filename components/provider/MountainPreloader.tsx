@@ -346,6 +346,7 @@ export default function MountainPreloader() {
                 className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center whitespace-nowrap"
               >
                 <Button
+                  href="/"
                   variant="primary-inverse"
                   size="sm"
                   onClick={handleEnter}

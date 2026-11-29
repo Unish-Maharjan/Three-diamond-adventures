@@ -30,7 +30,7 @@ export default function ContactSection() {
   return (
     <section
       aria-label="Contact Three Diamond Adventures"
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden pt-20 pb-5 sm:pt-24 sm:pb-6 lg:h-screen"
+      className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden pt-20 pb-8 sm:pt-24 sm:pb-10 lg:min-h-screen"
     >
       {/* Full-Bleed Background Image */}
       <div aria-hidden="true" className="absolute inset-0 z-0">
@@ -45,7 +45,7 @@ export default function ContactSection() {
       </div>
 
       {/* Main Split Content */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] -mt-3 px-[5%] py-4">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-[5%] py-4">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Intro + Direct Contact Info */}
           <div className="lg:col-span-6">
@@ -87,7 +87,7 @@ export default function ContactSection() {
                   href="tel:+9779860107268"
                   className="transition-colors hover:text-white"
                 >
-                  +977 986-0107268
+                  +977 9865539323
                 </a>
               </li>
             </ul>

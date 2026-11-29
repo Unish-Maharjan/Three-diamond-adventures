@@ -174,7 +174,7 @@ export default function Hero() {
                 {slide.description}
               </p>
               <div className="slide-fade mt-10">
-                <Button href="#featured-trips-heading">Explore Treks</Button>
+                <Button href="/trekking">Explore Treks</Button>
               </div>
             </div>
           </div>

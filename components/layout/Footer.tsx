@@ -67,7 +67,7 @@ export default function Footer() {
   return (
     <footer className="relative isolate flex flex-col justify-between overflow-hidden bg-white text-slate-800 md:min-h-svh">
       {/* Top Content Area */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-12 pb-8 sm:px-8 sm:pt-16 sm:pb-10 lg:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-[1920px] px-5 pt-12 pb-8 sm:px-[5%] sm:pt-16 sm:pb-10">
         <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-12 md:gap-8">
           {/* Brand Column */}
           <div className="md:col-span-5">
@@ -188,7 +188,7 @@ export default function Footer() {
         />
 
         {/* Bottom Utility Bar */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/20 px-5 pt-5 pb-6 text-center font-sans text-xs font-medium text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] sm:flex-row sm:px-8 sm:text-left sm:text-sm lg:px-10">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1920px] flex-col items-center justify-between gap-3 border-t border-white/20 px-5 pt-5 pb-6 text-center font-sans text-xs font-medium text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] sm:flex-row sm:px-[5%] sm:text-left sm:text-sm">
           <p>© 2026 Three Diamond Adventures. All rights reserved.</p>
 
           <a
