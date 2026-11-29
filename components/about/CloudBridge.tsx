@@ -6,65 +6,64 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+// move = where the cloud goes on scroll, drift = gentle floating in px
+const clouds = [
+  {
+    id: "cloud-left",
+    src: "/about/cloud6.webp",
+    box: "-left-[18%] bottom-6 w-[72%] sm:-left-[14%] sm:bottom-8 sm:w-[60%] lg:w-[52%]",
+    image: "brightness-125",
+    move: { xPercent: -20, yPercent: -6 },
+    drift: 35,
+    seconds: 8,
+  },
+  {
+    id: "cloud-right",
+    src: "/about/cloud6.webp",
+    box: "-right-[18%] bottom-6 w-[72%] sm:-right-[14%] sm:bottom-8 sm:w-[60%] lg:w-[52%]",
+    image: "-scale-x-100 brightness-125",
+    move: { xPercent: 20, yPercent: -6 },
+    drift: -35,
+    seconds: 10,
+  },
+  {
+    id: "cloud-center",
+    src: "/about/cloud-bridge.webp",
+    box: "left-[12%] bottom-0 w-[76%] sm:left-[18%] sm:w-[64%] lg:left-[22%] lg:w-[56%]",
+    image: "brightness-110",
+    move: { scale: 1.2, yPercent: -8 },
+    drift: 20,
+    seconds: 6,
+  },
+];
 
 export default function CloudBridge() {
   const bridgeRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
+      const mm = gsap.matchMedia(bridgeRef);
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          ".cloud-side-left",
-          { yPercent: 6, xPercent: -2 },
-          {
-            yPercent: -6,
-            xPercent: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: bridgeRef.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          },
-        );
+        // On scroll: side clouds part like a curtain, center cloud swells
+        const scroll = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: bridgeRef.current, start: 0, end: "bottom top", scrub: 1 },
+        });
 
-        gsap.fromTo(
-          ".cloud-side-right",
-          { yPercent: 6, xPercent: 2 },
-          {
-            yPercent: -6,
-            xPercent: -1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: bridgeRef.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          },
-        );
+        clouds.forEach(({ id, move, drift, seconds }) => {
+          scroll.fromTo(`.${id}`, { yPercent: 6 }, { ...move, transformOrigin: "bottom" }, 0);
 
-        gsap.fromTo(
-          ".cloud-center-low",
-          { yPercent: 8 },
-          {
-            yPercent: -4,
-            ease: "none",
-            scrollTrigger: {
-              trigger: bridgeRef.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          },
-        );
+          // Always floating
+          gsap.fromTo(
+            `.${id} > div`,
+            { x: -drift },
+            { x: drift, duration: seconds, ease: "sine.inOut", repeat: -1, yoyo: true },
+          );
+        });
       });
-
-      return () => mm.revert();
     },
     { scope: bridgeRef },
   );
@@ -73,48 +72,23 @@ export default function CloudBridge() {
     <div
       ref={bridgeRef}
       aria-hidden="true"
-      className="pointer-events-none relative z-20 -mt-46 h-[290px] w-full select-none 
-      sm:-mt-58 sm:h-[350px] md:-mt-70 md:h-[410px] lg:-mt-[240px] lg:h-[450px]"
+      className="pointer-events-none relative z-20 -mt-46 h-72 w-full select-none overflow-x-clip sm:-mt-58 sm:h-88 md:-mt-70 md:h-102 lg:-mt-60 lg:h-112"
     >
-      {/* Tall masked wrapper contains full cloud puffs so tops stay crisp while bottoms dissolve to 0% alpha */}
-      <div className="relative h-full w-full 
-      [mask-image:linear-gradient(to_bottom,black_0%,black_68%,transparent_98%)]
-       [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_68%,transparent_98%)]">
-        {/* Left billowing cloud bank framing the mountain valley */}
-        <div className="cloud-side-left absolute -left-[18%] bottom-6 aspect-[16/9] w-[72%] -rotate-2 sm:-left-[14%] sm:bottom-8 sm:w-[60%] lg:w-[52%] will-change-transform">
-          <Image
-            src="/about/cloud6.webp"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 52vw, 72vw"
-            className="object-contain object-bottom saturate-0 brightness-125"
-          />
-        </div>
-
-        {/* Right billowing cloud bank mirrored to frame the valley symmetrically */}
-        <div className="cloud-side-right absolute -right-[18%] bottom-6 aspect-[16/9] w-[72%] rotate-2 sm:-right-[14%] sm:bottom-8 sm:w-[60%] lg:w-[52%] will-change-transform">
-          <Image
-            src="/about/cloud6.webp"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 52vw, 72vw"
-            className="scale-x-[-1] object-contain object-bottom saturate-0 brightness-125"
-          />
-        </div>
-
-        {/* Low central mist connecting both banks below the Hero headline */}
-        <div className="cloud-center-low absolute left-1/2 bottom-0 aspect-[16/9] w-[76%] -translate-x-1/2 sm:w-[64%] lg:w-[56%] will-change-transform">
-          <Image
-            src="/about/cloud-bridge.webp"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 56vw, 76vw"
-            className="object-contain object-bottom saturate-0 brightness-110"
-          />
-        </div>
+      <div className="relative h-full w-full [mask-image:linear-gradient(to_bottom,black_65%,transparent_98%)]">
+        {clouds.map(({ id, src, box, image }) => (
+          <div key={id} className={`${id} absolute aspect-video will-change-transform ${box}`}>
+            <div className="relative h-full w-full">
+              <Image
+                src={src}
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 1024px) 56vw, 76vw"
+                className={`object-contain object-bottom saturate-0 blur-[1px] ${image}`}
+              />
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

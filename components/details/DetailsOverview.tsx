@@ -40,7 +40,7 @@ export default function DetailsOverview() {
           return (
             <div
               key={fact.label}
-              className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 transition-colors hover:border-slate-400/80"
+              className=" border border-slate-200/80 bg-slate-50/70 p-4 transition-colors hover:border-slate-400/80"
             >
               <Icon aria-hidden="true" className="h-4 w-4 text-[#C6A76B]" />
               <p className="mt-2.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -71,7 +71,7 @@ export default function DetailsOverview() {
       </div>
 
       {/* Highlights */}
-      <div className="mt-8 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6">
+      <div className="mt-8 -2xl border border-slate-200/80 bg-slate-50/60 p-6">
         <h3 className="font-oswald text-xl font-bold uppercase tracking-tight text-primary">
           Trip Highlights
         </h3>
@@ -81,7 +81,7 @@ export default function DetailsOverview() {
               key={item}
               className="flex items-start gap-2.5 font-sans text-sm leading-relaxed text-slate-700"
             >
-              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center -full bg-primary/10 text-primary">
                 <Check aria-hidden="true" className="h-3 w-3 text-[#C6A76B]" />
               </span>
               <span>{item}</span>
@@ -95,7 +95,7 @@ export default function DetailsOverview() {
         {GALLERY_IMAGES.map((img) => (
           <div
             key={img.src}
-            className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100"
+            className="relative aspect-[4/3] overflow-hidden -2xl bg-slate-100"
           >
             <Image
               src={img.src}

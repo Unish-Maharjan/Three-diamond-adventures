@@ -147,8 +147,9 @@ export default function Trekkinggrid() {
 
   return (
     <section
+      id="explore-treks"
       aria-label="Explore Trekking Packages"
-      className="mx-auto max-w-[1920px] bg-white px-[5%] py-14 sm:py-18 md:py-24"
+      className="scroll-mt-20 mx-auto max-w-[1920px] bg-white px-[5%] py-14 sm:py-18 md:py-24"
     >
       <SectionHeading title="Explore Trekking Packages" />
 

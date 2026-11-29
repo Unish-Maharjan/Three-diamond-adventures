@@ -7,7 +7,7 @@ export default function DetailsInclusions() {
     <section id="included" className="scroll-mt-24">
       <DetailsSectionHeader eyebrow="" title="What's Included" />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+        <div className=" border border-slate-200/80 bg-white p-6 shadow-xs">
           <h1 className="font-inter text-xl font-bold uppercase tracking-tight text-primary">
             Included in Package
           </h1>
@@ -27,7 +27,7 @@ export default function DetailsInclusions() {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6">
+        <div className=" border border-slate-200/80 bg-slate-50/70 p-6">
           <h1 className="font-oswald text-xl uppercase tracking-tight text-primary">
             Not Included
           </h1>

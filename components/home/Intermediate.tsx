@@ -11,7 +11,7 @@ const treks: TrekCardProps[] = [
     elevation: "5364m",
     duration: "14 Days",
 
-    href: "/treks/base-camp",
+    href: "/trekking/everest-base-camp",
   },
   {
     title: "Annapurna Base Camp",
@@ -21,7 +21,7 @@ const treks: TrekCardProps[] = [
     elevation: "4130m",
     duration: "11 Days",
 
-    href: "/treks/base-camp",
+    href: "/trekking/annapurna-base-camp",
   },
   {
     title: "Manaslu Circuit",
@@ -31,7 +31,7 @@ const treks: TrekCardProps[] = [
     elevation: "5106m",
     duration: "14 Days",
 
-    href: "/treks/peak-climbing",
+    href: "/trekking/manaslu-circuit",
   },
   {
     title: "Gokyo Lakes & Renjo La",
@@ -41,7 +41,7 @@ const treks: TrekCardProps[] = [
     elevation: "5360m",
     duration: "15 Days",
 
-    href: "/treks/base-camp",
+    href: "/trekking/gokyo-lakes-renjo-la",
   },
 ];
 

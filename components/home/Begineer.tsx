@@ -10,7 +10,7 @@ const treks: TrekCardProps[] = [
     image: "/home/countries/nepal.jpg",
     elevation: "3210m",
     duration: "5 Days",
-    href: "/treks/fast-track",
+    href: "/trekking/poon-hill-sunrise",
   },
   {
     title: "Mardi Himal Ridge",
@@ -19,7 +19,7 @@ const treks: TrekCardProps[] = [
     image: "/home/product/product-1.jpg",
     elevation: "4500m",
     duration: "6 Days",
-    href: "/treks/fast-track",
+    href: "/trekking/mardi-himal-ridge",
   },
   {
     title: "Langtang Valley",
@@ -28,7 +28,7 @@ const treks: TrekCardProps[] = [
     image: "/about/ourstory/story-2.jfif",
     elevation: "4984m",
     duration: "8 Days",
-    href: "/treks/base-camp",
+    href: "/trekking/langtang-valley",
   },
   {
     title: "Pikey Peak",
@@ -37,7 +37,7 @@ const treks: TrekCardProps[] = [
     image: "/about/ourstory/story-3.jfif",
     elevation: "4065m",
     duration: "7 Days",
-    href: "/treks/peak-climbing",
+    href: "/trekking/pikey-peak",
   },
 ];
 

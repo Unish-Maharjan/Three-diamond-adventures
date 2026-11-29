@@ -11,28 +11,28 @@ import Button from "../ui/Button";
 
 const slides = [
   {
-    image: "/home/hero/manaslu.webp",
+    image: "/home/hero/hero.png",
     alt: "Snow-covered Himalayan peaks beneath a clear mountain sky",
     title: "Manaslu Circuit Trek",
     description:
       "Cross remote mountain villages, ancient trails, and dramatic Himalayan passes on a journey around the magnificent Manaslu.",
   },
   {
-    image: "/home/hero/abc.webp",
+    image: "/home/hero/hero-1.jpg",
     alt: "A trekker taking in the vast Himalayan mountain range",
     title: "Annapurna Base Camp Trek",
     description:
       "Follow the trail into the heart of the Annapurna range, surrounded by towering peaks and unforgettable mountain scenery.",
   },
   {
-    image: "/home/hero/bbc.jpg",
+    image: "/home/hero/hero-2.jpg",
     alt: "A dramatic Himalayan summit rising above the trail",
     title: "Everest Base Camp Trek",
     description:
       "Journey through Sherpa villages, legendary trails, and breathtaking high-altitude landscapes toward the foot of the world's highest mountain.",
   },
   {
-    image: "/home/hero/hero-background.png",
+    image: "/home/hero/hero-3.jpg",
     alt: "The Himalayan mountains along the Mardi Himal trekking trail",
     title: "Mardi Himal Trek",
     description:
@@ -141,11 +141,13 @@ export default function Hero() {
             {/* Dark shading: left side, then bottom */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-r from-slate-950/70 via-slate-950/35 to-transparent"
+              className="absolute inset-0 bg-linear-to-r from-slate-950/80
+               via-slate-950/25 to-transparent"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-t from-slate-950/60 to-transparent to-50%"
+              className="absolute inset-0 bg-linear-to-t from-slate-950/60 
+              to-transparent to-20%"
             />
 
             {/* Text */}
@@ -159,9 +161,9 @@ export default function Hero() {
                 <p className="mt-4 max-w-lg text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
                   {slide.description}
                 </p>
-               <Button href="#featured-trips-heading" className="mt-10">
-                Explore Treks
-               </Button>
+                <Button href="#featured-trips-heading" className="mt-10">
+                  Explore Treks
+                </Button>
               </div>
             </div>
           </SwiperSlide>

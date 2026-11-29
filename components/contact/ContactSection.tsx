@@ -95,7 +95,7 @@ export default function ContactSection() {
 
           {/* Right Column: Frosted Light Message Card */}
           <div className="lg:col-span-6 lg:pl-4">
-            <div className="rounded-2xl border border-white/60 bg-white/92 p-6 shadow-[0_24px_60px_rgba(1,22,46,0.38)] backdrop-blur-md sm:p-7 lg:p-8">
+            <div className="-2xl border border-white/60 bg-white/92 p-6 shadow-[0_24px_60px_rgba(1,22,46,0.38)] backdrop-blur-md sm:p-7 lg:p-8">
               {submitted ? (
                 <FormSuccessState
                   activeTab="general"

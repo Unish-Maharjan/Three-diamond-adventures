@@ -25,9 +25,9 @@ export default function TrekkingPackageCard({
   trek,
 }: TrekkingPackageCardProps) {
   return (
-    <article className="group/card flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white p-5 transition-colors duration-300 hover:border-slate-400/80">
+    <article className="group/card flex h-full flex-col overflow-hidden  border border-slate-200 bg-white p-5 transition-colors duration-300 hover:border-slate-400/80">
       {/* 4:3 Image + Location Badge */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-slate-900">
+      <div className="relative aspect-[4/3] w-full overflow-hidden  bg-slate-900">
         <Link
           href={trek.href}
           aria-label={`View ${trek.title}`}
@@ -42,7 +42,7 @@ export default function TrekkingPackageCard({
         />
 
         {/* Top-left location badge */}
-        <span className="pointer-events-none absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-md bg-white/95 px-2.5 py-1 font-sans text-[11px] font-medium text-primary backdrop-blur-xs">
+        <span className="pointer-events-none absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-1 font-sans text-[11px] font-medium text-primary backdrop-blur-xs">
           <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-[#C6A76B]" />
           <span>{trek.location}</span>
         </span>
@@ -50,14 +50,14 @@ export default function TrekkingPackageCard({
 
       {/* Card Content */}
       <div className="flex flex-1 flex-col pt-5">
-        <h3 className="font-oswald text-2xl font-bold uppercase leading-snug tracking-tight text-primary">
+        <h1 className="font-oswald text-2xl font-bold uppercase leading-snug tracking-tight text-primary">
           <Link
             href={trek.href}
             className="transition-colors hover:text-[#C6A76B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A76B]"
           >
             {trek.title}
           </Link>
-        </h3>
+        </h1>
 
         {/* Elevation & Duration Two-Column Metadata */}
         <dl className="mt-4 grid grid-cols-2 divide-x divide-slate-200 border-y border-slate-100 py-3">

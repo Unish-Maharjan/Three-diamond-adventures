@@ -22,6 +22,14 @@
   }
 }
 
+* {
+  scrollbar-width: none; 
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -38,6 +46,7 @@
   --font-lora: var(--font-lora), ui-sans-serif, system-ui, sans-serif;
   --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-oswald: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  --font-playfair: var(--font-playfair), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-lora), ui-serif, Georgia, Cambria, serif;

@@ -15,7 +15,7 @@ export default function DetailsSidebar({
     <aside className="lg:col-span-4">
       <div className="sticky top-24 space-y-6">
         {/* Trip Summary & Booking Card */}
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+        <div className="-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
           <div className="flex items-baseline justify-between border-b border-slate-100 pb-4">
             <div>
               <span className="font-sans text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -30,7 +30,7 @@ export default function DetailsSidebar({
                 </span>
               </div>
             </div>
-            <span className="rounded-full bg-primary/10 px-3 py-1 font-sans text-[11px] font-semibold text-primary">
+            <span className="-full bg-primary/10 px-3 py-1 font-sans text-[11px] font-semibold text-primary">
               14 Days
             </span>
           </div>
@@ -91,14 +91,14 @@ export default function DetailsSidebar({
         </div>
 
         {/* Route Map Preview Card */}
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+        <div className="-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <h1 className="font-oswald text-lg font-bold uppercase tracking-tight text-primary">
               Route Map Overview
             </h1>
             <Compass aria-hidden="true" className="h-4 w-4 text-[#C6A76B]" />
           </div>
-          <div className="relative mt-3 aspect-[16/10] overflow-hidden rounded-xl bg-slate-100">
+          <div className="relative mt-3 aspect-[16/10] overflow-hidden -xl bg-slate-100">
             <Image
               src="/home/product/product-3.jpg"
               alt="Everest Base Camp trekking route panorama"
@@ -112,7 +112,7 @@ export default function DetailsSidebar({
               onClick={onOpenMap}
               className="absolute inset-0 flex items-center justify-center font-sans text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-primary/20"
             >
-              <span className="rounded-full bg-white/95 px-4 py-2 text-primary shadow-sm">
+              <span className="-full bg-white/95 px-4 py-2 text-primary shadow-sm">
                 View Route Map
               </span>
             </button>
@@ -120,7 +120,7 @@ export default function DetailsSidebar({
         </div>
 
         {/* Speak to a Package Expert */}
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 text-white">
+        <div className="border border-slate-200/80 bg-white p-6 text-white">
           <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] 
           text-black/50">
             Tailored Support

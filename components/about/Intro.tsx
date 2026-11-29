@@ -1,35 +1,50 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+// Edit your intro text here
+const text =
+  "Founded on the belief that every Himalayan journey should honor the land and its people, Three Diamond Adventures pairs deep local expertise with thoughtful expedition craft. We guide travelers from timeless mountain villages to high-altitude passes, creating meaningful adventures built to stay with you forever.";
 
 export default function Intro() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
+      const mm = gsap.matchMedia(sectionRef);
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".about-intro-copy", {
-          y: 22,
+        // Label and line appear
+        gsap.from(".intro-label", {
+          y: 20,
           opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 82%",
-            once: true,
-          },
+          duration: 0.8,
+          stagger: 0.15,
+          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true },
         });
-      });
 
-      return () => mm.revert();
+        // Words light up as you scroll
+        gsap.fromTo(
+          ".intro-word",
+          { opacity: 0.12 },
+          {
+            opacity: 1,
+            stagger: 0.1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 80%",
+              end: "center 55%",
+              scrub: true,
+            },
+          },
+        );
+      });
     },
     { scope: sectionRef },
   );
@@ -38,17 +53,17 @@ export default function Intro() {
     <section
       ref={sectionRef}
       aria-label="Our philosophy"
-      className="relative w-full bg-white px-[5%] pb-20 sm:pb-28 md:pb-36"
+      className="relative z-30 -mt-10 w-full px-[5%] pb-20 text-center sm:pb-28 md:-mt-16 md:pb-36 lg:-mt-28"
     >
-      <div className="mx-auto max-w-[1920px]">
-        <p className="about-intro-copy mx-auto max-w-[50ch] text-center font-sans text-lg font-normal leading-[1.65] tracking-[-0.01em] text-slate-700 sm:text-xl md:text-[22px]">
-          Founded on the belief that every Himalayan journey should honor the
-          land and its people, Three Diamond Adventures pairs deep local
-          expertise with thoughtful expedition craft. We guide travelers from
-          timeless mountain villages to high-altitude passes, creating
-          meaningful adventures built to stay with you forever.
-        </p>
-      </div>
+     
+
+      <p className="mx-auto mt-8 max-w-[44ch] font-sans text-xl leading-relaxed text-slate-800 sm:text-2xl lg:text-3xl">
+        {text.split(" ").map((word, i) => (
+          <Fragment key={i}>
+            <span className="intro-word">{word}</span>{" "}
+          </Fragment>
+        ))}
+      </p>
     </section>
   );
 }

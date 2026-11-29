@@ -124,16 +124,16 @@ function BlogCard({ post }: { post: BlogPost }) {
         />
       </div>
       <div className="mt-4 flex flex-1 flex-col px-2 pt-2">
-        <h3 className="font-oswald text-xl font-bold uppercase tracking-tight text-primary">
+        <h1 className="font-oswald text-xl font-bold uppercase tracking-tight text-primary">
           <Link
             href={post.href}
-            className="transition-colors hover:text-[#C6A76B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A76B]"
+            className="transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A76B]"
           >
             {post.title}
           </Link>
-        </h3>
+        </h1>
         <div className="mt-2 flex items-center text-xs text-slate-500">
-          <Calendar className="mr-1 h-3 w-3 text-[#C6A76B]" aria-hidden="true" />
+          <Calendar className="mr-1 h-3 w-3 text-slate-500/70" aria-hidden="true" />
           <span>{post.date}</span>
         </div>
         <p className="mt-3 flex-1 font-sans text-sm leading-relaxed text-slate-600">

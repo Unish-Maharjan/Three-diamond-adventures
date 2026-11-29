@@ -71,7 +71,8 @@ function StatCard({ stat, inView }: { stat: StatItem; inView: boolean }) {
     };
   }, [inView, stat.value]);
 
-  const formattedNumber = current.toLocaleString();
+  // Keep server and browser output identical during hydration.
+  const formattedNumber = current.toLocaleString("en-US");
 
   return (
     <div className="flex flex-col items-center justify-center text-center px-4">

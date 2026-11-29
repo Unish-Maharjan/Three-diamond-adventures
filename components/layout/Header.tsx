@@ -233,14 +233,15 @@ export default function Header() {
                 />
               </button>
               {openDropdown === "About" && (
-                <div className="absolute left-0 top-full z-50 mt-2 min-w-44 rounded-md border border-white/10 bg-primary p-2 shadow-xl">
+                <div className="absolute left-0 top-full z-50 mt-2 min-w-44 
+               border border-white/10 bg-primary p-2 shadow-xl">
                   {aboutNavLinks.map(({ label, href }) => (
                     <Link
                       key={href}
                       href={href}
                       aria-current={pathname === href ? "page" : undefined}
                       onClick={closeAll}
-                      className="block rounded px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-white/90 transition-colors hover:bg-white/10 hover:text-[#e9d33b]"
+                      className="block  px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-white/90 transition-colors hover:bg-white/10 hover:text-[#e9d33b]"
                     >
                       {label}
                     </Link>
@@ -278,7 +279,7 @@ export default function Header() {
                 />
               </button>
               {openDropdown === "Useful Info" && (
-                <div className="absolute left-0 top-full z-50 mt-2 min-w-60 rounded-none border border-white/10 bg-primary p-2 shadow-xl">
+                <div className="absolute left-0 top-full z-50 mt-2 min-w-60 -none border border-white/10 bg-primary p-2 shadow-xl">
                   {usefulInfoNavLinks.map(({ label, href }) => (
                     <Link
                       key={href}
@@ -322,7 +323,7 @@ export default function Header() {
             }}
             aria-expanded={searchOpen}
             aria-label="Toggle search"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white/95 transition-colors hover:bg-white/10 hover:text-[#e9d33b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="inline-flex h-8 w-8 items-center justify-center -full text-white/95 transition-colors hover:bg-white/10 hover:text-[#e9d33b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <Search aria-hidden="true" className="h-[17px] w-[17px]" />
           </button>
@@ -347,7 +348,7 @@ export default function Header() {
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center -full border border-white/30 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden"
           >
             {isMenuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
           </button>

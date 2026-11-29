@@ -80,7 +80,7 @@ export default function DetailsItinerary() {
                   </p>
 
                   <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <div className="rounded-xl bg-slate-50 px-4 py-3.5">
+                    <div className="-xl bg-slate-50 px-4 py-3.5">
                       <Mountain
                         aria-hidden="true"
                         className="h-4 w-4 text-[#C6A76B]"
@@ -89,7 +89,7 @@ export default function DetailsItinerary() {
                         {item.elevation}
                       </p>
                     </div>
-                    <div className="rounded-xl bg-slate-50 px-4 py-3.5">
+                    <div className="-xl bg-slate-50 px-4 py-3.5">
                       <BedDouble
                         aria-hidden="true"
                         className="h-4 w-4 text-[#C6A76B]"
@@ -98,7 +98,7 @@ export default function DetailsItinerary() {
                         {item.accommodation}
                       </p>
                     </div>
-                    <div className="rounded-xl bg-slate-50 px-4 py-3.5">
+                    <div className="-xl bg-slate-50 px-4 py-3.5">
                       <Utensils
                         aria-hidden="true"
                         className="h-4 w-4 text-[#C6A76B]"
@@ -107,7 +107,7 @@ export default function DetailsItinerary() {
                         {item.meals}
                       </p>
                     </div>
-                    <div className="rounded-xl bg-slate-50 px-4 py-3.5">
+                    <div className="-xl bg-slate-50 px-4 py-3.5">
                       <Clock
                         aria-hidden="true"
                         className="h-4 w-4 text-[#C6A76B]"

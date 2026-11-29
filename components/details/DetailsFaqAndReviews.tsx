@@ -34,7 +34,7 @@ export default function DetailsFaqAndReviews() {
             return (
               <div
                 key={faq.question}
-                className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white"
+                className="overflow-hidden -2xl border border-slate-200/80 bg-white"
               >
                 <button
                   type="button"
@@ -87,7 +87,7 @@ export default function DetailsFaqAndReviews() {
           {REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[4px] border border-black/[0.04] bg-[#f4f4f2] p-7 sm:p-8"
+              className="relative flex min-h-[340px] flex-col justify-between overflow-hidden -[4px] border border-black/[0.04] bg-[#f4f4f2] p-7 sm:p-8"
             >
               <div>
                 <QuoteIcon />

@@ -5,6 +5,7 @@ import Hero from "@/components/about/Hero";
 import Intro from "@/components/about/Intro";
 import OurVision from "@/components/about/Our-vision";
 import Story from "@/components/about/Story";
+import FinalCta from "@/components/home/Final-cta";
 import Guides from "@/components/home/Guides";
 import Testimonials from "@/components/home/Testimonials";
 
@@ -19,7 +20,8 @@ export default function AboutPage() {
       <Guides/>
       {/* <Founder /> */}
       <Testimonials />
-      <Clouds />
+      <FinalCta/>
+      {/* <Clouds /> */}
     </main>
   );
 }

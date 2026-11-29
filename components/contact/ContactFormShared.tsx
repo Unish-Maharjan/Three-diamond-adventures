@@ -12,7 +12,7 @@ export function PhoneField({ id }: { id: string }) {
         <select
           aria-label="Phone country code"
           defaultValue="+977 (NP)"
-          className="w-28 shrink-0 rounded-lg border border-slate-200/90 bg-white px-2.5 py-2.5 font-sans text-xs text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+          className="w-28 shrink-0 -lg border border-slate-200/90 bg-white px-2.5 py-2.5 font-sans text-xs text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
         >
           {COUNTRY_CODES.map((code) => (
             <option key={code} value={code}>
@@ -25,7 +25,7 @@ export function PhoneField({ id }: { id: string }) {
           type="tel"
           required
           placeholder="98xxxxxxxx"
-          className="w-full rounded-lg border border-slate-200/90 bg-white px-3.5 py-2.5 font-sans text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+          className="w-full -lg border border-slate-200/90 bg-white px-3.5 py-2.5 font-sans text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
         />
       </div>
     </div>
@@ -41,7 +41,7 @@ export function FormSuccessState({
 }) {
   return (
     <div className="py-14 text-center">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center -full bg-emerald-100 text-emerald-700">
         <Check className="h-6 w-6" />
       </div>
       <h2 className="mt-4 font-sans text-2xl font-bold text-primary">
@@ -58,7 +58,7 @@ export function FormSuccessState({
           type="button"
           variant="primary"
           onClick={onReset}
-          className="rounded-lg!"
+          className="-lg!"
         >
           Send Another Message
         </Button>

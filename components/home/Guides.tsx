@@ -1,8 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import SectionHeading from "@/components/ui/SectionHeading";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const guides = [
   {
@@ -21,94 +26,146 @@ const guides = [
   },
 ];
 
-export default function Guides() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeGuide = guides[activeIndex];
+const pad = (n: number) => String(n).padStart(2, "0");
 
-  const toggleGuide = () => {
-    setActiveIndex((current) => (current + 1) % guides.length);
+export default function Guides() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const hasSwitched = useRef(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const guide = guides[activeIndex];
+  // First sentence is styled as the lead, the rest as body text
+  const [lead, ...rest] = guide.description.split(/(?<=\.)\s+/);
+
+  // Clicking the active portrait moves to the next guide
+  const selectGuide = (index: number) => {
+    hasSwitched.current = true;
+    setActiveIndex(index === activeIndex ? (index + 1) % guides.length : index);
   };
+
+  // Scroll: one-time reveal and a very light parallax
+  // useGSAP(
+  //   () => {
+  //     const mm = gsap.matchMedia(sectionRef);
+
+  //     mm.add("(prefers-reduced-motion: no-preference)", () => {
+  //       gsap
+  //         .timeline({ scrollTrigger: { trigger: sectionRef.current, start: "top 65%", once: true } })
+  //         .fromTo(
+  //           ".guide-frame",
+  //           { clipPath: "inset(100% 0% 0% 0%)" },
+  //           { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, stagger: 0.15, ease: "power4.inOut", clearProps: "clipPath" },
+  //         )
+  //         .from(".guide-copy", { y: 20, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.6);
+
+  //       gsap.fromTo(
+  //         ".guide-parallax",
+  //         { yPercent: -2 },
+  //         {
+  //           yPercent: 2,
+  //           ease: "none",
+  //           scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: 1 },
+  //         },
+  //       );
+  //     });
+  //   },
+  //   { scope: sectionRef },
+  // );
+
+  // Switching guides: portrait settles, text lines rise in order
+  useGSAP(
+    () => {
+      if (!hasSwitched.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      gsap.fromTo(
+        ".guide-line",
+        { yPercent: 105 },
+        { yPercent: 0, duration: 0.8, stagger: 0.07, ease: "power3.out", overwrite: true },
+      );
+      gsap.fromTo(
+        `[data-guide="${activeIndex}"] .guide-zoom`,
+        { scale: 1.1 },
+        { scale: 1, duration: 1.3, ease: "power3.out", overwrite: true },
+      );
+    },
+    { scope: sectionRef, dependencies: [activeIndex] },
+  );
 
   return (
     <section
+      ref={sectionRef}
       id="meet-our-guides"
       aria-labelledby="guides-heading"
-      className="relative isolate overflow-hidden bg-white px-[5%] py-16 text-[#606060] sm:py-20 md:py-24 lg:px-[8.5%]"
+      className="overflow-hidden bg-white px-[5%] py-16 sm:py-20 md:py-24 lg:px-[8.5%]"
     >
-      {/* Section Header */}
       <SectionHeading id="guides-heading" title="Meet Our Guides" />
 
-      <div className="mx-auto grid max-w-[1600px] items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-[8%]">
-        {/* Left Column: Image Track */}
-        <div className="relative mx-auto w-full max-w-[510px] lg:mx-0">
-          {/* Bottom-aligned image track: images shrink and expand in place without swapping */}
-          <div className="flex h-[320px] items-end justify-center gap-3 sm:h-[460px] sm:gap-4 lg:h-[520px] lg:justify-start lg:gap-5">
-            {guides.map((guide, idx) => {
-              const isActive = activeIndex === idx;
+      <div className="mx-auto grid max-w-400 gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-[8%]">
+        {/* Portraits */}
+        <div className="flex h-80 items-end justify-center gap-3 sm:h-115 sm:gap-4 lg:h-130 lg:justify-start lg:gap-5">
+          {guides.map((item, index) => {
+            const isActive = index === activeIndex;
 
-              return (
-                <button
-                  key={guide.name}
-                  type="button"
-                  onClick={() => {
-                    if (isActive) {
-                      // Clicking the active expanded image shrinks it and reveals the other guide
-                      toggleGuide();
-                    } else {
-                      // Clicking the inactive thumbnail expands it and shrinks the currently active image
-                      setActiveIndex(idx);
-                    }
-                  }}
-                  aria-label={
-                    isActive
-                      ? `Active guide: ${guide.name}. Click to shrink.`
-                      : `Switch to ${guide.name}`
-                  }
-                  aria-pressed={isActive}
-                  className={`group relative overflow-hidden bg-[#e5e4e1] text-left transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f47b3a] focus-visible:ring-offset-2 ${
-                    isActive
-                      ? "h-[300px] w-[185px] cursor-pointer opacity-100 shadow-xl grayscale-0 sm:h-[440px] sm:w-[270px] lg:h-[500px] lg:w-[320px]"
-                      : "h-[105px] w-[66px] cursor-pointer opacity-65 grayscale shadow-sm hover:-translate-y-1 hover:opacity-100 hover:grayscale-0 sm:h-[150px] sm:w-[95px] lg:h-[175px] lg:w-[110px]"
-                  }`}
-                >
-                  <Image
-                    src={guide.image}
-                    alt={guide.name}
-                    fill
-                    priority={idx === 0}
-                    sizes={
-                      isActive
-                        ? "(min-width: 1024px) 320px, (min-width: 640px) 270px, 185px"
-                        : "(min-width: 1024px) 110px, (min-width: 640px) 95px, 66px"
-                    }
-                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                  {/* Subtle depth gradient on the active card */}
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent transition-opacity duration-300 ${
-                      isActive ? "opacity-30" : "opacity-0"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
+            return (
+              <button
+                key={item.name}
+                type="button"
+                data-guide={index}
+                onClick={() => selectGuide(index)}
+                aria-label={isActive ? `${item.name} selected. Show next guide` : `Show ${item.name}`}
+                aria-pressed={isActive}
+                className={`guide-frame relative shrink-0 cursor-pointer overflow-hidden bg-stone-200 transition-[width,height,filter,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-[#f47b3a] focus-visible:ring-offset-4 motion-reduce:transition-none ${
+                  isActive
+                    ? "h-75 w-46 sm:h-110 sm:w-68 lg:h-125 lg:w-80"
+                    : "h-26 w-16 opacity-60 grayscale hover:opacity-100 hover:grayscale-0 sm:h-38 sm:w-24 lg:h-44 lg:w-28"
+                }`}
+              >
+                <div className="guide-parallax absolute inset-x-0 -inset-y-[3%]">
+                  <div className="guide-zoom absolute inset-0">
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 320px, (min-width: 640px) 272px, 184px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Right Column: Guide Details */}
-        <div
-          key={activeGuide.name}
-          className="mx-auto w-full max-w-[510px] pb-2 text-center animate-[guide-copy-in_650ms_cubic-bezier(0.22,1,0.36,1)_both] lg:mx-0 lg:max-w-[680px] lg:pb-0 lg:text-left"
-        >
-          <h3 className="font-lora text-3xl font-semibold leading-tight text-black sm:text-4xl lg:text-5xl">
-            {activeGuide.name}
-          </h3>
-          <p className="mt-2 text-sm font-medium text-slate-500 sm:text-base">
-            {activeGuide.role}
-          </p>
-          <p className="mx-auto mt-5 max-w-[58ch] text-base leading-[1.75] text-[#606060] sm:mt-8 sm:text-lg lg:mx-0">
-            {activeGuide.description}
-          </p>
+        {/* Details: bottom edge lines up with the portraits on desktop */}
+        <div aria-live="polite" className="guide-copy mx-auto max-w-xl text-center lg:mx-0 lg:self-end lg:text-left">
+          <div className="overflow-hidden">
+            {/* <p className="guide-line text-xs tabular-nums tracking-[0.2em] text-slate-500">
+              {pad(activeIndex + 1)} / {pad(guides.length)}
+            </p> */}
+          </div>
+
+          <div className="mt-6 overflow-hidden pb-2">
+            <h3 className="guide-line font-oswald text-4xl font-medium leading-tight tracking-tight text-slate-950 sm:text-5xl xl:text-6xl">
+              {guide.name}
+            </h3>
+          </div>
+
+          <div className="overflow-hidden">
+            <p className="guide-line text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              {guide.role}
+            </p>
+          </div>
+
+          <div className="mt-8 overflow-hidden pb-1">
+            <p className="guide-line font-sans text-xl leading-relaxed text-slate-800 lg:text-2xl">
+              {lead}
+            </p>
+          </div>
+
+          <div className="mt-4 overflow-hidden">
+            <p className="guide-line mx-auto max-w-[52ch] text-base leading-loose text-[#606060] lg:mx-0">
+              {rest.join(" ")}
+            </p>
+          </div>
         </div>
       </div>
     </section>

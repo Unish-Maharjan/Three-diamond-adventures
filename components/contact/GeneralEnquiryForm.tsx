@@ -96,7 +96,7 @@ export default function GeneralEnquiryForm({
           variant="primary"
           fullWidth
           arrow
-          className="h-12! rounded-lg! font-semibold!"
+          className="h-12! -lg! font-semibold!"
         >
           Send Message
         </Button>

@@ -118,7 +118,7 @@ export default function TrekDetails() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => scrollToSection(tab.id, tab.target)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-4 ${
+                className={`inline-flex shrink-0 items-center gap-2 px-3 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-4 ${
                   isActive
                     ? "bg-[#dce7f0] text-primary"
                     : "text-slate-700 hover:bg-white hover:text-primary"

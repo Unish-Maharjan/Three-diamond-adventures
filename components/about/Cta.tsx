@@ -142,7 +142,7 @@ export default function Clouds({ className = "" }: CloudsProps) {
       {/* Scroll-scrubbed cloud timelapse canvas with vertical alpha fade matching ImageDivider */}
       <div aria-hidden="true" className="relative h-full w-full 
       [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_84%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_84%,transparent_100%)]">
-        <canvas ref={canvasRef} className="block h-full w-full" />
+        <canvas ref={canvasRef} className="block h-full w-full grayscale" />
       </div>
 
       {/* Top seamless blend into the section above */}
@@ -154,12 +154,12 @@ export default function Clouds({ className = "" }: CloudsProps) {
       {/* Centered text and button */}
       <div className="absolute inset-0 z-10 flex items-center justify-center px-6">
         {/* Soft shade so the white text stays readable over the clouds */}
-        <div
+        {/* <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-radial from-black/50 via-black/25 to-transparent to-70%"
-        />
+          className="pointer-events-none absolute inset-0 bg-radial from-black/60 via-black/15 to-transparent to-70%"
+        /> */}
 
-        <div className="relative flex max-w-2xl flex-col items-center text-center">
+        {/* <div className="relative flex max-w-2xl flex-col items-center text-center">
           <h2 className="font-oswald text-3xl font-bold uppercase tracking-tight text-white drop-shadow-md sm:text-4xl md:text-5xl">
             Above the Clouds
           </h2>
@@ -174,7 +174,7 @@ export default function Clouds({ className = "" }: CloudsProps) {
           >
             Plan Your Trek
           </Button>
-        </div>
+        </div> */}
       </div>
     </div>
   );

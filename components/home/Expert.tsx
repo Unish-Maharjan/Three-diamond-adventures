@@ -10,7 +10,7 @@ const treks: TrekCardProps[] = [
     image: "/home/hero/hero-background.png",
     elevation: "5535m",
     duration: "18 Days",
-    href: "/treks/8000ers",
+    href: "/trekking/everest-three-passes",
   },
   {
     title: "8000m Expeditions",
@@ -20,7 +20,7 @@ const treks: TrekCardProps[] = [
     elevation: "8848m",
     duration: "45 Days",
 
-    href: "/treks/8000ers",
+    href: "/trekking/8000m-expeditions",
   },
   {
     title: "Kanchenjunga Circuit",
@@ -30,7 +30,7 @@ const treks: TrekCardProps[] = [
     elevation: "5143m",
     duration: "22 Days",
 
-    href: "/treks/8000ers",
+    href: "/trekking/kanchenjunga-circuit",
   },
   {
     title: "Ama Dablam Ascent",
@@ -40,7 +40,7 @@ const treks: TrekCardProps[] = [
     elevation: "6812m",
     duration: "26 Days",
 
-    href: "/treks/peak-climbing",
+    href: "/trekking/ama-dablam-ascent",
   },
 ];
 

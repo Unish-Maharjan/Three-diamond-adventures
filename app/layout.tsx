@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Oswald, Inter, Lora } from "next/font/google";
+import { Oswald, Inter, Lora, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -23,6 +23,14 @@ const lora = Lora({
   subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--font-lora",
+  display: "swap",
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -34,11 +42,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${oswald.variable} ${inter.variable} ${lora.variable} h-full antialiased`}
+      className={`${oswald.variable} ${inter.variable} ${lora.variable} ${playfairDisplay.variable} h-full scrollbar-hidden antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <LenisProvider>
-          <MountainPreloader />
+          {/* <MountainPreloader /> */}
           <Header />
           {children}
           <Footer />

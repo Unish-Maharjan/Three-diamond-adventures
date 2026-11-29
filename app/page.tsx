@@ -14,17 +14,19 @@ import Intermediate from "@/components/home/Intermediate";
 import Expert from "@/components/home/Expert";
 import Selfie from "@/components/home/Selfie";
 import Founder from "@/components/about/Founder";
+import Clouds from "@/components/about/Cta";
 
 export default function Home() {
   return (
     <main className="w-full min-h-screen overflow-x-clip">
       <Hero />
       <CompanyInformation />
-      <ImageDivider/>
-      <FeatureGrid />
+      {/* <FeatureGrid /> */}
       <Begineer/>
       <Intermediate/>
       <Expert/>
+      <Clouds/>
+      {/* <ImageDivider/> */}
       <Countries />
       <WhyUs />
       {/* <Selfie/> */}

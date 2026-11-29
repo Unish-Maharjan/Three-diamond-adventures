@@ -177,13 +177,13 @@ export default function Footer() {
       </div>
 
       {/* Bottom Illustrated Landscape Background + Bottom Copyright Bar */}
-      <div className="relative mt-auto flex min-h-[340px] w-full flex-1 flex-col justify-end overflow-hidden sm:min-h-[400px] md:min-h-[440px]">
+      <div className="relative mt-auto flex min-h-85 w-full flex-1 flex-col justify-end overflow-hidden sm:min-h-100 md:min-h-110">
         <Image
           src="/home/footer (2).png"
           alt=""
           aria-hidden="true"
           fill
-          sizes="100vw"
+          sizes="90vw"
           className="pointer-events-none object-cover object-bottom"
         />
         <div

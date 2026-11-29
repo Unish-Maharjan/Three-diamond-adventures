@@ -1,26 +1,55 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+const title = "Rooted in Nepal, built for high peaks.";
+
+// Eased fade: white -> soft sky blue -> clear
+const mist = `linear-gradient(to top,
+  rgb(255 255 255 / 1) 0%, rgb(242 246 252 / 0.97) 10%, rgb(228 238 248 / 0.9) 20%,
+  rgb(214 230 244 / 0.78) 30%, rgb(201 221 241 / 0.65) 40%, rgb(188 212 238 / 0.5) 50%,
+  rgb(174 204 234 / 0.35) 60%, rgb(160 196 230 / 0.22) 70%, rgb(147 187 227 / 0.1) 80%,
+  rgb(134 178 224 / 0.03) 90%, rgb(120 170 220 / 0) 100%)`;
 
 export default function Hero() {
   const container = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
+      const mm = gsap.matchMedia(container);
+
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-        tl.from(".hero-bg", { scale: 1.06, opacity: 0.85, duration: 1.5 }, 0);
-        tl.from(
-          ".hero-copy",
-          { y: 24, opacity: 0, duration: 0.9, clearProps: "transform,opacity" },
-          0.3,
-        );
+        // On load: camera pulls back, words rise one by one
+        gsap.from(".hero-zoom", { scale: 1.25, duration: 2.4, ease: "power3.out" });
+        gsap.from(".hero-word", {
+          yPercent: 120,
+          rotate: 8,
+          duration: 1,
+          stagger: 0.1,
+          delay: 0.4,
+          ease: "power4.out",
+        });
+
+        // On scroll: mountain lags behind, headline sinks into the clouds
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: container.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 1,
+            },
+          })
+          .to(".hero-bg", { yPercent: 18 }, 0)
+          .to(".hero-copy", { y: 180, scale: 0.9, opacity: 0 }, 0);
       });
-      return () => mm.revert();
     },
     { scope: container },
   );
@@ -31,37 +60,38 @@ export default function Hero() {
       aria-label="About Three Diamond Adventures"
       className="relative h-svh min-h-155 max-h-230 w-full overflow-hidden bg-white text-white"
     >
-      {/* Background image */}
-      <div className="hero-bg absolute inset-0 z-0">
-        <Image
-          src="/about/about.jpg"
-          alt="Snow-capped Himalayan mountain range under a deep teal morning sky"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35"
-        />
-        {/* Fade Hero's bottom edge cleanly into pure white behind the clouds */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent via-white/75 to-white sm:h-40 md:h-48"
-        />
+      {/* Background */}
+      <div className="hero-bg absolute inset-0">
+        <div className="hero-zoom absolute inset-0">
+          <Image
+            src="/about/about.jpg"
+            alt="Snow-capped Himalayan mountain range under a deep teal morning sky"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-black/25 to-transparent to-50%" />
       </div>
 
-      {/* Text positioned clearly above the cloud transition */}
-      <div className="relative z-30 mx-auto flex h-full max-w-[1920px]
-       items-end justify-center px-[5%] pb-48 sm:pb-56 md:pb-44 lg:pb-52">
-        <div className="hero-copy w-full text-center">
-          <h1 className="mx-auto max-w-[20ch] font-oswald text-4xl font-semibold uppercase 
-          leading-[1.08] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)]
-           sm:text-5xl md:text-6xl lg:text-7xl">
-            Rooted in Nepal, built for high peaks.
-          </h1>
-        </div>
+      {/* Bottom blend into white */}
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-44 sm:h-52 md:h-60" style={{ background: mist }} />
+
+      {/* Headline: z-10 keeps it behind the clouds (z-20) */}
+      <div className="hero-copy relative z-10 flex h-full items-end justify-center px-[5%] pb-48 text-center sm:pb-56 lg:pb-60">
+        <h1
+          aria-label={title}
+          className="max-w-[20ch] font-oswald text-4xl font-semibold uppercase leading-tight tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)] sm:text-5xl md:text-6xl lg:text-7xl"
+        >
+          {title.split(" ").map((word, i) => (
+            <Fragment key={i}>
+              <span aria-hidden="true" className="inline-block overflow-hidden pb-1 align-bottom">
+                <span className="hero-word inline-block">{word}</span>
+              </span>{" "}
+            </Fragment>
+          ))}
+        </h1>
       </div>
     </section>
   );
