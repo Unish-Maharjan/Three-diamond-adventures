@@ -69,7 +69,7 @@ export const GALLERY_IMAGES = [
     alt: "Khumbu valley trail leading toward snow-capped Himalayan peaks",
   },
   {
-    src: "/about/ourstory/story-1.jfif",
+    src: "/about/ourstory/story-1.jpg",
     alt: "High-altitude prayer flags along the Everest Base Camp route",
   },
   {
@@ -395,7 +395,7 @@ export const RELATED_TREKS: TrekkingPackage[] = [
     title: "Manaslu Circuit & Larkya La Pass",
     location: "Gorkha, Nepal",
     category: "Himalayan Icons",
-    image: "/about/ourstory/story-1.jfif",
+    image: "/about/ourstory/story-1.jpg",
     elevation: "5,106m",
     duration: "14 Days",
     attractions: ["Larkya La Pass", "Samagaon", "Manaslu Base Camp"],

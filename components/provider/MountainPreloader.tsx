@@ -278,14 +278,14 @@ export default function MountainPreloader() {
     >
       <div className="my-auto flex w-full max-w-[1400px] flex-col items-center justify-center">
         {/* Mountain Panorama SVG from public/logo/preloader.svg */}
-        <div className="relative flex h-[34vh] max-h-[380px] w-full max-w-[92vw] shrink items-center justify-center sm:h-[38vh] md:h-[42vh] lg:max-w-[85vw] xl:max-w-[1300px]">
+        <div className="relative flex w-[120vw] shrink-0 justify-center sm:w-[96vw] sm:max-w-[1500px]">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 600 300"
+            viewBox="10 58 584 190"
             preserveAspectRatio="xMidYMid meet"
             role="img"
             aria-label="Three Diamond Adventures Himalayan Mountain Panorama"
-            className="pointer-events-none block h-full w-full object-contain"
+            className="pointer-events-none block h-auto max-h-[58vh] w-full"
           >
             <g transform="translate(0,300) scale(0.1,-0.1)">
               {MOUNTAIN_PATHS.map((d, idx) => (
@@ -348,8 +348,9 @@ export default function MountainPreloader() {
                 <Button
                   variant="primary-inverse"
                   size="sm"
-                  arrow
                   onClick={handleEnter}
+                  className="h-12 w-40  border-2 border-primary hover:border hover:border-white 
+                  text-[16px]!"
                 >
                   Enter Journey
                 </Button>

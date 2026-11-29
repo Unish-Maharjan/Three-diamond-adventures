@@ -85,7 +85,7 @@ export const DESTINATIONS = [
   {
     name: "Manaslu & Tsum",
     subtitle: "Larkya La Pass & Sacred Valleys",
-    image: "/about/ourstory/story-1.jfif",
+    image: "/about/ourstory/story-1.jpg",
   },
   {
     name: "Upper Mustang",

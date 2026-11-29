@@ -49,7 +49,7 @@ export default function FaqPageContent() {
                     <span className="w-8 shrink-0 font-oswald text-xl font-bold text-[#C6A76B]">
                       {item.number}
                     </span>
-                    <span className="font-oswald text-lg font-semibold tracking-tight text-primary sm:text-xl">
+                    <span className="font-inter text-lg font-semibold tracking-tight text-primary sm:text-xl">
                       {item.question}
                     </span>
                   </div>

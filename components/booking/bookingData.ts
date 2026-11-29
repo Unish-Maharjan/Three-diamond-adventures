@@ -79,7 +79,7 @@ export const BOOKING_TREKS: BookingTrek[] = [
     maxAltitude: "4,984m (Tserko Ri)",
     difficulty: "Easy – Moderate",
     pricePerPerson: 850,
-    image: "/about/ourstory/story-2.jfif",
+    image: "/about/ourstory/story-2.jpg",
     highlights: [
       "Glacial valley close to Kathmandu",
       "Rich Tamang heritage & Kyanjin Gompa monastery",

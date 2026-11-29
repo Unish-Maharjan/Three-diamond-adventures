@@ -17,7 +17,7 @@ const treks: TrekCardProps[] = [
     title: "Annapurna Base Camp",
     description:
       "Walk into a natural amphitheater surrounded by 7,000m and 8,000m giants.",
-    image: "/about/ourstory/story-1.jfif",
+    image: "/about/ourstory/story-1.jpg",
     elevation: "4130m",
     duration: "11 Days",
 

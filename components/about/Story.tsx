@@ -14,14 +14,14 @@ const chapters = [
   {
     title: "Born in the heart of Nepal.",
     body: "From winding trails through remote villages to the quiet grandeur of the Himalayas, Nepal has a way of leaving a lasting impression. Its landscapes, traditions and people are what inspire us, shaping the journeys we create and the stories we share.",
-    image: "/about/ourstory/story-2.jfif",
+    image: "/about/ourstory/story-2.jpg",
     alt: "Traditional Nepalese stone mountain village along a misty stone-paved trail",
     position: "object-center",
   },
   {
     title: "A journey worth sharing.",
     body: "Our love for the mountains grew into a mission to help others experience them firsthand. Through thoughtfully planned treks, local knowledge and genuine hospitality, we bring travellers closer to the trails, communities and moments that make Nepal truly special.",
-    image: "/about/ourstory/story-1.jfif",
+    image: "/about/ourstory/story-1.jpg",
     alt: "Trekkers hiking a high-altitude ridge trail toward snow-capped peaks in Nepal",
     position: "object-[42%_center]",
   },

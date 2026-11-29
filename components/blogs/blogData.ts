@@ -104,7 +104,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: "4 min read",
     lead: "Beyond towering 8,000-meter silhouettes, Nepal's trails weave through centuries-old stone villages, prayer-flag passes, and warm teahouse kitchens shaped by Sherpa, Gurung, and Tamang hospitality.",
     coverImage: "/home/countries/nepal.jpg",
-    sideImageOne: "/about/ourstory/story-2.jfif",
+    sideImageOne: "/about/ourstory/story-2.jpg",
     sideCaptionOne: "ANCIENT MONASTERY COURTYARD —",
     sectionOneTitle: "Respectful Trail Etiquette",
     sectionOneIntro:
