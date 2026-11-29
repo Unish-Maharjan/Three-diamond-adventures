@@ -11,19 +11,19 @@ const destinations = [
     name: "Nepal",
     image: "/home/countries/nepal.jpg",
     tagline: "Sacred Peaks & Legendary Trails",
-    href: "/destinations/nepal",
+    href: "/trekking",
   },
   {
     name: "Tibet",
     image: "/home/countries/tibet.jpg",
     tagline: "The Roof of the World",
-    href: "/destinations/tibet",
+    href: "/customize-trip",
   },
   {
     name: "Bhutan",
     image: "/home/countries/bhutan.jpg",
     tagline: "The Kingdom of the Thunder Dragon",
-    href: "/destinations/bhutan",
+    href: "/customize-trip",
   },
 ];
 
@@ -60,7 +60,7 @@ export default function Countries() {
                 onMouseEnter={() => setHoveredIndex(index)}
                 onFocus={() => setHoveredIndex(index)}
                 onBlur={() => setHoveredIndex(null)}
-                className={`group relative flex flex-col justify-end overflow-hidden
+                className={`relative flex flex-col justify-end overflow-hidden
                    h-72 sm:h-88 md:h-full cursor-pointer transition-all 
                    duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                   isHovered
@@ -108,7 +108,7 @@ export default function Countries() {
                   </h3>
 
                   {/* Subtitle / Tagline */}
-                  <p
+                  {/* <p
                     className={`mt-1 font-sans text-xs sm:text-sm text-white/80 transition-all duration-500 ${
                       isHovered
                         ? "opacity-100 max-h-12 translate-y-0"
@@ -116,7 +116,7 @@ export default function Countries() {
                     }`}
                   >
                     {destination.tagline}
-                  </p>
+                  </p> */}
 
                   {/* Centered CTA Pill Button using the project's Button component */}
                   <div
@@ -127,10 +127,12 @@ export default function Countries() {
                     }`}
                   >
                     <Button
+                      href={destination.href}
+                      tabIndex={-1}
                       variant="light"
                       size="sm"
                       arrow
-                      className="px-6 shadow-xl"
+                      className="pointer-events-auto px-6 shadow-xl"
                     >
                       View Trips
                     </Button>

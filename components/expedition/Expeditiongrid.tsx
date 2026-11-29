@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TrekkingPackageCard, {
   type TrekkingPackage,
 } from "@/components/trekking/TrekkingPackageCard";
@@ -16,6 +16,9 @@ const CATEGORIES = [
 ] as const;
 
 type CategoryFilter = (typeof CATEGORIES)[number];
+
+const getCategoryId = (category: CategoryFilter) =>
+  category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const EXPEDITION_PACKAGES: TrekkingPackage[] = [
   {
@@ -112,6 +115,20 @@ export default function Expeditiongrid() {
   const [selectedCategory, setSelectedCategory] =
     useState<CategoryFilter>("All Expeditions");
 
+  useEffect(() => {
+    const syncCategoryFromHash = () => {
+      const category = CATEGORIES.find(
+        (item) => getCategoryId(item) === window.location.hash.slice(1),
+      );
+
+      if (category) setSelectedCategory(category);
+    };
+
+    syncCategoryFromHash();
+    window.addEventListener("hashchange", syncCategoryFromHash);
+    return () => window.removeEventListener("hashchange", syncCategoryFromHash);
+  }, []);
+
   const filteredExpeditions =
     selectedCategory === "All Expeditions"
       ? EXPEDITION_PACKAGES
@@ -133,18 +150,19 @@ export default function Expeditiongrid() {
         <div
           role="tablist"
           aria-label="Expedition categories"
-          className="flex flex-wrap items-center gap-2"
+          className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
         >
           {CATEGORIES.map((category) => {
             const isActive = selectedCategory === category;
             return (
               <button
                 key={category}
+                id={getCategoryId(category)}
                 role="tab"
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-none px-4 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A76B] sm:text-[13px] ${
+                className={`shrink-0 rounded-none px-4 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A76B] sm:text-[13px] ${
                   isActive
                     ? "bg-primary text-white"
                     : "border border-slate-200/80 bg-white text-slate-700 hover:border-slate-400/80 hover:text-primary"

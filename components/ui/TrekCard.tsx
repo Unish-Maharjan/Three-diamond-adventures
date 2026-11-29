@@ -21,7 +21,7 @@ export default function TrekCard({
   elevation,
   duration,
   href,
-  bookHref = "/contact",
+  bookHref = "/booking",
   imageAlt,
 }: TrekCardProps) {
   const stats = [

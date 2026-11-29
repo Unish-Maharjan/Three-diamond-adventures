@@ -55,10 +55,9 @@ export default function Teamhero() {
       <div className="relative z-30 mx-auto flex h-full max-w-[1920px]
        items-end justify-center px-[5%] pb-48 sm:pb-56 md:pb-44 lg:pb-52">
         <div className="hero-copy w-full text-center">
-          <h1 className="mx-auto max-w-[20ch] font-oswald text-4xl font-semibold uppercase 
-          leading-[1.08] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)]
-           sm:text-5xl md:text-6xl lg:text-7xl">
-            The people behind every journey
+          <h1 className="mx-auto max-w-[20ch] font-oswald text-4xl font-bold uppercase leading-[0.98] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)] sm:text-5xl lg:text-[60px]">
+            <span className="block">The people</span>
+            <span className="mt-1 block">behind every journey</span>
           </h1>
         </div>
       </div>

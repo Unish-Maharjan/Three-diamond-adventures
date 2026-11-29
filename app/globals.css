@@ -72,6 +72,7 @@ body {
 /* Headings Typography - Oswald */
 h1,
 h2,
+h3,
 h4,
 h5,
 h6 {
@@ -79,10 +80,7 @@ h6 {
   letter-spacing: 0.01em;
 }
 
-h3{
-  font-family: var(--font-lora), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: 0.01em;
-}
+
 
 h1 {
   font-weight: 700;

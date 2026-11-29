@@ -28,8 +28,9 @@ export default function FinalCta() {
             id="final-cta-heading"
             className="mt-3 max-w-[25ch] text-3xl font-semibold uppercase leading-[1.16] tracking-[-0.025em] drop-shadow-sm sm:text-4xl lg:text-[clamp(2.25rem,3vw,3.25rem)]"
           >
-            Your route is waiting to be stamped.
+            THE MOUNTAINS ARE CALLING.
           </h2>
+        <Button href="/trekking" variant="primary" className="mt-8 border-2 border-white hover:border-2 hover:border-primary">Explore with us</Button>
         </div>
       </div>
     </section>

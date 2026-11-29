@@ -36,24 +36,36 @@ export default function MobileNavDrawer({
           const expanded = expandedGroup === group.label;
           return (
             <div key={group.label} className="border-b border-white/10 pb-1">
-              <button
-                type="button"
-                onClick={() =>
-                  setExpandedGroup((prev) =>
-                    prev === group.label ? null : group.label,
-                  )
-                }
-                aria-expanded={expanded}
-                className="flex w-full items-center justify-between px-2 py-2.5 text-sm font-semibold uppercase tracking-wider text-white/95"
-              >
-                <span>{group.label}</span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={`h-4 w-4 transition-transform duration-200 ${
-                    expanded ? "rotate-180" : ""
+              <div className="flex w-full items-center justify-between">
+                <Link
+                  href={group.href}
+                  aria-current={pathname === group.href ? "page" : undefined}
+                  onClick={onClose}
+                  className={`flex-1 px-2 py-2.5 text-sm font-semibold uppercase tracking-wider transition-colors hover:text-[#e9d33b] ${
+                    pathname === group.href ? "text-[#e9d33b]" : "text-white/95"
                   }`}
-                />
-              </button>
+                >
+                  {group.label}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedGroup((prev) =>
+                      prev === group.label ? null : group.label,
+                    )
+                  }
+                  aria-expanded={expanded}
+                  aria-label={`Toggle ${group.label} submenu`}
+                  className="p-2.5 text-white/80 hover:text-[#e9d33b]"
+                >
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-4 w-4 transition-transform duration-200 ${
+                      expanded ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              </div>
               {expanded && (
                 <div className="mb-2 flex flex-col gap-1 pl-4">
                   {group.categories.map((category) => (
@@ -73,22 +85,34 @@ export default function MobileNavDrawer({
         })}
 
         <div className="border-b border-white/10 pb-1">
-          <button
-            type="button"
-            onClick={() =>
-              setExpandedGroup((prev) => (prev === "About" ? null : "About"))
-            }
-            aria-expanded={aboutExpanded}
-            className="flex w-full items-center justify-between px-2 py-2.5 text-sm font-semibold uppercase tracking-wider text-white/95"
-          >
-            <span>About</span>
-            <ChevronDown
-              aria-hidden="true"
-              className={`h-4 w-4 transition-transform duration-200 ${
-                aboutExpanded ? "rotate-180" : ""
+          <div className="flex w-full items-center justify-between">
+            <Link
+              href="/about"
+              aria-current={pathname === "/about" ? "page" : undefined}
+              onClick={onClose}
+              className={`flex-1 px-2 py-2.5 text-sm font-semibold uppercase tracking-wider transition-colors hover:text-[#e9d33b] ${
+                pathname === "/about" ? "text-[#e9d33b]" : "text-white/95"
               }`}
-            />
-          </button>
+            >
+              About
+            </Link>
+            <button
+              type="button"
+              onClick={() =>
+                setExpandedGroup((prev) => (prev === "About" ? null : "About"))
+              }
+              aria-expanded={aboutExpanded}
+              aria-label="Toggle About submenu"
+              className="p-2.5 text-white/80 hover:text-[#e9d33b]"
+            >
+              <ChevronDown
+                aria-hidden="true"
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  aboutExpanded ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          </div>
           {aboutExpanded && (
             <div className="mb-2 flex flex-col gap-1 pl-4">
               {aboutNavLinks.map(({ label, href }) => (

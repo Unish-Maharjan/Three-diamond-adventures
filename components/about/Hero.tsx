@@ -8,7 +8,8 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const title = "Rooted in Nepal, built for high peaks.";
+const primaryTitle = "Rooted in Nepal,";
+const accentTitle = "built for high peaks.";
 
 // Eased fade: white -> soft sky blue -> clear
 const mist = `linear-gradient(to top,
@@ -81,16 +82,28 @@ export default function Hero() {
       {/* Headline: z-10 keeps it behind the clouds (z-20) */}
       <div className="hero-copy relative z-10 flex h-full items-end justify-center px-[5%] pb-48 text-center sm:pb-56 lg:pb-60">
         <h1
-          aria-label={title}
-          className="max-w-[20ch] font-oswald text-4xl font-semibold uppercase leading-tight tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)] sm:text-5xl md:text-6xl lg:text-7xl"
+          aria-label={`${primaryTitle} ${accentTitle}`}
+          className="max-w-[20ch] font-oswald text-4xl font-bold leading-[0.98] tracking-tight
+           drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)] sm:text-5xl lg:text-[60px]"
         >
-          {title.split(" ").map((word, i) => (
-            <Fragment key={i}>
-              <span aria-hidden="true" className="inline-block overflow-hidden pb-1 align-bottom">
-                <span className="hero-word inline-block">{word}</span>
-              </span>{" "}
-            </Fragment>
-          ))}
+          <span aria-hidden="true" className="block uppercase">
+            {primaryTitle.split(" ").map((word, i) => (
+              <Fragment key={`primary-${i}`}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
+                  <span className="hero-word inline-block">{word}</span>
+                </span>{" "}
+              </Fragment>
+            ))}
+          </span>
+          <span aria-hidden="true" className="mt-1 block uppercase">
+            {accentTitle.split(" ").map((word, i) => (
+              <Fragment key={`accent-${i}`}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
+                  <span className="hero-word inline-block">{word}</span>
+                </span>{" "}
+              </Fragment>
+            ))}
+          </span>
         </h1>
       </div>
     </section>

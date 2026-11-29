@@ -49,7 +49,7 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Intro + Direct Contact Info */}
           <div className="lg:col-span-6">
-            <h1 className="font-sans text-4xl font-bold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[4rem] lg:leading-[1.05]">
+            <h1 className="font-oswald text-4xl font-bold uppercase tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[60px] lg:leading-[1.05]">
               Contact Us
             </h1>
 
@@ -84,7 +84,7 @@ export default function ContactSection() {
                   className="h-5 w-5 shrink-0 stroke-[1.6] text-white"
                 />
                 <a
-                  href=""
+                  href="tel:+9779860107268"
                   className="transition-colors hover:text-white"
                 >
                   +977 986-0107268

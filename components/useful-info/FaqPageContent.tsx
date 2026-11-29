@@ -79,7 +79,7 @@ export default function FaqPageContent() {
         </div>
 
         {/* Bottom CTA */}
-        <section className="mt-14 rounded-2xl bg-primary p-7 text-white sm:p-10">
+        <section className="mt-14 bg-primary p-7 text-white sm:p-10">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
               <h2 className="font-oswald text-2xl font-bold uppercase tracking-tight sm:text-3xl">

@@ -154,7 +154,7 @@ export default function Trekkinggrid() {
       <SectionHeading title="Explore Trekking Packages" />
 
       {/* Filter & View Mode Toolbar */}
-      <div className="mb-8 flex flex-col gap-4 rounded-2xl sm:mb-10 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mb-8 flex flex-col gap-4 -2xl sm:mb-10 sm:p-4 lg:flex-row lg:items-center lg:justify-between">
         {/* Category Pills */}
         <div
           role="tablist"
@@ -170,7 +170,7 @@ export default function Trekkinggrid() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category)}
-                className={`shrink-0 rounded-full px-4 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`shrink-0 -full px-4 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   active
                     ? "bg-primary text-white shadow-sm"
                     : "border border-slate-200 bg-white text-slate-600 hover:border-primary/40 hover:text-primary"
@@ -196,7 +196,7 @@ export default function Trekkinggrid() {
           ))}
         </MobileDragCarousel>
       ) : comparedTreks.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-16 text-center">
+        <div className="-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-16 text-center">
           <p className="font-oswald text-2xl font-bold uppercase text-primary">
             No Treks Selected to Compare
           </p>
@@ -216,7 +216,7 @@ export default function Trekkinggrid() {
           </div>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-x-auto -2xl border border-slate-200 bg-white shadow-xs">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/80">
@@ -233,7 +233,7 @@ export default function Trekkinggrid() {
                         type="button"
                         onClick={() => toggleCompare(trek.id)}
                         aria-label={`Remove ${trek.title} from comparison`}
-                        className="rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-200/70 hover:text-slate-700"
+                        className="-full p-1 text-slate-400 transition-colors hover:bg-slate-200/70 hover:text-slate-700"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -287,7 +287,7 @@ export default function Trekkinggrid() {
                       {trek.attractions.map((item) => (
                         <span
                           key={item}
-                          className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs"
+                          className="-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs"
                         >
                           {item}
                         </span>

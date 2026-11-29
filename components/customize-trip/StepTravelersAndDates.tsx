@@ -19,7 +19,7 @@ const TRAVEL_ICONS: Record<string, typeof User> = {
 };
 
 const inputClass =
-  "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-sans text-sm text-primary focus:border-[#C6A76B] focus:outline-none";
+  "mt-1.5 w-full -xl border border-slate-200 bg-white px-4 py-2.5 font-sans text-sm text-primary focus:border-[#C6A76B] focus:outline-none";
 
 const labelClass =
   "block font-sans text-xs font-semibold uppercase tracking-wider text-slate-600";
@@ -40,7 +40,7 @@ export function StepTravelers({ data, onUpdate }: StepProps) {
                 key={item.label}
                 type="button"
                 onClick={() => onUpdate({ travelType: item.label })}
-                className={`flex flex-col items-center justify-center rounded-2xl border px-4 py-8 text-center transition-all ${
+                className={`flex flex-col items-center justify-center -2xl border px-4 py-8 text-center transition-all ${
                   active
                     ? "border-primary bg-primary/5 ring-1 ring-primary"
                     : "border-slate-200 bg-white hover:border-slate-400/80"
@@ -72,7 +72,7 @@ export function StepTravelers({ data, onUpdate }: StepProps) {
                 key={size}
                 type="button"
                 onClick={() => onUpdate({ groupSize: size })}
-                className={`rounded-full px-4 py-2 font-sans text-xs font-semibold transition-colors ${
+                className={`-full px-4 py-2 font-sans text-xs font-semibold transition-colors ${
                   data.groupSize === size
                     ? "bg-primary text-white"
                     : "border border-slate-200 bg-white text-slate-700 hover:border-slate-400/80"
@@ -117,7 +117,7 @@ export function StepDates({ data, onUpdate }: StepProps) {
                 key={opt}
                 type="button"
                 onClick={() => onUpdate({ flexibility: opt })}
-                className={`rounded-full px-3.5 py-2 font-sans text-xs font-semibold transition-colors ${
+                className={`-full px-3.5 py-2 font-sans text-xs font-semibold transition-colors ${
                   data.flexibility === opt
                     ? "bg-primary text-white"
                     : "border border-slate-200 bg-white text-slate-700 hover:border-slate-400/80"
@@ -138,7 +138,7 @@ export function StepDates({ data, onUpdate }: StepProps) {
               key={dur}
               type="button"
               onClick={() => onUpdate({ duration: dur })}
-              className={`rounded-full px-4 py-2 font-sans text-xs font-semibold transition-colors ${
+              className={`-full px-4 py-2 font-sans text-xs font-semibold transition-colors ${
                 data.duration === dur
                   ? "bg-primary text-white"
                   : "border border-slate-200 bg-white text-slate-700 hover:border-slate-400/80"

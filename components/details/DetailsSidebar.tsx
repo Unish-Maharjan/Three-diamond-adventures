@@ -66,10 +66,9 @@ export default function DetailsSidebar({
 
           <div className="mt-6 space-y-3">
             <Button
-              type="button"
+              href="/booking/everest-base-camp"
               variant="primary"
               fullWidth
-              onClick={onOpenInquiry}
               className="h-11! font-semibold!"
             >
               Book Now

@@ -57,7 +57,8 @@ export function SectionHeading({
 
       {subtitle && (
         <p
-          className={`mt-2 sm:mt-3 text-sm sm:text-base text-slate-600 font-sans max-w-xl ${alignment.subtitle} ${subtitleClassName}`.trim()}
+          className={`mt-2 sm:mt-3 text-sm sm:text-base text-slate-600
+             font-sans max-w-xl ${alignment.subtitle} ${subtitleClassName}`.trim()}
         >
           {subtitle}
         </p>

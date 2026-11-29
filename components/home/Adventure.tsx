@@ -8,25 +8,25 @@ const products = [
     description:
       "Designed for busy professionals, our Fast-Track schedules deliver safe.",
     image: "/home/adventure/rafting.jpg",
-    href: "/treks/fast-track",
+    href: "/activities",
   },
   {
     title: "Bungee jumping",
     description: "The 14 highest mountains in the world, this is a risky approach in the world ",
     image: "/home/adventure/bungee-jumping.jpg",
-    href: "/treks/8000ers",
+    href: "/activities",
   },
   {
     title: "Paraglyding",
     description: "Summit Nepal's iconic trekking peaks with expert guides.",
     image: "/home/adventure/para.jpg",
-    href: "/treks/peak-climbing",
+    href: "/activities",
   },
   {
     title: "Jungle Safari",
     description: "Classic Himalayan journeys to the foot of the giants.",
     image: "/home/adventure/jungle.jpg",
-    href: "/treks/base-camp",
+    href: "/activities",
   },
 ];
 

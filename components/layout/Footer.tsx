@@ -65,10 +65,10 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative isolate flex min-h-svh flex-col justify-between overflow-hidden bg-white text-slate-800">
+    <footer className="relative isolate flex flex-col justify-between overflow-hidden bg-white text-slate-800 md:min-h-svh">
       {/* Top Content Area */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-14 pb-10 sm:px-8 sm:pt-16 lg:px-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-12 pb-8 sm:px-8 sm:pt-16 sm:pb-10 lg:px-10">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-12 md:gap-8">
           {/* Brand Column */}
           <div className="md:col-span-5">
             <Link
@@ -80,7 +80,7 @@ export default function Footer() {
               </span>
             </Link>
 
-            <p className="mt-4 max-w-xs font-sans text-sm leading-relaxed text-slate-600">
+            <p className="mt-3 max-w-sm font-sans text-sm leading-relaxed text-slate-600 sm:mt-4">
               Licensed Sherpa-led treks, high-altitude expeditions, and
               tailor-made Himalayan journeys across Nepal.
             </p>
@@ -94,7 +94,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={label}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:border-slate-400/80 hover:text-primary"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:border-slate-400/80 hover:text-primary"
                   >
                     <FontAwesomeIcon
                       icon={icon}
@@ -105,29 +105,21 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-
-            {/* Status / Trust Pill */}
-            {/* <div className="mt-7 inline-flex items-center gap-2 font-sans text-xs font-medium text-slate-700">
-              <CheckCircle2
-                aria-hidden="true"
-                className="h-4 w-4 text-emerald-600"
-              />
-              <span>2026 Trek &amp; Expedition Departures Open</span>
-            </div> */}
           </div>
 
-          {/* Menu Links */}
-          <div className="md:col-span-2">
-            <FooterColumn title="Menu" links={menuLinks} />
-          </div>
+          {/* Menu & Navigation Links (2 columns side-by-side on mobile) */}
+          <div className="grid grid-cols-2 gap-6 sm:gap-8 md:contents">
+            <div className="md:col-span-2">
+              <FooterColumn title="Menu" links={menuLinks} />
+            </div>
 
-          {/* Navigation Links */}
-          <div className="md:col-span-2">
-            <FooterColumn title="Navigation" links={navigationLinks} />
+            <div className="md:col-span-2">
+              <FooterColumn title="Navigation" links={navigationLinks} />
+            </div>
           </div>
 
           {/* Contact Info */}
-          <div className="md:col-span-3">
+          <div className="min-w-0 md:col-span-3">
             <h2 className="mb-4 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
               Contact Info
             </h2>
@@ -136,7 +128,7 @@ export default function Footer() {
                 <FontAwesomeIcon
                   icon={faPhone}
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 text-primary"
+                  className="h-3.5 w-3.5 shrink-0 text-primary"
                 />
                 <a href="tel:+9779860107268" className="hover:text-primary">
                   +977 986-0107268
@@ -148,7 +140,7 @@ export default function Footer() {
                   aria-hidden="true"
                   className="mt-1 h-3.5 w-3.5 shrink-0 text-primary"
                 />
-                <span className="flex flex-col gap-1 break-all sm:break-normal">
+                <span className="flex min-w-0 flex-col gap-1 break-words">
                   <a
                     href="mailto:info@threediamondadventures.com"
                     className="hover:text-primary"
@@ -167,7 +159,7 @@ export default function Footer() {
                 <FontAwesomeIcon
                   icon={faClock}
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 text-primary"
+                  className="h-3.5 w-3.5 shrink-0 text-primary"
                 />
                 <span>Working hours: Everyday</span>
               </li>
@@ -177,33 +169,33 @@ export default function Footer() {
       </div>
 
       {/* Bottom Illustrated Landscape Background + Bottom Copyright Bar */}
-      <div className="relative mt-auto flex min-h-85 w-full flex-1 flex-col justify-end overflow-hidden sm:min-h-100 md:min-h-110">
+      <div className="relative mt-auto flex min-h-56 w-full flex-1 flex-col justify-end overflow-hidden sm:min-h-80 md:min-h-104 lg:min-h-110">
         <Image
           src="/home/footer (2).png"
           alt=""
           aria-hidden="true"
           fill
-          sizes="90vw"
+          sizes="100vw"
           className="pointer-events-none object-cover object-bottom"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-linear-to-b from-white via-white/60 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-linear-to-b from-white via-white/60 to-transparent sm:h-16"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-black/75 via-black/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-black/80 via-black/45 to-transparent"
         />
 
         {/* Bottom Utility Bar */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl border-t border-slate-100 flex-col items-start justify-between gap-4 px-6 pb-6 pt-6 font-sans text-xs font-medium text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] sm:flex-row sm:items-center sm:px-8 sm:text-sm lg:px-10">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/20 px-5 pt-5 pb-6 text-center font-sans text-xs font-medium text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] sm:flex-row sm:px-8 sm:text-left sm:text-sm lg:px-10">
           <p>© 2026 Three Diamond Adventures. All rights reserved.</p>
 
           <a
             href="https://webxnepal.com"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-3 text-white transition-opacity hover:opacity-90"
+            className="inline-flex flex-wrap items-center justify-center gap-2.5 text-white transition-opacity hover:opacity-90 sm:gap-3"
           >
             <span>Designed and developed by</span>
             <Image

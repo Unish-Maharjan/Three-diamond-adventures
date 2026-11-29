@@ -6,7 +6,7 @@ interface StepProps {
 }
 
 const inputClass =
-  "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 font-sans text-sm text-primary focus:border-[#C6A76B] focus:outline-none";
+  "mt-1.5 w-full -xl border border-slate-200 bg-white px-4 py-2.5 font-sans text-sm text-primary focus:border-[#C6A76B] focus:outline-none";
 
 const labelClass =
   "block font-sans text-xs font-semibold uppercase tracking-wider text-slate-600";
@@ -25,7 +25,7 @@ export function StepBudget({ data, onUpdate }: StepProps) {
               key={item.range}
               type="button"
               onClick={() => onUpdate({ budget: item.range })}
-              className={`rounded-xl border p-4 text-left transition-all ${
+              className={`-xl border p-4 text-left transition-all ${
                 active
                   ? "border-primary bg-primary/5 ring-1 ring-primary"
                   : "border-slate-200 hover:border-slate-400/70"

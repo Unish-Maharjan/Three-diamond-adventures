@@ -59,7 +59,7 @@ export default function WhyUs() {
               key={title}
               className="flex flex-col items-start text-left"
             >
-              <div className="mb-4 flex items-center justify-center text-primary">
+              <div className="mb-4 flex w-full items-center justify-center text-primary md:w-auto md:justify-start">
                 <Icon
                   aria-hidden="true"
                   className="h-7 w-7 sm:h-8 sm:w-8"
@@ -67,7 +67,7 @@ export default function WhyUs() {
                 />
               </div>
 
-              <h3 className="mb-2 font-oswald text-lg font-bold uppercase tracking-wider text-primary sm:mb-3 sm:text-xl">
+              <h3 className="mb-2 w-full text-center font-oswald text-lg font-bold uppercase tracking-wider text-primary sm:mb-3 sm:text-xl md:text-left">
                 {title}
               </h3>
 

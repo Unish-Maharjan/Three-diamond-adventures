@@ -137,7 +137,12 @@ export default function Header() {
       ref={headerRef}
       onMouseLeave={() => setOpenDropdown(null)}
       className={`fixed inset-x-0 top-0 z-40 text-white will-change-transform transition-[translate,opacity,background-color,box-shadow] ease-in-out ${
-        isScrolled || isMenuOpen || searchOpen || openDropdown !== null || pathname.startsWith("/blogs")
+        isScrolled ||
+        isMenuOpen ||
+        searchOpen ||
+        openDropdown !== null ||
+        pathname.startsWith("/blogs") ||
+        pathname.startsWith("/team")
           ? "bg-primary shadow-md"
           : "bg-transparent"
       } ${
@@ -209,17 +214,13 @@ export default function Header() {
               className="relative"
               onMouseEnter={() => handleOpenDropdown("About")}
             >
-              <button
-                type="button"
-                onClick={() =>
+              <Link
+                href="/about"
+                aria-current={pathname === "/about" ? "page" : undefined}
+                onClick={closeAll}
+                className={`inline-flex items-center gap-1 py-2 text-[11px] font-semibold uppercase tracking-[0.07em] transition-colors hover:text-[#e9d33b] xl:text-xs ${
+                  aboutNavLinks.some((link) => pathname === link.href) ||
                   openDropdown === "About"
-                    ? setOpenDropdown(null)
-                    : handleOpenDropdown("About")
-                }
-                aria-expanded={openDropdown === "About"}
-                aria-haspopup="true"
-                className={`inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.07em] transition-colors hover:text-[#e9d33b] xl:text-xs ${
-                  aboutNavLinks.some((link) => pathname === link.href) || openDropdown === "About"
                     ? "text-[#e9d33b]"
                     : "text-white/95"
                 }`}
@@ -231,7 +232,7 @@ export default function Header() {
                     openDropdown === "About" ? "rotate-180" : ""
                   }`}
                 />
-              </button>
+              </Link>
               {openDropdown === "About" && (
                 <div className="absolute left-0 top-full z-50 mt-2 min-w-44 
                border border-white/10 bg-primary p-2 shadow-xl">

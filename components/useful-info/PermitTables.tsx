@@ -20,7 +20,7 @@ export default function PermitTables() {
   return (
     <div className="space-y-14">
       {/* Intro */}
-      <section className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
+      <section className="border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
         <h2 className="font-oswald text-2xl font-bold uppercase tracking-tight text-primary sm:text-3xl">
           Understanding Trekking Permits in Nepal
         </h2>
@@ -55,7 +55,7 @@ export default function PermitTables() {
           Entry fees per person, per entry for major Himalayan trekking
           destinations:
         </p>
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-x-auto border border-slate-200 bg-white shadow-xs">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="border-b border-slate-200 bg-primary text-white">
@@ -102,7 +102,7 @@ export default function PermitTables() {
           separate from national park or conservation area entry fees, arranged
           through a registered trekking agency.
         </p>
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-x-auto border border-slate-200 bg-white shadow-xs">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="border-b border-slate-200 bg-primary text-white">
@@ -167,7 +167,7 @@ export default function PermitTables() {
           ))}
         </ul>
 
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="mt-6 overflow-x-auto border border-slate-200 bg-white shadow-xs">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-slate-200 bg-primary text-white">
@@ -206,7 +206,7 @@ export default function PermitTables() {
           teams climbing designated peaks, not to standard trekking journeys
           such as Everest Base Camp, Annapurna Base Camp, or Langtang Valley.
         </p>
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-x-auto border border-slate-200 bg-white shadow-xs">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-slate-200 bg-primary text-white">

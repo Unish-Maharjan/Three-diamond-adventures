@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown, Star } from "lucide-react";
+import MobileDragCarousel from "@/components/home/MobileDragCarousel";
 import DetailsSectionHeader from "./DetailsSectionHeader";
 import { FAQ_ITEMS, REVIEWS } from "./everestData";
 
@@ -83,11 +84,11 @@ export default function DetailsFaqAndReviews() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <MobileDragCarousel className="md:grid-cols-3" gapClassName="gap-6">
           {REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="relative flex min-h-[340px] flex-col justify-between overflow-hidden -[4px] border border-black/[0.04] bg-[#f4f4f2] p-7 sm:p-8"
+              className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[4px] border border-black/[0.04] bg-[#f4f4f2] p-7 sm:p-8"
             >
               <div>
                 <QuoteIcon />
@@ -106,7 +107,7 @@ export default function DetailsFaqAndReviews() {
               </footer>
             </article>
           ))}
-        </div>
+        </MobileDragCarousel>
       </section>
     </>
   );

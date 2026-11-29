@@ -37,7 +37,7 @@ export default function TravelAdvisoryPage() {
       {/* Main Content */}
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         {/* Intro */}
-        <section className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
+        <section className="border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
           <h2 className="font-oswald text-2xl font-bold uppercase tracking-tight text-primary sm:text-3xl">
             Travel with Confidence, Explore Nepal with Peace of Mind
           </h2>
@@ -59,7 +59,7 @@ export default function TravelAdvisoryPage() {
         </section>
 
         {/* First Guidance Section */}
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+        <section className="border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
           <h2 className="font-oswald text-2xl font-bold uppercase tracking-tight text-primary sm:text-3xl">
             {ADVISORY_SECTIONS[0].title}
           </h2>
@@ -71,7 +71,7 @@ export default function TravelAdvisoryPage() {
         </section>
 
         {/* Emergency Evacuation & High-Altitude Protection */}
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+        <section className="border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
           <div className="flex items-center gap-2.5">
             <ShieldAlert
               aria-hidden="true"
@@ -117,7 +117,7 @@ export default function TravelAdvisoryPage() {
           {ADVISORY_SECTIONS.slice(1).map((section) => (
             <section
               key={section.title}
-              className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
+              className="border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
             >
               <h2 className="font-oswald text-2xl font-bold uppercase tracking-tight text-primary">
                 {section.title}
@@ -132,7 +132,7 @@ export default function TravelAdvisoryPage() {
         </div>
 
         {/* Prepare Before You Depart */}
-        <section className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
+        <section className="border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
           <div className="flex items-center gap-2.5">
             <ShieldCheck
               aria-hidden="true"
@@ -152,7 +152,7 @@ export default function TravelAdvisoryPage() {
                 key={item}
                 className="flex items-start gap-3 font-sans text-sm text-slate-700"
               >
-                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-primary text-white">
+                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center bg-primary text-white">
                   <Check aria-hidden="true" className="h-3.5 w-3.5" />
                 </span>
                 <span>{item}</span>
@@ -162,7 +162,7 @@ export default function TravelAdvisoryPage() {
         </section>
 
         {/* CTA Banner */}
-        <section className="rounded-2xl bg-primary p-7 text-white sm:p-10">
+        <section className="bg-primary p-7 text-white sm:p-10">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-2xl">
               <h2 className="font-oswald text-2xl font-bold uppercase tracking-tight sm:text-3xl">
@@ -182,7 +182,7 @@ export default function TravelAdvisoryPage() {
         </section>
 
         {/* Disclaimer */}
-        <section className="rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-6">
+        <section className="border border-amber-200/80 bg-amber-50/50 p-5 sm:p-6">
           <div className="flex items-start gap-3">
             <AlertTriangle
               aria-hidden="true"

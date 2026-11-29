@@ -122,7 +122,7 @@ export default function TrekkingPackageCard({
             View Itinerary
           </Button>
           <Button
-            href={`/trekking/${trek.id}`}
+            href={`/booking/${trek.id}`}
             variant="primary"
             fullWidth
             arrow

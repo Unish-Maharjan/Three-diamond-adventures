@@ -57,12 +57,10 @@ export default function Trekkinghero() {
         <div className="hero-copy w-full max-w-[680px] text-left">
           <h1
             id="trekking-hero-heading"
-            className="font-oswald text-[clamp(2.6rem,5.2vw,4.75rem)] font-bold uppercase leading-[0.98] tracking-[-0.025em] text-white"
+            className="font-oswald text-4xl font-bold uppercase leading-[0.98] tracking-[-0.025em] text-white sm:text-5xl lg:text-[60px]"
           >
             <span className="block">Rooted in Nepal,</span>
-            <span className="mt-2 block font-playfair text-[0.82em] font-normal italic normal-case leading-[1.08] tracking-[-0.035em]">
-              made for high peaks.
-            </span>
+            <span className="mt-1 block">made for high peaks.</span>
           </h1>
           <p className="mt-5 max-w-[48ch] font-sans text-sm leading-relaxed text-white/90 sm:text-base">
             Thoughtful Himalayan treks, led by local guides who know every trail.

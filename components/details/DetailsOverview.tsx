@@ -71,7 +71,7 @@ export default function DetailsOverview() {
       </div>
 
       {/* Highlights */}
-      <div className="mt-8 -2xl border border-slate-200/80 bg-slate-50/60 p-6">
+      <div id="highlights" className="mt-8 -2xl border border-slate-200/80 bg-slate-50/60 p-6">
         <h3 className="font-oswald text-xl font-bold uppercase tracking-tight text-primary">
           Trip Highlights
         </h3>

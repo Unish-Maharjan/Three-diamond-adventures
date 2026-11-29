@@ -32,7 +32,7 @@ export function StepDestination({ data, onUpdate }: StepProps) {
               key={dest.name}
               type="button"
               onClick={() => onUpdate({ destination: dest.name })}
-              className={`group overflow-hidden rounded-2xl border text-left transition-all ${
+              className={`group overflow-hidden -2xl border text-left transition-all ${
                 active
                   ? "border-primary ring-2 ring-primary"
                   : "border-slate-200 hover:border-slate-400/70"
@@ -47,7 +47,7 @@ export function StepDestination({ data, onUpdate }: StepProps) {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 {active && (
-                  <span className="absolute right-2.5 top-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-white">
+                  <span className="absolute right-2.5 top-2.5 inline-flex h-6 w-6 items-center justify-center -full bg-primary text-white">
                     <Check className="h-3.5 w-3.5" />
                   </span>
                 )}
@@ -83,7 +83,7 @@ export function StepAccommodation({ data, onUpdate }: StepProps) {
               key={item.name}
               type="button"
               onClick={() => onUpdate({ accommodation: item.name })}
-              className={`flex flex-col items-center justify-center rounded-2xl border 
+              className={`flex flex-col items-center justify-center -2xl border 
                 px-4 py-8 text-center transition-all ${
                 active
                   ? "border-primary bg-primary/5 ring-1 ring-primary"

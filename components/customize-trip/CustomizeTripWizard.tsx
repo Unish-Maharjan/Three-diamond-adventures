@@ -77,10 +77,10 @@ export default function CustomizeTripWizard() {
         />
 
         {/* Form Card */}
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+        <div className="-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
           {submitted ? (
             <div className="py-8 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center -full bg-emerald-100 text-emerald-700">
                 <Check className="h-7 w-7" />
               </div>
               <h2 className="mt-4 font-oswald text-3xl font-bold uppercase text-primary">

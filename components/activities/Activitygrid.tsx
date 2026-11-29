@@ -131,7 +131,7 @@ export default function Activitygrid() {
         <div
           role="tablist"
           aria-label="Activity categories"
-          className="flex flex-wrap items-center gap-2"
+          className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
         >
           {CATEGORIES.map((category) => {
             const isActive = selectedCategory === category;
@@ -142,7 +142,7 @@ export default function Activitygrid() {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-none px-4 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A76B] sm:text-[13px] ${
+                className={`shrink-0 rounded-none px-4 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A76B] sm:text-[13px] ${
                   isActive
                     ? "bg-primary text-white"
                     : "border border-slate-200/80 bg-white text-slate-700 hover:border-slate-400/80 hover:text-primary"

@@ -20,7 +20,7 @@ export default function VisaSectionsPrimary() {
   return (
     <div className="space-y-12">
       {/* Intro */}
-      <section className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
+      <section className="border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
         <h2 className="font-oswald text-2xl font-bold uppercase tracking-tight text-primary sm:text-3xl">
           Plan Your Visit to Nepal with Confidence
         </h2>
@@ -46,7 +46,7 @@ export default function VisaSectionsPrimary() {
       </section>
 
       {/* 1. Do You Need a Visa? */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+      <section className="border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
         <SectionTitle num="01" title="1. Do You Need a Visa to Visit Nepal?" />
         <div className="space-y-3 font-sans text-sm leading-relaxed text-slate-600 sm:text-base">
           <p>
@@ -70,7 +70,7 @@ export default function VisaSectionsPrimary() {
       <section>
         <SectionTitle num="02" title="2. Where Can You Apply for a Nepal Visa?" />
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+          <div className="border border-slate-200/80 bg-white p-6 shadow-xs">
             <h3 className="font-oswald text-xl font-bold uppercase tracking-tight text-primary">
               Visa on Arrival
             </h3>
@@ -80,7 +80,7 @@ export default function VisaSectionsPrimary() {
               designated international airports and land entry points.
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+          <div className="border border-slate-200/80 bg-white p-6 shadow-xs">
             <h3 className="font-oswald text-xl font-bold uppercase tracking-tight text-primary">
               Apply Before Travelling
             </h3>
@@ -99,12 +99,12 @@ export default function VisaSectionsPrimary() {
       </section>
 
       {/* 3. Online Visa Application Process */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+      <section className="border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
         <SectionTitle num="03" title="3. Online Visa Application Process" />
         <ol className="mt-4 space-y-3">
           {APPLICATION_STEPS.map((step, idx) => (
             <li key={step} className="flex items-start gap-3.5">
-              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-primary font-oswald text-xs font-bold text-white">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center bg-primary font-oswald text-xs font-bold text-white">
                 {idx + 1}
               </span>
               <span className="font-sans text-sm leading-relaxed text-slate-700">
@@ -117,7 +117,7 @@ export default function VisaSectionsPrimary() {
           The online application receipt is generally valid for 15 days, so plan
           your application close to your arrival date.
         </p>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 bg-slate-50 px-5 py-4">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border border-slate-200/80 bg-slate-50 px-5 py-4">
           <div>
             <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[#C6A76B]">
               Official Visa Application Portal
@@ -153,7 +153,7 @@ export default function VisaSectionsPrimary() {
           {NON_VOA_COUNTRIES.map((country, idx) => (
             <div
               key={country}
-              className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white px-4 py-3 shadow-xs"
+              className="flex items-center gap-3 border border-slate-200/80 bg-white px-4 py-3 shadow-xs"
             >
               <span className="font-oswald text-sm font-bold text-[#C6A76B]">
                 {String(idx + 1).padStart(2, "0")}
@@ -172,7 +172,7 @@ export default function VisaSectionsPrimary() {
       </section>
 
       {/* 5. Documents Required */}
-      <section className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
+      <section className="border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
         <SectionTitle
           num="05"
           title="5. Documents Required for a Tourist Visa"

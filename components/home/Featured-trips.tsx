@@ -9,19 +9,19 @@ const products = [
     description:
       "Designed for busy professionals, our Fast-Track schedules deliver safe.",
     image: "/home/product/product-1.jpg",
-    href: "/treks/fast-track",
+    href: "/trekking",
   },
   {
     title: "8000ers",
     description: "The 14 highest mountains in the world, this is a risky approach in the world ",
     image: "/home/product/product-2.jpg",
-    href: "/treks/8000ers",
+    href: "/expedition",
   },
   {
     title: "Peak Climbing",
     description: "Summit Nepal's iconic trekking peaks with expert guides.",
     image: "/home/product/product-3.jpg",
-    href: "/treks/peak-climbing",
+    href: "/expedition",
   },
   {
     title: "Base Camp Treks",

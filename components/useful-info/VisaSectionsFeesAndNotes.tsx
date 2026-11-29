@@ -16,7 +16,7 @@ export default function VisaSectionsFeesAndNotes() {
           <h2 className="mb-4 font-oswald text-2xl font-bold uppercase tracking-tight text-primary">
             6. Nepal Tourist Visa Fees
           </h2>
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+          <div className="overflow-hidden border border-slate-200 bg-white shadow-xs">
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-slate-200 bg-primary text-white">
@@ -49,7 +49,7 @@ export default function VisaSectionsFeesAndNotes() {
           <h2 className="mb-4 font-oswald text-2xl font-bold uppercase tracking-tight text-primary">
             7. Tourist Visa Extension Fees
           </h2>
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+          <div className="overflow-hidden border border-slate-200 bg-white shadow-xs">
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-slate-200 bg-primary text-white">
@@ -81,7 +81,7 @@ export default function VisaSectionsFeesAndNotes() {
       </div>
 
       {/* 8. Gratis Visas */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+      <section className="border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
         <h2 className="font-oswald text-2xl font-bold uppercase tracking-tight text-primary sm:text-3xl">
           8. Gratis (Free) Tourist Visas
         </h2>
@@ -114,7 +114,7 @@ export default function VisaSectionsFeesAndNotes() {
           {VISA_IMPORTANT_INFO.map((item) => (
             <div
               key={item.title}
-              className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-colors hover:border-slate-400/80"
+              className="border border-slate-200/80 bg-white p-5 shadow-xs transition-colors hover:border-slate-400/80"
             >
               <Info aria-hidden="true" className="h-4 w-4 text-[#C6A76B]" />
               <h3 className="mt-2.5 font-oswald text-lg font-bold uppercase tracking-tight text-primary">
@@ -129,7 +129,7 @@ export default function VisaSectionsFeesAndNotes() {
       </section>
 
       {/* CTA Banner */}
-      <section className="rounded-2xl bg-primary p-7 text-white sm:p-10">
+      <section className="bg-primary p-7 text-white sm:p-10">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <h2 className="font-oswald text-2xl font-bold uppercase tracking-tight sm:text-3xl">
@@ -154,7 +154,7 @@ export default function VisaSectionsFeesAndNotes() {
       </section>
 
       {/* Disclaimer */}
-      <section className="rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-6">
+      <section className="border border-amber-200/80 bg-amber-50/50 p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <AlertTriangle
             aria-hidden="true"

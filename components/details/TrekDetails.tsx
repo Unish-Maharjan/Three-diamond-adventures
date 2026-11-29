@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Backpack,
   CircleHelp,
@@ -15,6 +15,7 @@ import {
   Zap,
 } from "lucide-react";
 import Button from "@/components/ui/Button";
+import MobileDragCarousel from "@/components/home/MobileDragCarousel";
 import TrekkingPackageCard from "@/components/trekking/TrekkingPackageCard";
 import DetailsFaqAndReviews from "./DetailsFaqAndReviews";
 import DetailsGearAndSeasons from "./DetailsGearAndSeasons";
@@ -27,7 +28,7 @@ import DetailsSidebar from "./DetailsSidebar";
 import { RELATED_TREKS } from "./everestData";
 
 const SECTION_TABS = [
-  { id: "highlights", target: "overview", label: "Highlights", icon: Zap },
+  { id: "highlights", target: "highlights", label: "Highlights", icon: Zap },
   { id: "overview", target: "overview", label: "Overview", icon: Eye },
   { id: "itinerary", target: "itinerary", label: "Itinerary", icon: List },
   { id: "preparation", target: "gear", label: "Preparation", icon: Mountain },
@@ -44,6 +45,45 @@ export default function TrekDetails() {
   const [mapOpen, setMapOpen] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [comparedIds, setComparedIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    const sections = [
+      ...new Set(
+        SECTION_TABS.map(({ target }) => document.getElementById(target)).filter(
+          (section): section is HTMLElement => section !== null,
+        ),
+      ),
+    ];
+
+    const observer = new IntersectionObserver(
+      () => {
+        const marker = 132;
+        const measuredSections = sections.map((section) => ({
+          section,
+          rect: section.getBoundingClientRect(),
+        }));
+        const currentSection =
+          measuredSections
+            .filter(({ rect }) => rect.top <= marker && rect.bottom > marker)
+            .sort((a, b) => b.rect.top - a.rect.top)[0]?.section ??
+          measuredSections.sort(
+            (a, b) =>
+              Math.abs(a.rect.top - marker) - Math.abs(b.rect.top - marker),
+          )[0]?.section;
+
+        if (!currentSection) return;
+
+        const currentTab = SECTION_TABS.find(
+          (tab) => tab.id === currentSection.id,
+        ) ?? SECTION_TABS.find((tab) => tab.target === currentSection.id);
+        if (currentTab) setActiveTab(currentTab.id);
+      },
+      { rootMargin: "-132px 0px -55% 0px", threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   const scrollToSection = (tabId: string, sectionId: string) => {
     setActiveTab(tabId);
@@ -92,11 +132,10 @@ export default function TrekDetails() {
                 <span>0 reviews</span>
               </button>
               <Button
-                type="button"
+                href="/booking/everest-base-camp"
                 variant="primary"
                 size="sm"
                 arrow
-                onClick={() => setInquiryOpen(true)}
                 className="h-12! shrink-0 px-6! font-semibold!"
               >
                 Book Now
@@ -159,7 +198,10 @@ export default function TrekDetails() {
             eyebrow="Continue Exploring"
             title="Related Himalayan Treks"
           />
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <MobileDragCarousel
+            className="md:grid-cols-2 lg:grid-cols-3"
+            gapClassName="gap-6"
+          >
             {RELATED_TREKS.map((trek) => (
               <TrekkingPackageCard
                 key={trek.id}
@@ -168,7 +210,7 @@ export default function TrekDetails() {
                 onToggleCompare={toggleCompare}
               />
             ))}
-          </div>
+          </MobileDragCarousel>
         </section>
       </div>
 
