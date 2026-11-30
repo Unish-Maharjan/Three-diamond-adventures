@@ -30,7 +30,7 @@ export default function FinalCta() {
           >
             THE MOUNTAINS ARE CALLING.
           </h2>
-        <Button href="/" variant="primary" className="mt-8 border-2 border-white hover:border-2 hover:border-primary">Explore with us</Button>
+        <Button href="/contact" variant="primary" className="mt-8 border-2 border-white hover:border-2 hover:border-primary">Explore with us</Button>
         </div>
       </div>
     </section>

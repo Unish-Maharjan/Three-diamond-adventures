@@ -50,14 +50,14 @@ export default function WhyUs() {
         <SectionHeading
           id="why-us-heading"
           title="Why Choose Us"
-          subtitle="Local knowledge, thoughtful planning, and a genuine connection to the mountains make every journey with us worth remembering."
+          subtitle="Local knowledge, thoughtful planning, and a genuine connection to the mountains."
         />
 
         <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-12 xl:gap-14">
           {features.map(({ icon: Icon, title, description }) => (
             <div
               key={title}
-              className="flex flex-col items-start text-left"
+              className="flex flex-col items-center text-center md:items-start md:text-left"
             >
               <div className="mb-4 flex w-full items-center justify-center text-primary md:w-auto md:justify-start">
                 <Icon
@@ -71,7 +71,7 @@ export default function WhyUs() {
                 {title}
               </h3>
 
-              <p className="font-sans text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+              <p className="text-center font-sans text-sm leading-relaxed text-slate-600 sm:text-[15px] md:text-left">
                 {description}
               </p>
             </div>

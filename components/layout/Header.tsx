@@ -115,6 +115,18 @@ export default function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
+  }, [isMenuOpen]);
+
   const isSamePath = scrollState.path === pathname;
   const isScrolled = isSamePath ? scrollState.scrolled : false;
   const isHidden =
@@ -137,10 +149,10 @@ export default function Header() {
 
   return (
     <>
-      {openDropdown !== null && (
+      {(openDropdown !== null || isMenuOpen) && (
         <div
           aria-hidden="true"
-          onClick={() => setOpenDropdown(null)}
+          onClick={closeAll}
           className="fixed inset-0 z-30 bg-slate-950/25 backdrop-blur-sm transition-opacity duration-200"
         />
       )}
@@ -332,6 +344,7 @@ export default function Header() {
             type="button"
             onClick={() => {
               setOpenDropdown(null);
+              setMenuOpenPath(null);
               setSearchOpen((prev) => !prev);
             }}
             aria-expanded={searchOpen}

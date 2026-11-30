@@ -315,7 +315,7 @@ export default function Hero() {
 
       {/* Controls */}
       <div className="absolute inset-x-0 bottom-6 z-20 sm:bottom-10">
-        <div className={`${container} flex items-center justify-end gap-5`}>
+        <div className={`${container} flex items-center justify-center gap-5 sm:justify-end`}>
           {/* Dots (hidden on mobile) */}
           <div role="group" aria-label="Choose a hero slide" className="hidden items-center gap-2 sm:flex">
             {slides.map((slide, index) => (
