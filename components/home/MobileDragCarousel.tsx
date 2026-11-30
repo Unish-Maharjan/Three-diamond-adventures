@@ -63,7 +63,7 @@ export default function MobileDragCarousel({
     <>
       <div
         ref={trackRef}
-        className={`-mx-[5.55%] flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-[5.55%] pb-2 touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:px-0 sm:pb-0 sm:snap-none sm:overflow-visible sm:overscroll-auto ${gapClassName} ${className}`}
+        className={`-mx-[5.55%] flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-[5.55%] pb-2 touch-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:px-0 sm:pb-0 sm:snap-none sm:overflow-visible sm:overscroll-auto ${gapClassName} ${className}`}
         onPointerDown={(event) => {
           if (event.pointerType !== "mouse" || event.button !== 0) return;
           const track = trackRef.current;

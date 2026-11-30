@@ -38,7 +38,7 @@ const POSTS: BlogPost[] = [
     href: "/blogs/himalayan-culture",
   },
   {
-    id: "post-1",
+    id: "post-4",
     title: "Exploring the Annapurna Circuit",
     date: "2024-09-12",
     excerpt: "A step‑by‑step guide to trekking the Annapurna Circuit, covering logistics, gear, and breathtaking vistas.",
@@ -46,7 +46,7 @@ const POSTS: BlogPost[] = [
     href: "/blogs/exploring-annapurna",
   },
   {
-    id: "post-2",
+    id: "post-5",
     title: "How to Prepare for High‑Altitude Treks",
     date: "2024-08-28",
     excerpt: "Tips on acclimatization, nutrition, and training to stay safe on the world’s highest peaks.",
@@ -54,7 +54,7 @@ const POSTS: BlogPost[] = [
     href: "/blogs/high-altitude-prep",
   },
   {
-    id: "post-3",
+    id: "post-6",
     title: "Cultural Gems of the Himalayas",
     date: "2024-07-15",
     excerpt: "Discover the villages, festivals, and traditions that make a Himalayan trek unforgettable.",
@@ -62,7 +62,7 @@ const POSTS: BlogPost[] = [
     href: "/blogs/himalayan-culture",
   },
   {
-    id: "post-1",
+    id: "post-7",
     title: "Exploring the Annapurna Circuit",
     date: "2024-09-12",
     excerpt: "A step‑by‑step guide to trekking the Annapurna Circuit, covering logistics, gear, and breathtaking vistas.",
@@ -70,7 +70,7 @@ const POSTS: BlogPost[] = [
     href: "/blogs/exploring-annapurna",
   },
   {
-    id: "post-2",
+    id: "post-8",
     title: "How to Prepare for High‑Altitude Treks",
     date: "2024-08-28",
     excerpt: "Tips on acclimatization, nutrition, and training to stay safe on the world’s highest peaks.",
@@ -78,7 +78,7 @@ const POSTS: BlogPost[] = [
     href: "/blogs/high-altitude-prep",
   },
   {
-    id: "post-3",
+    id: "post-9",
     title: "Cultural Gems of the Himalayas",
     date: "2024-07-15",
     excerpt: "Discover the villages, festivals, and traditions that make a Himalayan trek unforgettable.",

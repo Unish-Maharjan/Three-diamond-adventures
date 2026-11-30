@@ -75,12 +75,12 @@ function StatCard({ stat, inView }: { stat: StatItem; inView: boolean }) {
   const formattedNumber = current.toLocaleString("en-US");
 
   return (
-    <div className="flex flex-col items-center justify-center text-center px-4">
-      <span className="font-oswald text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-normal leading-none tracking-tight text-primary select-none">
+    <div className="flex min-w-0 flex-col items-center justify-center text-center px-0 sm:px-4">
+      <span className="font-oswald text-3xl sm:text-6xl md:text-7xl lg:text-[76px] font-normal leading-none tracking-tight text-primary select-none">
         {formattedNumber}
         {stat.suffix}
       </span>
-      <span className="font-sans text-[11px] sm:text-xs md:text-[13px] font-medium tracking-[0.16em] sm:tracking-[0.2em] uppercase text-neutral-600 mt-3 sm:mt-4 block">
+      <span className="font-sans text-[8px] sm:text-xs md:text-[13px] font-medium tracking-[0.04em] sm:tracking-[0.2em] uppercase text-neutral-600 mt-2 sm:mt-4 block">
         {stat.label}
       </span>
     </div>
@@ -119,7 +119,7 @@ export default function TrustCounter() {
       aria-label="Trust and Reliability Statistics"
       className="w-full"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 md:gap-12 lg:gap-16 items-center justify-center">
+      <div className="grid grid-cols-3 items-center justify-center gap-1 sm:gap-8 md:gap-12 lg:gap-16">
         {STATS.map((stat) => (
           <StatCard key={stat.id} stat={stat} inView={inView} />
         ))}

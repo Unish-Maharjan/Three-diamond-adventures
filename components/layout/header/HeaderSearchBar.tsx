@@ -70,41 +70,43 @@ export default function HeaderSearchBar({ onClose }: HeaderSearchBarProps) {
   };
 
   return (
-    <div className="border-t border-white/15 bg-primary px-[5%] py-7 text-white shadow-2xl">
+    <div className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-white/15 bg-primary px-[5%] py-5 text-white shadow-2xl sm:static sm:z-auto sm:max-h-none sm:overflow-visible sm:overscroll-auto sm:py-7">
       <div className="mx-auto max-w-[1920px]">
         {/* Top Row: Heading + Search Input */}
-        <div className="flex flex-col gap-5 border-b border-white/15 pb-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-b border-white/15 pb-5 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:pb-6">
           <div>
-            <h2 className="font-oswald text-2xl font-bold uppercase tracking-tight text-white sm:text-3xl">
+            <h2 className="font-oswald text-xl font-bold uppercase tracking-tight text-white sm:text-3xl">
               Find Your Next Adventure
             </h2>
-            <p className="mt-1 font-sans text-xs text-white/75 sm:text-sm">
+            <p className="mt-1 font-sans text-xs leading-relaxed text-white/75 sm:text-sm">
               Your next unforgettable journey through Nepal starts here.
             </p>
           </div>
 
           <form
             onSubmit={handleSubmit}
-            className="flex w-full items-center gap-2.5 border border-white/25 bg-white/10 px-4 py-2.5 transition-colors focus-within:border-white/60 sm:w-80 lg:w-96"
+            role="search"
+            className="flex min-h-12 w-full items-center gap-3 border border-white/25 bg-white/10 px-4 py-3 transition-colors focus-within:border-white/60 focus-within:bg-white/15 sm:w-80 sm:py-2.5 lg:w-96"
           >
             <Search
               aria-hidden="true"
-              className="h-4 w-4 shrink-0 text-white/70"
+              className="h-5 w-5 shrink-0 text-white/70"
             />
             <input
               type="search"
               name="q"
+              aria-label="Search adventures"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               autoFocus
               placeholder="Where do you want to go?"
-              className="w-full bg-transparent font-sans text-sm text-white placeholder:text-white/60 focus:outline-none"
+              className="w-full bg-transparent font-sans text-base text-white placeholder:text-white/60 focus:outline-none sm:text-sm"
             />
           </form>
         </div>
 
         {/* Popular / Matching Adventures */}
-        <div className="pt-5">
+        <div className="pt-4 sm:pt-5">
           <div className="mb-4 flex items-center justify-between">
             <p className="font-sans text-xs font-semibold text-white">
               {trimmed ? "Matching Adventures" : "Popular Adventures"}

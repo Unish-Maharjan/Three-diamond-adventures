@@ -88,7 +88,7 @@ export default function DetailsFaqAndReviews() {
           {REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[4px] border border-black/[0.04] bg-[#f4f4f2] p-7 sm:p-8"
+              className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-[4px] border border-black/[0.04] bg-[#f4f4f2] p-7 sm:p-8"
             >
               <div>
                 <QuoteIcon />

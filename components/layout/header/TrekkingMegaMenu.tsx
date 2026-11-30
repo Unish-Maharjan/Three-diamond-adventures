@@ -122,6 +122,7 @@ export default function TrekkingMegaMenu({
               variant="primary-inverse"
               size="sm"
               arrow
+              className="hover:border hover:border-white"
               onClick={onClose}
             >
               View all

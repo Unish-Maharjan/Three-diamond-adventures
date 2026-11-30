@@ -2,20 +2,20 @@ import Image from "next/image";
 
 const INTRO_IMAGES = [
   {
-    src: "/home/product/product-2.jpg",
-    alt: "Snow-covered Himalayan peak beneath a clear sky",
+    src: "/home/adventure/para.jpg",
+    alt: "Tandem paragliding high above Pokhara valley and Phewa Lake",
     className: "row-span-2",
     sizes: "(min-width: 1024px) 22vw, 90vw",
   },
   {
-    src: "/home/product/product-1.jpg",
-    alt: "Climber preparing for an alpine ascent",
+    src: "/home/adventure/bungee-jumping.jpg",
+    alt: "Bungee jumping into a deep Himalayan river gorge in Nepal",
     className: "",
     sizes: "(min-width: 1024px) 30vw, 90vw",
   },
   {
-    src: "/home/adventure/rafting.jpg",
-    alt: "Travelers rafting through a Nepalese river",
+    src: "/home/adventure/jungle.jpg",
+    alt: "Wildlife safari through lush Terai grasslands in Nepal",
     className: "",
     sizes: "(min-width: 1024px) 30vw, 90vw",
   },
@@ -50,17 +50,15 @@ export default function ActivityIntro() {
             id="activity-intro-heading"
             className="font-sans text-4xl font-medium leading-[1.08] tracking-tight text-slate-900 sm:text-5xl xl:text-[58px]"
           >
-            Your Journey, Our{" "}
-            <span className="text-primary">Responsibility</span>
+            Beyond the Trails, Into{" "}
+            <span className="text-primary">Adventure</span>
           </h2>
           <p className="mt-5 max-w-[64ch] font-sans text-base leading-[1.75] text-slate-700 sm:text-lg sm:leading-[1.8]">
-            At Three Diamond Adventures, your safety, comfort, and trust come
-            first. From experienced local guides and carefully planned
-            itineraries to reliable on ground support, we take care of the
-            details so you can explore Nepal with confidence. Every journey is
-            thoughtfully crafted around your interests, pace, and
-            preferences because your adventure deserves more than just a
-            destination. It deserves a team you can trust.
+            Nepal isn&apos;t only about high mountain passes—it&apos;s a
+            playground for adrenaline and wild discovery. Soar above Phewa Lake
+            by paraglider, leap into dramatic river canyons, paddle Grade IV
+            Himalayan rapids, or track wildlife across lush Terai jungles with
+            certified local specialists handling every detail.
           </p>
         </div>
       </div>

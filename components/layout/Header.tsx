@@ -16,6 +16,9 @@ import TrekkingMegaMenu from "./header/TrekkingMegaMenu";
 import HeaderSearchBar from "./header/HeaderSearchBar";
 import MobileNavDrawer from "./header/MobileNavDrawer";
 
+const navUnderline =
+  "relative py-2 after:pointer-events-none after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#e9d33b] after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 motion-reduce:after:transition-none";
+
 export default function Header() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -133,8 +136,17 @@ export default function Header() {
   };
 
   return (
-    <header
-      ref={headerRef}
+    <>
+      {openDropdown !== null && (
+        <div
+          aria-hidden="true"
+          onClick={() => setOpenDropdown(null)}
+          className="fixed inset-0 z-30 bg-slate-950/25 backdrop-blur-sm transition-opacity duration-200"
+        />
+      )}
+
+      <header
+        ref={headerRef}
       onMouseLeave={() => setOpenDropdown(null)}
       className={`fixed inset-x-0 top-0 z-40 text-white will-change-transform transition-[translate,opacity,background-color,box-shadow] ease-in-out ${
         isScrolled ||
@@ -152,12 +164,12 @@ export default function Header() {
       }`}
     >
       <div className="relative mx-auto flex h-14 max-w-[1920px] items-center justify-between px-[5%] sm:h-16 lg:grid lg:h-[4.5rem] lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
-        {/* Logo: centered on mobile/tablet, left on lg+ */}
+        {/* Logo: left on mobile, aligned with the desktop grid on lg+ */}
         <Link
           href="/"
           aria-label="Three Diamond Adventures home"
           onClick={closeAll}
-          className="absolute left-1/2 flex h-14 w-14 -translate-x-1/2 shrink-0 items-center justify-center transition-opacity hover:opacity-90 sm:h-16 sm:w-16 lg:relative lg:left-auto lg:justify-self-start lg:h-[4.5rem] lg:w-[4.5rem] lg:translate-x-0"
+          className="absolute left-[5%] flex h-14 w-14 shrink-0 items-center justify-center transition-opacity hover:opacity-90 sm:h-16 sm:w-16 lg:relative lg:left-auto lg:justify-self-start lg:h-[4.5rem] lg:w-[4.5rem]"
         >
           <Image
             src="/logo/logo-3.png"
@@ -188,7 +200,7 @@ export default function Header() {
                     href={group.href}
                     aria-current={isActive ? "page" : undefined}
                     onClick={closeAll}
-                    className={`inline-flex items-center gap-1 py-2 text-[11px] font-semibold uppercase tracking-[0.07em] transition-colors hover:text-[#e9d33b] xl:text-xs ${
+                    className={`${navUnderline} inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.07em] transition-colors hover:text-[#e9d33b] xl:text-xs ${
                       isOpen || isActive ? "text-[#e9d33b]" : "text-white/95"
                     }`}
                   >
@@ -218,7 +230,7 @@ export default function Header() {
                 href="/about"
                 aria-current={pathname === "/about" ? "page" : undefined}
                 onClick={closeAll}
-                className={`inline-flex items-center gap-1 py-2 text-[11px] font-semibold uppercase tracking-[0.07em] transition-colors hover:text-[#e9d33b] xl:text-xs ${
+                className={`${navUnderline} inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.07em] transition-colors hover:text-[#e9d33b] xl:text-xs ${
                   aboutNavLinks.some((link) => pathname === link.href) ||
                   openDropdown === "About"
                     ? "text-[#e9d33b]"
@@ -264,7 +276,7 @@ export default function Header() {
                 }
                 aria-expanded={openDropdown === "Useful Info"}
                 aria-haspopup="true"
-                className={`inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.07em] transition-colors hover:text-[#e9d33b] xl:text-xs ${
+                className={`${navUnderline} inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.07em] transition-colors hover:text-[#e9d33b] xl:text-xs ${
                   usefulInfoNavLinks.some((link) => pathname === link.href) ||
                   openDropdown === "Useful Info"
                     ? "text-[#e9d33b]"
@@ -303,7 +315,7 @@ export default function Header() {
                   href={href}
                   aria-current={active ? "page" : undefined}
                   onClick={closeAll}
-                  className={`text-[11px] font-semibold uppercase tracking-[0.07em] transition-colors hover:text-[#e9d33b] xl:text-xs ${
+                  className={`${navUnderline} text-[11px] font-semibold uppercase tracking-[0.07em] transition-colors hover:text-[#e9d33b] xl:text-xs ${
                     active ? "text-[#e9d33b]" : "text-white/95"
                   }`}
                 >
@@ -323,10 +335,17 @@ export default function Header() {
               setSearchOpen((prev) => !prev);
             }}
             aria-expanded={searchOpen}
-            aria-label="Toggle search"
-            className="inline-flex h-8 w-8 items-center justify-center -full text-white/95 transition-colors hover:bg-white/10 hover:text-[#e9d33b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            aria-pressed={searchOpen}
+            aria-label={searchOpen ? "Close search" : "Open search"}
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-white/95 transition-colors hover:bg-white/10 hover:text-[#e9d33b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+              searchOpen ? "bg-white/15 text-[#e9d33b]" : ""
+            }`}
           >
-            <Search aria-hidden="true" className="h-[17px] w-[17px]" />
+            {searchOpen ? (
+              <X aria-hidden="true" className="h-[18px] w-[18px]" />
+            ) : (
+              <Search aria-hidden="true" className="h-[18px] w-[18px]" />
+            )}
           </button>
 
           <Button
@@ -334,8 +353,7 @@ export default function Header() {
             variant="primary"
             size="sm"
             onClick={closeAll}
-            className="hidden! lg:inline-flex! h-9! border border-white px-4! text-[11px]! 
-            font-semibold! uppercase! tracking-[0.07em]!"
+            className="hidden! h-9! border border-white px-4! text-[11px]! font-semibold! uppercase! tracking-[0.07em]! lg:inline-flex!"
           >
             Customize Trip
           </Button>
@@ -349,7 +367,7 @@ export default function Header() {
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-9 w-9 items-center justify-center -full border border-white/30 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center text-white transition-colors hover:text-[#e9d33b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden"
           >
             {isMenuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
           </button>
@@ -378,5 +396,6 @@ export default function Header() {
         onClose={closeAll}
       />
     </header>
+    </>
   );
 }

@@ -5,14 +5,14 @@ export default function FinalCta() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="h-[64svh] min-h-[420px] bg-white px-4 py-6 sm:h-[74svh] sm:px-6 sm:py-8 lg:h-[80svh]"
+      className="h-[64svh] min-h-[420px] bg-white px-[5%] py-6 sm:h-[74svh] sm:py-8 lg:h-[80svh]"
     >
-      <div className="relative mx-auto h-full max-w-[1600px] overflow-hidden rounded-xl bg-[#168ec5]">
+      <div className="relative mx-auto h-full max-w-[1920px] overflow-hidden rounded-xl bg-[#168ec5]">
         <Image
           src="/home/cta/final.jpeg"
           alt="Snow-covered Himalayan peaks rising above the clouds"
           fill
-          sizes="(min-width: 1600px) 1600px, calc(100vw - 32px)"
+          sizes="(min-width: 1920px) 1920px, 90vw"
           className="object-cover object-top"
         />
         <div
@@ -30,7 +30,7 @@ export default function FinalCta() {
           >
             THE MOUNTAINS ARE CALLING.
           </h2>
-        <Button href="/trekking" variant="primary" className="mt-8 border-2 border-white hover:border-2 hover:border-primary">Explore with us</Button>
+        <Button href="/" variant="primary" className="mt-8 border-2 border-white hover:border-2 hover:border-primary">Explore with us</Button>
         </div>
       </div>
     </section>

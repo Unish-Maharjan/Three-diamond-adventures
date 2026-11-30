@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import Button from "@/components/ui/Button";
 import { aboutNavLinks, leftNavGroups, rightNavLinks } from "./navData";
 
 interface MobileNavDrawerProps {
@@ -148,6 +149,17 @@ export default function MobileNavDrawer({
             </Link>
           );
         })}
+
+        <Button
+          href="/customize-trip"
+          variant="outline-light"
+          size="md"
+          fullWidth
+          onClick={onClose}
+          className="mt-3"
+        >
+          Customize Trip
+        </Button>
       </nav>
     </div>
   );

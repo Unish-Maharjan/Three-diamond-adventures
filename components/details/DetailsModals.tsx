@@ -1,51 +1,44 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Check, X } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { ROUTE_STOPS } from "./everestData";
 
 export function RouteMapModal({ onClose }: { onClose: () => void }) {
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Everest Base Camp Route Stops"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+      aria-label="Everest Base Camp Route Map"
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
     >
-      <div className="w-full max-w-2xl  bg-white p-6 shadow-xl">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-4xl bg-white p-4 shadow-xl sm:p-6"
+      >
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <h3 className="font-oswald text-2xl font-bold uppercase text-primary">
-            Everest Base Camp Trail Profile
+            Everest Base Camp Route Map
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close route map"
-            className=" p-1.5 text-slate-500 hover:bg-slate-100 hover:text-primary"
+            className="p-1.5 text-slate-500 hover:bg-slate-100 hover:text-primary"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {ROUTE_STOPS.map((stop, idx) => (
-            <div
-              key={stop.name}
-              className="flex items-center justify-between  border border-slate-200/80 bg-slate-50 px-3.5 py-2.5"
-            >
-              <div>
-                <p className="font-sans text-xs font-semibold text-primary">
-                  {idx + 1}. {stop.name}
-                </p>
-                <p className="font-sans text-[11px] text-slate-500">
-                  {stop.note}
-                </p>
-              </div>
-              <span className="r bg-primary/10 px-2.5 py-0.5 font-sans text-xs font-semibold text-primary">
-                {stop.alt}
-              </span>
-            </div>
-          ))}
+        <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden bg-slate-50">
+          <Image
+            src="/images/route.png"
+            alt="Everest Base Camp trekking route map"
+            fill
+            sizes="(min-width: 1024px) 896px, 95vw"
+            className="object-contain"
+          />
         </div>
       </div>
     </div>

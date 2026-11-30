@@ -8,7 +8,7 @@ import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Kept outside the component so the object is never recreated
+
 const options = {
   autoRaf: false, // GSAP drives the animation loop
   lerp: 0.1, // higher = snappier, lower = floatier

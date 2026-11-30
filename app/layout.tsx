@@ -36,6 +36,10 @@ const playfairDisplay = Playfair_Display({
 export const metadata: Metadata = {
   title: "Three Diamond Adventures",
   description: "Trekking and High-Altitude Expeditions",
+  icons: {
+    icon: "/logo/favicon.ico",
+    shortcut: "/logo/favicon.ico",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -46,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <LenisProvider>
-          <MountainPreloader />
+          {/* <MountainPreloader /> */}
           <Header />
           {children}
           <Footer />

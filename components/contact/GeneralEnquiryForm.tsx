@@ -85,8 +85,9 @@ export default function GeneralEnquiryForm({
           id="gen-message"
           rows={3}
           required
+          data-lenis-prevent
           placeholder="Tell us about your travel plans"
-          className={inputClass}
+          className={`${inputClass} visible-scrollbar h-28 resize-none overflow-y-scroll overscroll-contain`}
         />
       </div>
 

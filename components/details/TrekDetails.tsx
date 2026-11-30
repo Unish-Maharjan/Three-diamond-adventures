@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import {
   Backpack,
+  BookOpen,
   CircleHelp,
+  Compass,
   Eye,
-  FileText,
   List,
   MessageSquareText,
-  Mountain,
   Package,
   Star,
   Sun,
@@ -28,20 +28,20 @@ import DetailsSidebar from "./DetailsSidebar";
 import { RELATED_TREKS } from "./everestData";
 
 const SECTION_TABS = [
-  { id: "highlights", target: "highlights", label: "Highlights", icon: Zap },
   { id: "overview", target: "overview", label: "Overview", icon: Eye },
+  { id: "highlights", target: "highlights", label: "Highlights", icon: Zap },
   { id: "itinerary", target: "itinerary", label: "Itinerary", icon: List },
-  { id: "preparation", target: "gear", label: "Preparation", icon: Mountain },
   { id: "inclusions", target: "included", label: "Inclusions", icon: Package },
   { id: "gear", target: "gear", label: "Gear", icon: Backpack },
   { id: "seasons", target: "seasons", label: "Seasons", icon: Sun },
   { id: "faq", target: "faq", label: "FAQ", icon: CircleHelp },
-  { id: "conclusion", target: "conclusion", label: "Conclusion", icon: FileText },
   { id: "reviews", target: "reviews", label: "Reviews", icon: MessageSquareText },
+  { id: "conclusion", target: "conclusion", label: "Related", icon: Compass },
+  { id: "resources", target: "resources", label: "Resources", icon: BookOpen },
 ];
 
 export default function TrekDetails() {
-  const [activeTab, setActiveTab] = useState("highlights");
+  const [activeTab, setActiveTab] = useState("overview");
   const [mapOpen, setMapOpen] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [comparedIds, setComparedIds] = useState<string[]>([]);
@@ -57,7 +57,7 @@ export default function TrekDetails() {
 
     const observer = new IntersectionObserver(
       () => {
-        const marker = 132;
+        const marker = 72;
         const measuredSections = sections.map((section) => ({
           section,
           rect: section.getBoundingClientRect(),
@@ -73,12 +73,12 @@ export default function TrekDetails() {
 
         if (!currentSection) return;
 
-        const currentTab = SECTION_TABS.find(
-          (tab) => tab.id === currentSection.id,
-        ) ?? SECTION_TABS.find((tab) => tab.target === currentSection.id);
+        const currentTab =
+          SECTION_TABS.find((tab) => tab.id === currentSection.id) ??
+          SECTION_TABS.find((tab) => tab.target === currentSection.id);
         if (currentTab) setActiveTab(currentTab.id);
       },
-      { rootMargin: "-132px 0px -55% 0px", threshold: 0 },
+      { rootMargin: "-72px 0px -55% 0px", threshold: 0 },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -89,7 +89,7 @@ export default function TrekDetails() {
     setActiveTab(tabId);
     const el = document.getElementById(sectionId);
     if (el) {
-      const top = window.scrollY + el.getBoundingClientRect().top - 132;
+      const top = window.scrollY + el.getBoundingClientRect().top - 72;
       window.scrollTo({ top, behavior: "smooth" });
     }
   };
@@ -106,47 +106,48 @@ export default function TrekDetails() {
 
   return (
     <div id="trek-details-section" className="w-full bg-white">
-      {/* Trek title and section navigation */}
-      <div className="sticky top-0 z-30 border-b border-slate-200 bg-white">
-        <div className="border-b border-slate-100">
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 md:min-h-[76px] md:flex-row md:items-center md:justify-between lg:px-8">
-            <h2 className="font-oswald text-2xl font-bold leading-tight text-primary sm:text-3xl">
-              Everest Base Camp Trek
-            </h2>
-            <div className="flex items-center justify-between gap-4 sm:justify-end sm:gap-7">
-              <button
-                type="button"
-                onClick={() => scrollToSection("reviews", "reviews")}
-                className="inline-flex items-center gap-2 whitespace-nowrap font-sans text-sm text-sky-600 underline-offset-2 hover:underline"
-              >
-                <span className="flex items-center gap-0.5" aria-label="No ratings yet">
-                  {Array.from({ length: 5 }, (_, index) => (
-                    <Star
-                      key={index}
-                      aria-hidden="true"
-                      className="h-4 w-4 fill-none text-amber-500"
-                      strokeWidth={1.8}
-                    />
-                  ))}
-                </span>
-                <span>0 reviews</span>
-              </button>
-              <Button
-                href="/booking/everest-base-camp"
-                variant="primary"
-                size="sm"
-                arrow
-                className="h-12! shrink-0 px-6! font-semibold!"
-              >
-                Book Now
-              </Button>
-            </div>
+      {/* Trek title */}
+      <div className="border-b border-slate-100 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 md:min-h-[76px] md:flex-row md:items-center md:justify-between lg:px-8">
+          <h2 className="font-oswald text-2xl font-bold leading-tight text-primary sm:text-3xl">
+            Everest Base Camp Trek
+          </h2>
+          <div className="flex items-center justify-between gap-4 sm:justify-end sm:gap-7">
+            <button
+              type="button"
+              onClick={() => scrollToSection("reviews", "reviews")}
+              className="inline-flex items-center gap-2 whitespace-nowrap font-sans text-sm text-sky-600 underline-offset-2 hover:underline"
+            >
+              <span className="flex items-center gap-0.5" aria-label="No ratings yet">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <Star
+                    key={index}
+                    aria-hidden="true"
+                    className="h-4 w-4 fill-none text-amber-500"
+                    strokeWidth={1.8}
+                  />
+                ))}
+              </span>
+              <span>0 reviews</span>
+            </button>
+            <Button
+              href="/booking/everest-base-camp"
+              variant="primary"
+              size="sm"
+              arrow
+              className="h-12! shrink-0 px-6! font-semibold!"
+            >
+              Book Now
+            </Button>
           </div>
         </div>
+      </div>
 
+      {/* Sticky section navigation */}
+      <div className="sticky top-0 z-30 border-b border-slate-200 bg-slate-50">
         <nav
           aria-label="Trek sections"
-          className="no-scrollbar mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto bg-slate-50 px-4 py-1.5 sm:px-6 lg:px-8"
+          className="no-scrollbar mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-1.5 sm:px-6 lg:px-8"
         >
           {SECTION_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -211,6 +212,85 @@ export default function TrekDetails() {
               />
             ))}
           </MobileDragCarousel>
+        </section>
+
+        {/* Trip Resources */}
+        <section
+          id="resources"
+          aria-labelledby="trip-resources-heading"
+          className="mt-20 scroll-mt-24 border-t border-slate-200/80 pt-14"
+        >
+          <div className="mb-6">
+            <h2
+              id="trip-resources-heading"
+              className="font-oswald text-2xl font-bold uppercase tracking-tight text-primary sm:text-3xl"
+            >
+              Trip Resources
+            </h2>
+            <p className="mt-1.5 font-sans text-sm text-slate-600">
+              Essential packing guides, route profiles, and permit checklists for your Everest Base Camp preparation.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {[
+              {
+                title: "Gear Guide Book",
+                meta: "Layering, footwear & cold-weather checklist · 12 pages",
+              },
+              {
+                title: "Trip Brochure",
+                meta: "Day-by-day route map & elevation profile · 8 pages",
+              },
+              {
+                title: "Altitude & Safety Guide",
+                meta: "Acclimatization schedule & pulse oximeter protocol · 6 pages",
+              },
+              {
+                title: "Permit & Visa Checklist",
+                meta: "TIMS, Sagarmatha National Park & Lukla flight notes · 4 pages",
+              },
+            ].map((resource) => (
+              <div
+                key={resource.title}
+                className="flex items-center gap-4 rounded-lg border border-slate-200/80 bg-white px-5 py-4 shadow-xs transition-colors hover:border-slate-300"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 36 44"
+                  className="h-11 w-9 shrink-0"
+                >
+                  <path
+                    d="M4 0h20l12 12v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z"
+                    fill="#F1F5F9"
+                  />
+                  <path d="M24 0l12 12H26a2 2 0 0 1-2-2V0Z" fill="#CBD5E1" />
+                  <rect x="4" y="21" width="28" height="12" rx="2" fill="#DC2626" />
+                  <text
+                    x="18"
+                    y="30"
+                    textAnchor="middle"
+                    fill="#FFFFFF"
+                    fontSize="8.5"
+                    fontWeight="700"
+                    fontFamily="sans-serif"
+                  >
+                    PDF
+                  </text>
+                </svg>
+                <div>
+                  <p className="font-sans text-sm font-semibold text-primary sm:text-base">
+                    {resource.title}
+                  </p>
+                  <p className="mt-0.5 font-sans text-xs text-slate-500">
+                    {resource.meta}
+                  </p>
+                  <span className="mt-1 inline-block font-sans text-xs font-medium text-sky-600 underline underline-offset-2">
+                    Get PDF
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
       </div>
 

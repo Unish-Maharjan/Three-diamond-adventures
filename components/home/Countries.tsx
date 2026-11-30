@@ -43,11 +43,13 @@ export default function Countries() {
           subtitle="Embark on unforgettable journeys across borders."
         />
 
-        {/* 3-Column Interactive Expanding Accordion */}
+        {/* Swipeable cards on mobile, expanding row on desktop */}
         <div
+          role="region"
+          aria-label="International tour destinations"
+          aria-roledescription="carousel"
           onMouseLeave={() => setHoveredIndex(null)}
-          className="flex flex-col md:flex-row gap-4 sm:gap-6 h-auto
-           md:h-125 lg:h-150 w-full"
+          className="flex w-full snap-x snap-mandatory flex-nowrap gap-4 overflow-x-auto scroll-smooth pb-2 sm:gap-6 md:h-125 md:flex-row md:overflow-visible md:pb-0 lg:h-150"
         >
           {destinations.map((destination, index) => {
             const isHovered = hoveredIndex === index;
@@ -57,11 +59,14 @@ export default function Countries() {
             return (
               <div
                 key={destination.name}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${destinations.length}: ${destination.name}`}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onFocus={() => setHoveredIndex(index)}
                 onBlur={() => setHoveredIndex(null)}
-                className={`relative flex flex-col justify-end overflow-hidden
-                   h-72 sm:h-88 md:h-full cursor-pointer transition-all 
+                className={`relative flex h-72 w-[86%] shrink-0 snap-center flex-col justify-end overflow-hidden
+                   sm:h-88 md:h-full md:w-auto md:shrink cursor-pointer transition-all 
                    duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                   isHovered
                     ? "md:flex-[4] shadow-2xl z-10"
@@ -129,10 +134,10 @@ export default function Countries() {
                     <Button
                       href={destination.href}
                       tabIndex={-1}
-                      variant="light"
+                      variant="primary"
                       size="sm"
                       arrow
-                      className="pointer-events-auto px-6 shadow-xl"
+                      className="pointer-events-auto hover:border-white px-6 shadow-xl"
                     >
                       View Trips
                     </Button>

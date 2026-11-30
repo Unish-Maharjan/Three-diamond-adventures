@@ -101,8 +101,8 @@ const VARIANTS: Record<ButtonVariant, { root: string; sweep: string }> = {
     root: [
       "border-[#013F77] bg-[#013F77] text-[#F8FAFC]",
       "hover:border hover:text-primary",
-      "hover:shadow-[0_10px_24px_-12px_rgba(1,63,119,0.55)]",
       "focus-visible:ring-[#013F77] focus-visible:ring-offset-[#F8FAFC]",
+      "hover:border hover:border-primary",
     ].join(" "),
     sweep: "bg-white",
   },
@@ -112,6 +112,7 @@ const VARIANTS: Record<ButtonVariant, { root: string; sweep: string }> = {
       "hover:border-[#013F77] hover:text-[#F8FAFC]",
       "hover:shadow-[0_10px_24px_-12px_rgba(1,63,119,0.55)]",
       "focus-visible:ring-[#F8FAFC] focus-visible:ring-offset-[#013F77]",
+      "hover:border hover:border-white",
     ].join(" "),
     sweep: "bg-[#013F77]",
   },

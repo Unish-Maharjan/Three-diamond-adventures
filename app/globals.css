@@ -30,6 +30,25 @@
   display: none;
 }
 
+.visible-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+.visible-scrollbar::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+
+.visible-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.visible-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 9999px;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

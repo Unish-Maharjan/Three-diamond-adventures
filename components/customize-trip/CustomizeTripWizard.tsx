@@ -77,24 +77,57 @@ export default function CustomizeTripWizard() {
         />
 
         {/* Form Card */}
-        <div className="-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+        <div className="border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
           {submitted ? (
-            <div className="py-8 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center -full bg-emerald-100 text-emerald-700">
-                <Check className="h-7 w-7" />
+            <div className="space-y-6 py-2">
+              <div>
+                <p className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-widest text-slate-500">
+                  <Check className="h-3.5 w-3.5 text-primary" />
+                  Request Received
+                </p>
+                <h2 className="mt-2 font-oswald text-3xl font-bold uppercase tracking-tight text-primary sm:text-4xl">
+                  We&apos;ve Got Your Trip Details
+                </h2>
+                <p className="mt-1.5 font-sans text-sm text-slate-600">
+                  We&apos;ll email a tailored itinerary to{" "}
+                  <span className="font-semibold text-primary">
+                    {data.email}
+                  </span>{" "}
+                  within 24 hours.
+                </p>
               </div>
-              <h2 className="mt-4 font-oswald text-3xl font-bold uppercase text-primary">
-                Custom Trip Request Received
-              </h2>
-              <p className="mx-auto mt-2 max-w-lg font-sans text-sm text-slate-600">
-                Thank you, {data.fullName || "Traveler"}. Our Kathmandu
-                expedition planners are preparing a tailored{" "}
-                <strong className="text-primary">{data.destination}</strong>{" "}
-                itinerary ({data.duration}, {data.accommodation}) and will email{" "}
-                <strong className="text-primary">{data.email}</strong> within 24
-                hours.
-              </p>
-              <div className="mt-7">
+
+              <dl className="grid grid-cols-1 gap-4 border-y border-slate-200 py-5 sm:grid-cols-3">
+                <div>
+                  <dt className="font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    Destination
+                  </dt>
+                  <dd className="mt-1 font-sans text-sm font-semibold text-primary">
+                    {data.destination}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    Duration
+                  </dt>
+                  <dd className="mt-1 font-sans text-sm font-semibold text-primary">
+                    {data.duration}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    Accommodation
+                  </dt>
+                  <dd className="mt-1 font-sans text-sm font-semibold text-primary">
+                    {data.accommodation}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Button href="/trekking" variant="secondary">
+                  Browse Treks
+                </Button>
                 <Button
                   type="button"
                   variant="primary"

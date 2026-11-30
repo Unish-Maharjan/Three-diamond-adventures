@@ -16,6 +16,7 @@ import {
   faWhatsapp,
 } from "@fortawesome/free-brands-svg-icons";
 import { leftNavGroups, rightNavLinks } from "./header/navData";
+import { WebxLogoSparkles } from "@/components/logo/webx-logo-sparkles";
 
 const menuLinks = [
   { label: "Home", href: "/" },
@@ -198,13 +199,7 @@ export default function Footer() {
             className="inline-flex flex-wrap items-center justify-center gap-2.5 text-white transition-opacity hover:opacity-90 sm:gap-3"
           >
             <span>Designed and developed by</span>
-            <Image
-              src="/logo/webx-logo.svg"
-              alt="WebX Nepal"
-              width={78}
-              height={25}
-              className="h-[22px] w-[71px]"
-            />
+            <WebxLogoSparkles logoSrc="/logo/webx-logo.svg" width={72} />
           </a>
         </div>
       </div>

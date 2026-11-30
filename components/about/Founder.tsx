@@ -30,13 +30,13 @@ export default function Founder() {
             Meet Our Founder
           </h2>
 
-          <svg
+          {/* <svg
             aria-hidden="true"
             viewBox="0 0 24 20"
             className="mt-4 h-3.5 w-4 fill-[#C6A76B]/75"
           >
             <path d="M0 20V10.5L3.9 0H9.4L6.7 10.5H9.4V20H0ZM14.1 20V10.5L18.1 0H23.6L20.8 10.5H23.6V20H14.1Z" />
-          </svg>
+          </svg> */}
 
           <h3 className="mt-5 font-oswald text-xl font-semibold tracking-wide text-primary sm:mt-6 sm:text-2xl">
             A Local Perspective on Every Journey

@@ -48,10 +48,9 @@ export default function TrekkingIntro() {
         <div className="max-w-3xl lg:pl-1">
           <h2
             id="activity-intro-heading"
-            className="font-sans text-4xl font-medium leading-[1.08] tracking-tight text-slate-900 sm:text-5xl xl:text-[58px]"
+            className="font-sans text-4xl font-medium leading-[1.08] tracking-tight text-primary sm:text-5xl xl:text-[58px]"
           >
-            Your Journey, Our{" "}
-            <span className="text-primary">Responsibility</span>
+            Your Adventure, Guided by Experience
           </h2>
           <p className="mt-5 max-w-[64ch] font-sans text-base leading-[1.75] text-slate-700 sm:text-lg sm:leading-[1.8]">
             At Three Diamond Adventures, your safety, comfort, and trust come

@@ -42,23 +42,26 @@ export default function ContactSection() {
           sizes="100vw"
           className="h-full w-full object-cover object-center"
         />
+        <div className="absolute inset-0 bg-linear-to-r from-slate-950/55
+         via-slate-950/25 to-slate-950/5" />
       </div>
 
       {/* Main Split Content */}
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-[5%] py-4">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Intro + Direct Contact Info */}
-          <div className="lg:col-span-6">
-            <h1 className="font-oswald text-4xl font-bold uppercase tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[60px] lg:leading-[1.05]">
+          <div className=" lg:col-span-6">
+            <h1 className="font-oswald text-4xl font-bold uppercase tracking-tight
+             text-white  sm:text-5xl lg:text-[60px] lg:leading-[1.05]">
               Contact Us
             </h1>
 
-            <p className="mt-4 max-w-md font-sans text-sm leading-relaxed text-white/90 drop-shadow-xs sm:text-base">
+            <p className="mt-4 max-w-md font-sans text-sm leading-relaxed text-white/90 sm:text-base">
               Have questions or planning your next adventure?
               <br className="hidden sm:inline" /> We&apos;re here to help.
             </p>
 
-            <ul className="mt-7 space-y-3.5 font-sans text-sm text-white/95 drop-shadow-xs sm:text-[15px]">
+            <ul className="mt-7 space-y-3.5 font-sans text-sm text-white/95 sm:text-[15px]">
               <li className="flex items-center gap-3.5">
                 <MapPin
                   aria-hidden="true"
@@ -95,7 +98,7 @@ export default function ContactSection() {
 
           {/* Right Column: Frosted Light Message Card */}
           <div className="lg:col-span-6 lg:pl-4">
-            <div className="-2xl border border-white/60 bg-white/92 p-6 shadow-[0_24px_60px_rgba(1,22,46,0.38)] backdrop-blur-md sm:p-7 lg:p-8">
+            <div className="-2xl border border-white/60 bg-white/92 p-6 backdrop-blur-md sm:p-7 lg:p-8">
               {submitted ? (
                 <FormSuccessState
                   activeTab="general"

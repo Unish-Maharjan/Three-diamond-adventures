@@ -223,9 +223,7 @@ export default function BunjeeDivider() {
             className="will-change-[opacity,transform]"
             style={{ opacity: 0, transform: "translate3d(0, 28px, 0)", pointerEvents: "none" }}
           >
-            <Button variant="primary" className="border border-white/80" size="lg">
-              View Adventures
-            </Button>
+           
           </div>
         </div>
       </div>
