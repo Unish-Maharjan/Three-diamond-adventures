@@ -52,10 +52,15 @@ export default function Intro() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Our philosophy"
+      aria-labelledby="about-intro-heading"
       className="relative z-30 -mt-10 w-full px-[5%] pb-20 text-center sm:pb-28 md:-mt-16 md:pb-36 lg:-mt-28"
     >
-     
+      <h2
+        id="about-intro-heading"
+        className="intro-label font-oswald text-3xl font-bold uppercase tracking-tight text-primary sm:text-4xl md:text-5xl"
+      >
+        Our Story
+      </h2>
 
       <p className="mx-auto mt-8 max-w-[44ch] font-sans text-xl leading-relaxed text-slate-800 sm:text-2xl lg:text-3xl">
         {text.split(" ").map((word, i) => (

@@ -108,7 +108,7 @@ function SectionHeading({
 
 function BlogCard({ post }: { post: BlogPost }) {
   return (
-    <article className="group/card flex h-full flex-col border border-slate-200/80 bg-white p-4 shadow-xs transition-all duration-300 hover:border-gray-300 hover:shadow-md">
+    <article className="group/card flex h-full flex-col border border-slate-200/80 bg-white p-4 shadow-xs transition-colors duration-300 hover:border-gray-300">
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
         <Link
           href={post.href}

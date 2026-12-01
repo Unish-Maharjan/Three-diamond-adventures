@@ -82,7 +82,7 @@ export default function BookingPageClient({
   };
 
   return (
-    <div className="w-full bg-slate-50">
+    <div className="w-full bg-white">
       <BookingHero trek={activeTrek} />
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">

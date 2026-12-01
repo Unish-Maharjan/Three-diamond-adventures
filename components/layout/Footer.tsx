@@ -31,6 +31,21 @@ const socialLinks = [
   { label: "Facebook", href: "https://www.facebook.com/skylinetrekkingpvtltd", icon: faFacebook },
 ];
 
+const affiliations = [
+  {
+    name: "Ministry of Culture, Tourism and Civil Aviation",
+    image: "/images/ministry.png",
+  },
+  {
+    name: "Nepal Mountaineering Association",
+    image: "/images/image.jpg",
+  },
+  {
+    name: "Trekking Agencies' Association of Nepal",
+    image: "/images/images.png",
+  },
+];
+
 function FooterColumn({
   title,
   links,
@@ -66,7 +81,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative isolate flex flex-col justify-between overflow-hidden bg-white text-slate-800 md:min-h-svh">
+    <footer className="relative isolate flex flex-col justify-between border-t border-slate-400/30 overflow-hidden bg-white text-slate-800 md:min-h-svh">
       {/* Top Content Area */}
       <div className="relative z-10 mx-auto w-full max-w-[1920px] px-5 pt-12 pb-8 sm:px-[5%] sm:pt-16 sm:pb-10">
         <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-12 md:gap-8">
@@ -106,6 +121,34 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+
+            {/* Associated With */}
+            <div className="mt-6 sm:mt-8">
+              <h2 className="mb-3.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:mb-4">
+                Associated With
+              </h2>
+              <div className="flex items-center gap-6 sm:grid sm:max-w-md sm:grid-cols-3 sm:gap-5">
+                {affiliations.map(({ name, image }) => (
+                  <div
+                    key={name}
+                    className="flex flex-col items-center text-center sm:gap-2"
+                  >
+                    <div className="relative h-11 w-11 shrink-0 sm:h-12 sm:w-12 md:h-14 md:w-14">
+                      <Image
+                        src={image}
+                        alt={name}
+                        fill
+                        sizes="(min-width: 768px) 56px, (min-width: 640px) 48px, 44px"
+                        className="object-contain"
+                      />
+                    </div>
+                    <p className="hidden font-sans text-[11px] leading-snug text-slate-600 sm:block">
+                      {name}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Menu & Navigation Links (2 columns side-by-side on mobile) */}

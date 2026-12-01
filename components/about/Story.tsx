@@ -12,21 +12,20 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 // Edit your chapters here (images alternate left / right automatically)
 const chapters = [
   {
-    title: "Born in the heart of Nepal.",
-    body: "From winding trails through remote villages to the quiet grandeur of the Himalayas, Nepal has a way of leaving a lasting impression. Its landscapes, traditions and people are what inspire us, shaping the journeys we create and the stories we share.",
+    title: "Our Vision.",
+    body: "To become a trusted name in Nepal's adventure tourism, inspiring people from around the world to discover the beauty of the Himalayas, embrace new perspectives, and connect meaningfully with the places and people they encounter.",
     image: "/about/ourstory/story-2.jpg",
     alt: "Traditional Nepalese stone mountain village along a misty stone-paved trail",
     position: "object-center",
   },
   {
-    title: "A journey worth sharing.",
-    body: "Our love for the mountains grew into a mission to help others experience them firsthand. Through thoughtfully planned treks, local knowledge and genuine hospitality, we bring travellers closer to the trails, communities and moments that make Nepal truly special.",
+    title: "Our Mission.",
+    body: "To create meaningful and thoughtfully organized adventures through local expertise, genuine hospitality, and a commitment to responsible travel, ensuring every journey brings travellers closer to Nepal's landscapes, culture, and communities.",
     image: "/about/ourstory/story-1.jpg",
     alt: "Trekkers hiking a high-altitude ridge trail toward snow-capped peaks in Nepal",
     position: "object-[42%_center]",
   },
 ];
-
 export default function Story() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -77,15 +76,17 @@ export default function Story() {
       aria-labelledby="our-story-heading"
       className="w-full overflow-x-clip bg-white px-[5%] pb-16 sm:pb-20 md:pb-28"
     >
-      <SectionHeading id="our-story-heading" title="Our Story" />
+
+      {/* <SectionHeading id="our-story-heading" title="Our Story" /> */}
 
       <div className="mt-20 flex flex-col gap-20 md:mt-30 md:gap-32">
         {chapters.map((chapter, i) => (
           <div key={chapter.title} className="story-row grid items-center gap-10 md:grid-cols-2 lg:gap-20">
             {/* Image */}
             <div
-              className={`story-media relative aspect-4/5 max-h-140 w-full overflow-hidden bg-slate-100 ${
-                i % 2 ? "md:order-2" : ""
+              className={`story-media relative aspect-4/5 max-h-140 w-full overflow-hidden bg-slate-100
+                 ${
+                i % 2 === 0 ? "md:order-2" : ""
               }`}
             >
               <div className="story-zoom absolute inset-0">
@@ -102,7 +103,7 @@ export default function Story() {
             </div>
 
             {/* Text */}
-            <div>
+            <div className={i === 1 ? "md:text-right" : ""}>
               {/* <span aria-hidden="true" className="story-number block font-oswald text-8xl font-bold text-amber-400/40">
                 0{i + 1}
               </span> */}
@@ -115,7 +116,11 @@ export default function Story() {
               </h3>
 
 
-              <p className="story-body mt-6 max-w-[54ch] text-base leading-loose text-slate-700 lg:text-lg">
+              <p
+                className={`story-body mt-6 max-w-[48ch] text-md leading-loose text-slate-700 lg:text-xl ${
+                  i === 1 ? "md:ml-auto" : ""
+                }`}
+              >
                 {chapter.body.split(" ").map((word, n) => (
                   <Fragment key={n}>
                     <span className="story-text">{word}</span>{" "}

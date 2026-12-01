@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BedDouble, Clock, Mountain, Plus, Utensils, X } from "lucide-react";
+import { BedDouble, ChevronDown, Clock, Mountain, Utensils } from "lucide-react";
 import { ITINERARY_DAYS } from "./everestData";
 
 export default function DetailsItinerary() {
@@ -29,7 +29,7 @@ export default function DetailsItinerary() {
         <button
           type="button"
           onClick={toggleAllDays}
-          className="border border-slate-200 px-4 py-1.5 font-sans text-xs font-semibold text-primary transition-colors hover:border-slate-400/80 hover:bg-primary hover:text-white"
+          className="cursor-pointer border border-slate-200 px-4 py-1.5 font-sans text-xs font-semibold text-primary transition-colors hover:border-slate-400/80 hover:bg-primary hover:text-white"
         >
           {allDaysExpanded ? "Collapse All" : "Expand All"}
         </button>
@@ -44,7 +44,7 @@ export default function DetailsItinerary() {
                 type="button"
                 onClick={() => toggleDay(item.day)}
                 aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:bg-slate-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C6A76B]"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left transition-colors hover:bg-slate-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C6A76B]"
               >
                 <div className="flex items-center gap-5 sm:gap-7">
                   <div className="flex w-9 shrink-0 flex-col items-center text-center">
@@ -55,70 +55,73 @@ export default function DetailsItinerary() {
                       {item.day}
                     </span>
                   </div>
-                  <span className="font-oswald text-lg font-semibold tracking-tight text-primary sm:text-xl">
+                  <span className="font-inter text-lg font-semibold tracking-normal text-primary sm:text-xl">
                     {item.title}
                   </span>
                 </div>
 
-                {isOpen ? (
-                  <X
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-[#C6A76B]"
-                  />
-                ) : (
-                  <Plus
-                    aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-[#C6A76B]"
-                  />
-                )}
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`h-4 w-4 shrink-0 text-[#C6A76B] transition-transform duration-300 ease-out motion-reduce:transition-none ${
+                    isOpen ? "rotate-180" : ""
+                  }`}
+                />
               </button>
 
-              {isOpen && (
-                <div className="border-t border-slate-100 pt-5 pb-7 pl-14 sm:pl-16">
-                  <p className="font-sans text-sm leading-relaxed text-slate-600 sm:text-[15px]">
-                    {item.description}
-                  </p>
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                  isOpen
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="border-t border-slate-100 pt-5 pb-7 pl-14 sm:pl-16">
+                    <p className="font-sans text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                      {item.description}
+                    </p>
 
-                  <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <div className="-xl bg-slate-50 px-4 py-3.5">
-                      <Mountain
-                        aria-hidden="true"
-                        className="h-4 w-4 text-[#C6A76B]"
-                      />
-                      <p className="mt-2 font-sans text-xs font-medium text-primary sm:text-sm">
-                        {item.elevation}
-                      </p>
-                    </div>
-                    <div className="-xl bg-slate-50 px-4 py-3.5">
-                      <BedDouble
-                        aria-hidden="true"
-                        className="h-4 w-4 text-[#C6A76B]"
-                      />
-                      <p className="mt-2 font-sans text-xs font-medium text-primary sm:text-sm">
-                        {item.accommodation}
-                      </p>
-                    </div>
-                    <div className="-xl bg-slate-50 px-4 py-3.5">
-                      <Utensils
-                        aria-hidden="true"
-                        className="h-4 w-4 text-[#C6A76B]"
-                      />
-                      <p className="mt-2 font-sans text-xs font-medium text-primary sm:text-sm">
-                        {item.meals}
-                      </p>
-                    </div>
-                    <div className="-xl bg-slate-50 px-4 py-3.5">
-                      <Clock
-                        aria-hidden="true"
-                        className="h-4 w-4 text-[#C6A76B]"
-                      />
-                      <p className="mt-2 font-sans text-xs font-medium text-primary sm:text-sm">
-                        {item.duration}
-                      </p>
+                    <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                      <div className="bg-slate-50 px-4 py-3.5">
+                        <Mountain
+                          aria-hidden="true"
+                          className="h-4 w-4 text-[#C6A76B]"
+                        />
+                        <p className="mt-2 font-sans text-xs font-medium text-primary sm:text-sm">
+                          {item.elevation}
+                        </p>
+                      </div>
+                      <div className="bg-slate-50 px-4 py-3.5">
+                        <BedDouble
+                          aria-hidden="true"
+                          className="h-4 w-4 text-[#C6A76B]"
+                        />
+                        <p className="mt-2 font-sans text-xs font-medium text-primary sm:text-sm">
+                          {item.accommodation}
+                        </p>
+                      </div>
+                      <div className="bg-slate-50 px-4 py-3.5">
+                        <Utensils
+                          aria-hidden="true"
+                          className="h-4 w-4 text-[#C6A76B]"
+                        />
+                        <p className="mt-2 font-sans text-xs font-medium text-primary sm:text-sm">
+                          {item.meals}
+                        </p>
+                      </div>
+                      <div className="bg-slate-50 px-4 py-3.5">
+                        <Clock
+                          aria-hidden="true"
+                          className="h-4 w-4 text-[#C6A76B]"
+                        />
+                        <p className="mt-2 font-sans text-xs font-medium text-primary sm:text-sm">
+                          {item.duration}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              )}
+              </div>
             </div>
           );
         })}

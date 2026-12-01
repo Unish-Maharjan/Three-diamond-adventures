@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Plus, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { FAQ_ENTRIES } from "./faqData";
 
@@ -43,7 +43,7 @@ export default function FaqPageContent() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:bg-slate-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C6A76B]"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left transition-colors hover:bg-slate-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C6A76B]"
                 >
                   <div className="flex items-baseline gap-4 sm:gap-6">
                     <span className="w-8 shrink-0 font-oswald text-xl font-bold text-[#C6A76B]">
@@ -53,26 +53,29 @@ export default function FaqPageContent() {
                       {item.question}
                     </span>
                   </div>
-                  {isOpen ? (
-                    <X
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-[#C6A76B]"
-                    />
-                  ) : (
-                    <Plus
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-[#C6A76B]"
-                    />
-                  )}
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-4 w-4 shrink-0 text-[#C6A76B] transition-transform duration-300 ease-out motion-reduce:transition-none ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
                 </button>
 
-                {isOpen && (
-                  <div className="border-t border-slate-100 pt-4 pb-6 pl-12 sm:pl-14">
-                    <p className="font-sans text-sm leading-relaxed text-slate-600 sm:text-base">
-                      {item.answer}
-                    </p>
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                    isOpen
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="border-t border-slate-100 pt-4 pb-6 pl-12 sm:pl-14">
+                      <p className="font-sans text-sm leading-relaxed text-slate-600 sm:text-base">
+                        {item.answer}
+                      </p>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

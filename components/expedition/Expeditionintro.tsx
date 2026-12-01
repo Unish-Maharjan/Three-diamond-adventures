@@ -48,7 +48,7 @@ export default function ExpeditionIntro() {
         <div className="max-w-3xl lg:pl-1">
           <h2
             id="expedition-intro-heading"
-            className="font-sans text-4xl font-medium leading-[1.08] tracking-tight text-slate-900 sm:text-5xl xl:text-[58px]"
+            className="font-sans text-4xl font-medium leading-[1.08] tracking-tight text-primary sm:text-5xl xl:text-[58px]"
           >
             Built for the World&apos;s{" "}
             <span className="text-primary">Highest Peaks</span>

@@ -339,7 +339,7 @@ export default function Header() {
         </div>
 
         {/* Right: search, customize trip CTA, and mobile menu button */}
-        <div className="ml-auto flex items-center justify-end gap-3 lg:ml-0 xl:gap-4">
+        <div className="ml-auto flex items-center justify-end  gap-3 lg:ml-0 xl:gap-4">
           <button
             type="button"
             onClick={() => {

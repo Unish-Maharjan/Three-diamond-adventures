@@ -11,7 +11,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 const options = {
   autoRaf: false, // GSAP drives the animation loop
-  lerp: 0.1, // higher = snappier, lower = floatier
+  lerp: 0.06, // higher = snappier, lower = floatier & smoother
+  smoothWheel: true,
+  wheelMultiplier: 0.9,
+  touchMultiplier: 1.2,
   anchors: true,
   stopInertiaOnNavigate: true,
 };

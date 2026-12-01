@@ -1,29 +1,33 @@
 import type { FormEvent, InputHTMLAttributes, ReactNode } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faBed, faCalendarDays, faCircleCheck, faClock, faCreditCard, faEarthAsia,
-  faEnvelope, faHandHoldingDollar, faHotel, faKitMedical, faMinus,
-  faMoneyBillWave, faPassport, faPhone, faPlus, faRoute, faUser, faUserLock,
-  faTag, faUsers, type IconDefinition,
-} from "@fortawesome/free-solid-svg-icons";
 import Button from "@/components/ui/Button";
 import { BOOKING_ADDONS, BOOKING_TREKS, HOTEL_TIERS } from "./bookingData";
 
+/* ---------- Settings (edit these) ---------- */
+
 const MAX_TRAVELERS = 16;
+const GROUP_SIZE = 4; // travelers needed for the discount
+const GROUP_DISCOUNT = "5%"; // label only
+const DEPOSIT_PERCENT = 20;
+
+/* ---------- Styles ---------- */
 
 const inputClass =
-  "w-full rounded border border-slate-300 bg-white py-3 pr-3 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 user-invalid:border-red-500";
-const labelClass = "mb-2 block text-sm font-semibold text-slate-800";
-const cardClass =
-  "relative flex cursor-pointer items-center gap-3 rounded border border-slate-200 bg-white p-4 transition-colors hover:border-slate-400 has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:ring-2 has-focus-visible:ring-primary";
+  "w-full border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary user-invalid:border-red-500";
+const labelClass =
+  "mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-600";
 const stepperClass =
-  "flex size-10 cursor-pointer items-center justify-center rounded border border-slate-300 bg-white text-primary hover:bg-primary hover:text-white disabled:pointer-events-none disabled:opacity-40";
+  "size-11 cursor-pointer text-xl text-primary hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-30";
+
+/* ---------- Types ---------- */
+
+type TripType = "group" | "private";
+type PaymentMode = "deposit" | "full" | "reserve";
 
 export interface BookingFormProps {
   selectedSlug: string;
   onChangeSlug: (slug: string) => void;
-  tripType: "group" | "private";
-  onChangeTripType: (type: "group" | "private") => void;
+  tripType: TripType;
+  onChangeTripType: (type: TripType) => void;
   departureDate: string;
   onChangeDepartureDate: (date: string) => void;
   travelers: number;
@@ -46,266 +50,182 @@ export interface BookingFormProps {
   onToggleAddon: (id: string) => void;
   specialNotes: string;
   onChangeSpecialNotes: (val: string) => void;
-  paymentMode: "deposit" | "full" | "reserve";
-  onChangePaymentMode: (mode: "deposit" | "full" | "reserve") => void;
+  paymentMode: PaymentMode;
+  onChangePaymentMode: (mode: PaymentMode) => void;
   acceptedTerms: boolean;
   onChangeAcceptedTerms: (accepted: boolean) => void;
   grandTotal: number;
   onSubmit: (e: FormEvent<HTMLFormElement>) => void;
 }
 
-/* ---------- Small reusable parts ---------- */
+/* ---------- Building blocks ---------- */
 
-function Icon({ icon, className = "" }: { icon: IconDefinition; className?: string }) {
+function Section({ step, title, children }: { step: number; title: string; children: ReactNode }) {
   return (
-    <span aria-hidden="true" className={`inline-flex shrink-0 ${className}`}>
-      <FontAwesomeIcon icon={icon} />
-    </span>
-  );
-}
-
-function InputIcon({ icon }: { icon: IconDefinition }) {
-  return <Icon icon={icon} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-400" />;
-}
-
-function Section({ step, icon, title, children }: { step: number; icon: IconDefinition; title: string; children: ReactNode }) {
-  return (
-    <section className="rounded-lg border border-slate-200 bg-white p-5 sm:p-8">
-      <div className="mb-6 flex items-center gap-4 border-b border-slate-100 pb-5">
-        <Icon icon={icon} className="size-11 items-center justify-center rounded-full bg-primary/10 text-lg text-primary" />
-        <div>
-          <p className="text-xs font-medium text-slate-500">Step {step} of 4</p>
-          <h2 className="font-oswald text-xl font-bold uppercase text-primary sm:text-2xl">{title}</h2>
-        </div>
-      </div>
+    <section className="space-y-6 p-6 sm:p-10">
+      <h2 className="flex items-baseline gap-3 font-oswald text-xl font-semibold uppercase tracking-wide text-primary">
+        {/* <span className="text-sm text-[#C6A76B]">0{step}</span> */}
+        {title}
+      </h2>
       {children}
     </section>
   );
 }
 
-type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
-  id: string;
-  label: string;
-  icon: IconDefinition;
-  hint?: string;
-};
-
-function Field({ label, icon, hint, ...input }: FieldProps) {
+function Field({ label, optional, children }: { label: string; optional?: boolean; children: ReactNode }) {
   return (
-    <div>
-      <label htmlFor={input.id} className={labelClass}>
-        {label} {input.required && <span aria-hidden="true" className="text-red-600">*</span>}
-      </label>
-      <div className="relative">
-        <InputIcon icon={icon} />
-        <input {...input} aria-describedby={hint ? `${input.id}-hint` : undefined} className={inputClass} />
-      </div>
-      {hint && <p id={`${input.id}-hint`} className="mt-1.5 text-xs text-slate-500">{hint}</p>}
-    </div>
+    <label className="block">
+      <span className={labelClass}>
+        {label}
+        {optional && <span className="font-normal normal-case text-slate-400"> (optional)</span>}
+      </span>
+      {children}
+    </label>
   );
 }
 
-type ChoiceProps = {
-  name: string;
-  checked: boolean;
-  onSelect: () => void;
-  icon: IconDefinition;
+function Options({ legend, className = "sm:grid-cols-2", children }: { legend: string; className?: string; children: ReactNode }) {
+  return (
+    <fieldset>
+      <legend className={labelClass}>{legend}</legend>
+      <div className={`grid gap-3 ${className}`}>{children}</div>
+    </fieldset>
+  );
+}
+
+type OptionProps = InputHTMLAttributes<HTMLInputElement> & {
   title: string;
   detail: string;
+  price?: string;
 };
 
-function Choice({ name, checked, onSelect, icon, title, detail }: ChoiceProps) {
+// A selectable card. Use type="radio" or type="checkbox".
+function Option({ title, detail, price, ...input }: OptionProps) {
   return (
-    <label className={cardClass}>
-      <input type="radio" name={name} checked={checked} onChange={onSelect} className="sr-only" />
-      <Icon icon={icon} className="text-lg text-primary" />
+    <label className="flex cursor-pointer items-center gap-3 border border-slate-200 p-4 transition-colors hover:border-slate-400 has-checked:border-primary has-checked:bg-primary/5">
+      <input {...input} className="size-4 shrink-0 accent-primary" />
       <span className="flex-1">
         <span className="block text-sm font-semibold text-slate-900">{title}</span>
-        <span className="block text-xs text-slate-600">{detail}</span>
+        <span className="block text-xs text-slate-500">{detail}</span>
       </span>
-      <Icon icon={faCircleCheck} className={`text-primary ${checked ? "" : "invisible"}`} />
+      {price && <span className="text-sm font-semibold text-primary">{price}</span>}
     </label>
   );
 }
 
 /* ---------- Form ---------- */
 
-export default function BookingForm({
-  selectedSlug, onChangeSlug, tripType, onChangeTripType,
-  departureDate, onChangeDepartureDate, travelers, onChangeTravelers,
-  fullName, onChangeFullName, email, onChangeEmail,
-  phone, onChangePhone, country, onChangeCountry,
-  passportNumber, onChangePassportNumber, emergencyContact, onChangeEmergencyContact,
-  hotelTier, onChangeHotelTier, selectedAddons, onToggleAddon,
-  specialNotes, onChangeSpecialNotes, paymentMode, onChangePaymentMode,
-  acceptedTerms, onChangeAcceptedTerms, grandTotal, onSubmit,
-}: BookingFormProps) {
+export default function BookingForm(props: BookingFormProps) {
+  const { travelers, grandTotal } = props;
   const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, local time
+  const money = (amount: number) => `$${amount.toLocaleString()}`;
 
   const tripTypes = [
-    { id: "group", title: "Group Joining", detail: "Trek with others", icon: faUsers },
-    { id: "private", title: "Private Trek", detail: "Just your party", icon: faUserLock },
+    { id: "group", title: "Group", detail: "Join other trekkers" },
+    { id: "private", title: "Private", detail: "Only your party" },
   ] as const;
 
+  const travelerFields = [
+    { label: "Full name", value: props.fullName, set: props.onChangeFullName, autoComplete: "name", placeholder: "As shown on passport" },
+    { label: "Email", value: props.email, set: props.onChangeEmail, autoComplete: "email", type: "email", placeholder: "you@example.com" },
+    { label: "Phone / WhatsApp", value: props.phone, set: props.onChangePhone, autoComplete: "tel", type: "tel", placeholder: "+1 555 234 5678" },
+    { label: "Country", value: props.country, set: props.onChangeCountry, autoComplete: "country-name", placeholder: "Your nationality" },
+    { label: "Passport number", value: props.passportNumber, set: props.onChangePassportNumber, placeholder: "Needed later for permits", optional: true },
+    { label: "Emergency contact", value: props.emergencyContact, set: props.onChangeEmergencyContact, placeholder: "Name and phone", optional: true },
+  ];
+
   const payments = [
-    { id: "deposit", title: "20% Deposit", detail: `$${Math.round(grandTotal * 0.2).toLocaleString()} due to confirm`, icon: faHandHoldingDollar },
-    { id: "full", title: "Full Payment", detail: `$${grandTotal.toLocaleString()} total`, icon: faMoneyBillWave },
-    { id: "reserve", title: "Reserve & Pay Later", detail: "$0 due now, hold seat", icon: faClock },
+    { id: "deposit", title: `${DEPOSIT_PERCENT}% deposit`, detail: `${money(Math.round((grandTotal * DEPOSIT_PERCENT) / 100))} to confirm` },
+    { id: "full", title: "Pay in full", detail: `${money(grandTotal)} total` },
+    { id: "reserve", title: "Pay later", detail: "$0 now, seat held" },
   ] as const;
 
   return (
-    <form onSubmit={onSubmit} className="space-y-6 lg:col-span-8">
-      {/* <p className="text-sm text-slate-600">
-        Fields marked <span className="text-red-600">*</span> are required.
-      </p> */}
+    <form onSubmit={props.onSubmit} className="divide-y divide-slate-200 border border-slate-200 bg-white lg:col-span-8">
+      <Section step={1} title="Your trip">
+        <Field label="Trek">
+          <select required value={props.selectedSlug} onChange={(e) => props.onChangeSlug(e.target.value)} className={inputClass}>
+            {BOOKING_TREKS.map((trek) => (
+              <option key={trek.slug} value={trek.slug}>
+                {`${trek.title} · ${trek.duration} · ${money(trek.pricePerPerson)}/person`}
+              </option>
+            ))}
+          </select>
+        </Field>
 
-      <Section step={1} icon={faRoute} title="Trip & Departure Details">
+        <Options legend="Trip type">
+          {tripTypes.map(({ id, ...option }) => (
+            <Option key={id} {...option} type="radio" name="tripType" checked={props.tripType === id} onChange={() => props.onChangeTripType(id)} />
+          ))}
+        </Options>
+
         <div className="grid gap-5 sm:grid-cols-2">
-          <div className="sm:col-span-2">
-            <label htmlFor="booking-trek" className={labelClass}>
-              Trekking Package <span aria-hidden="true" className="text-red-600">*</span>
-            </label>
-            <div className="relative">
-              <InputIcon icon={faRoute} />
-              <select id="booking-trek" required value={selectedSlug} onChange={(e) => onChangeSlug(e.target.value)} className={inputClass}>
-                {BOOKING_TREKS.map((trek) => (
-                  <option key={trek.slug} value={trek.slug}>
-                    {`${trek.title} — ${trek.duration} ($${trek.pricePerPerson.toLocaleString()}/person)`}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+          <Field label="Departure date">
+            <input type="date" required min={today} value={props.departureDate} onChange={(e) => props.onChangeDepartureDate(e.target.value)} className={inputClass} />
+          </Field>
 
-          <fieldset className="sm:col-span-2">
-            <legend className={labelClass}>Trip Preference</legend>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {tripTypes.map(({ id, ...option }) => (
-                <Choice key={id} {...option} name="tripType" checked={tripType === id} onSelect={() => onChangeTripType(id)} />
-              ))}
+          <div role="group" aria-label="Travelers">
+            <span className={labelClass}>Travelers</span>
+            <div className="flex items-center justify-between border border-slate-300">
+              <button type="button" aria-label="Remove traveler" disabled={travelers <= 1} onClick={() => props.onChangeTravelers(travelers - 1)} className={stepperClass}>−</button>
+              <output aria-live="polite" className="font-oswald text-lg font-semibold text-primary">{travelers}</output>
+              <button type="button" aria-label="Add traveler" disabled={travelers >= MAX_TRAVELERS} onClick={() => props.onChangeTravelers(travelers + 1)} className={stepperClass}>+</button>
             </div>
-          </fieldset>
-
-          <Field
-            id="booking-date" label="Preferred Departure Date" icon={faCalendarDays} type="date" required min={today}
-            value={departureDate} onChange={(e) => onChangeDepartureDate(e.target.value)}
-          />
-
-          <div>
-            <span id="travelers-label" className={labelClass}>Number of Travelers</span>
-            <div role="group" aria-labelledby="travelers-label" className="flex items-center justify-between rounded border border-slate-300 p-0.5">
-              <button type="button" aria-label="Decrease travelers" disabled={travelers <= 1} onClick={() => onChangeTravelers(travelers - 1)} className={stepperClass}>
-                <Icon icon={faMinus} />
-              </button>
-              <output aria-live="polite" className="flex items-center gap-2 font-oswald text-lg font-bold text-primary">
-                <Icon icon={faUsers} className="text-sm text-slate-400" />
-                {travelers}
-              </output>
-              <button type="button" aria-label="Increase travelers" disabled={travelers >= MAX_TRAVELERS} onClick={() => onChangeTravelers(travelers + 1)} className={stepperClass}>
-                <Icon icon={faPlus} />
-              </button>
-            </div>
-            <p className={`mt-1.5 flex items-center gap-1.5 text-xs ${travelers >= 4 ? "font-semibold text-emerald-700" : "text-slate-500"}`}>
-              <Icon icon={travelers >= 4 ? faCircleCheck : faTag} />
-              {travelers >= 4 ? "5% group discount applies" : "5% group discount for 4 or more"}
+            <p className={`mt-1.5 text-xs ${travelers >= GROUP_SIZE ? "font-semibold text-emerald-700" : "text-slate-500"}`}>
+              {travelers >= GROUP_SIZE
+                ? `✓ ${GROUP_DISCOUNT} group discount applied`
+                : `${GROUP_DISCOUNT} off for ${GROUP_SIZE}+ travelers`}
             </p>
           </div>
         </div>
       </Section>
 
-      <Section step={2} icon={faUser} title="Lead Traveler Details">
+      <Section step={2} title="Lead traveler">
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field
-            id="lead-name" label="Full Name" icon={faUser} required autoComplete="name"
-            placeholder="e.g. Alex Carter" hint="Exactly as shown on your passport"
-            value={fullName} onChange={(e) => onChangeFullName(e.target.value)}
-          />
-          <Field
-            id="lead-email" label="Email Address" icon={faEnvelope} type="email" required autoComplete="email"
-            placeholder="you@example.com" value={email} onChange={(e) => onChangeEmail(e.target.value)}
-          />
-          <Field
-            id="lead-phone" label="Phone / WhatsApp" icon={faPhone} type="tel" required autoComplete="tel"
-            placeholder="+1 555 234 5678" hint="Include your country code"
-            value={phone} onChange={(e) => onChangePhone(e.target.value)}
-          />
-          <Field
-            id="lead-country" label="Nationality / Country" icon={faEarthAsia} required autoComplete="country-name"
-            placeholder="e.g. United States" value={country} onChange={(e) => onChangeCountry(e.target.value)}
-          />
-          <Field
-            id="lead-passport" label="Passport Number" icon={faPassport}
-            hint="Optional now, required later for permits"
-            value={passportNumber} onChange={(e) => onChangePassportNumber(e.target.value)}
-          />
-          <Field
-            id="lead-emergency" label="Emergency Contact" icon={faKitMedical}
-            placeholder="Name and phone number" hint="Optional"
-            value={emergencyContact} onChange={(e) => onChangeEmergencyContact(e.target.value)}
-          />
+          {travelerFields.map(({ label, set, optional, ...input }) => (
+            <Field key={label} label={label} optional={optional}>
+              <input {...input} required={!optional} onChange={(e) => set(e.target.value)} className={inputClass} />
+            </Field>
+          ))}
         </div>
       </Section>
 
-      <Section step={3} icon={faHotel} title="Accommodation & Add-ons">
-        <div className="space-y-6">
-          <fieldset>
-            <legend className={labelClass}>Kathmandu Hotel Standard</legend>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {HOTEL_TIERS.map((tier) => (
-                <Choice
-                  key={tier.id} name="hotelTier" icon={faBed} title={tier.label}
-                  detail={tier.extra === 0 ? "Included" : `+$${tier.extra} / person`}
-                  checked={hotelTier === tier.id} onSelect={() => onChangeHotelTier(tier.id)}
-                />
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend className={labelClass}>Optional Extras</legend>
-            <div className="space-y-3">
-              {BOOKING_ADDONS.map((addon) => (
-                <label key={addon.id} className={cardClass}>
-                  <input type="checkbox" checked={selectedAddons.includes(addon.id)} onChange={() => onToggleAddon(addon.id)} className="size-5 shrink-0 accent-primary" />
-                  <span className="flex-1">
-                    <span className="block text-sm font-semibold text-slate-900">{addon.label}</span>
-                    <span className="block text-xs text-slate-600">{addon.description}</span>
-                  </span>
-                  <span className="shrink-0 text-sm font-semibold text-primary">
-                    {addon.price === 0 ? "Free Quote" : `+$${addon.price}/person`}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <div>
-            <label htmlFor="booking-notes" className={labelClass}>Dietary Requirements, Medical Notes or Custom Requests</label>
-            <textarea
-              id="booking-notes" rows={4} value={specialNotes} onChange={(e) => onChangeSpecialNotes(e.target.value)}
-              placeholder="Vegetarian meals, extra acclimatization days, gear rental..."
-              className={`${inputClass} pl-3.5!`}
+      <Section step={3} title="Stay & extras">
+        <Options legend="Kathmandu hotel" className="sm:grid-cols-3">
+          {HOTEL_TIERS.map((tier) => (
+            <Option
+              key={tier.id} type="radio" name="hotelTier" title={tier.label}
+              detail={tier.extra === 0 ? "Included" : `+${money(tier.extra)}/person`}
+              checked={props.hotelTier === tier.id} onChange={() => props.onChangeHotelTier(tier.id)}
             />
-          </div>
-        </div>
+          ))}
+        </Options>
+
+        <Options legend="Extras" className="grid-cols-1">
+          {BOOKING_ADDONS.map((addon) => (
+            <Option
+              key={addon.id} type="checkbox" title={addon.label} detail={addon.description}
+              price={addon.price === 0 ? "Free quote" : `+${money(addon.price)}/person`}
+              checked={props.selectedAddons.includes(addon.id)} onChange={() => props.onToggleAddon(addon.id)}
+            />
+          ))}
+        </Options>
+
+        <Field label="Special requests" optional>
+          <textarea rows={3} value={props.specialNotes} onChange={(e) => props.onChangeSpecialNotes(e.target.value)} placeholder="Diet, medical needs, extra days, gear rental" className={inputClass} />
+        </Field>
       </Section>
 
-      <Section step={4} icon={faCreditCard} title="Payment Preference">
-        <fieldset>
-          <legend className="sr-only">Payment preference</legend>
-          <div className="grid gap-3 md:grid-cols-3">
-            {payments.map(({ id, ...option }) => (
-              <Choice key={id} {...option} name="paymentMode" checked={paymentMode === id} onSelect={() => onChangePaymentMode(id)} />
-            ))}
-          </div>
-        </fieldset>
+      <Section step={4} title="Payment">
+        <Options legend="Payment option" className="md:grid-cols-3">
+          {payments.map(({ id, ...option }) => (
+            <Option key={id} {...option} type="radio" name="paymentMode" checked={props.paymentMode === id} onChange={() => props.onChangePaymentMode(id)} />
+          ))}
+        </Options>
 
-        <label className="my-6 flex cursor-pointer items-start gap-3 text-sm text-slate-700">
-          <input type="checkbox" required checked={acceptedTerms} onChange={(e) => onChangeAcceptedTerms(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-primary" />
-          <span>
-            I agree to the Three Diamond Adventures booking terms, flexible date-change policy, and permit regulations.{" "}
-            <span aria-hidden="true" className="text-red-600">*</span>
-          </span>
+        <label className="flex cursor-pointer items-start gap-3 text-sm text-slate-600">
+          <input type="checkbox" required checked={props.acceptedTerms} onChange={(e) => props.onChangeAcceptedTerms(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-primary" />
+          I agree to Three Diamond Adventures&apos; booking terms, flexible date-change policy and permit regulations.
         </label>
 
         <Button type="submit" variant="primary" size="lg" fullWidth arrow className="font-semibold!">

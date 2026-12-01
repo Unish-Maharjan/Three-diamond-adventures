@@ -1,11 +1,12 @@
 import Image from "next/image";
+import { Button } from "@/components/ui/Button";
 
 export default function Founder() {
   return (
     <section
-      id="founder"
+      id="founder-intro"
       aria-labelledby="founder-heading"
-      className="w-full overflow-x-clip bg-white py-16 sm:py-24 md:py-28"
+      className="w-full overflow-x-clip bg-white py-16  sm:py-24 md:py-28"
     >
       <div className="mx-auto grid max-w-[1920px] grid-cols-1 items-center gap-10 px-[5%] md:grid-cols-[0.85fr_1.15fr] md:gap-12 lg:gap-20 xl:gap-24">
         {/* Left Column: Portrait with soft white bottom dissolve */}
@@ -43,12 +44,23 @@ export default function Founder() {
           </h3>
 
           <p className="mt-4 max-w-[60ch] font-sans text-base leading-[1.8] text-slate-600 sm:text-[17px]">
-            Behind every journey with Three Diamond Adventures is a deep-rooted
-            connection to the mountains of Nepal. Our founder brings local
-            experience, a passion for trekking, and a commitment to making every
-            journey thoughtful, safe, and meaningful. From the first conversation
-            to the trail itself, we believe the best adventures are built on
-            trust, genuine hospitality, and a shared love for the Himalayas.
+            Behind every journey with Three Diamond Adventures is a story shaped
+            by the mountains, the people, and the spirit of Nepal. Rooted in
+            local experience and a genuine love for the outdoors, our founder
+            envisioned a way to share the extraordinary beauty of the Himalayas
+            with travellers from around the world. What began as a passion for
+            exploring the trails has grown into a commitment to creating
+            journeys that go beyond destinations, offering meaningful
+            connections with local communities, cultures, and landscapes. With
+            careful planning, knowledgeable local guidance, genuine hospitality,
+            and a thoughtful approach to every detail, we strive to make each
+            adventure as rewarding as it is memorable. From your first
+            conversation with us to the moments you experience along the trail,
+            we believe every journey should be built on trust, respect, and a
+            shared appreciation for the mountains. For us, adventure is not
+            simply about reaching a destination, but about the stories,
+            friendships, and experiences that stay with you long after you
+            return home.
           </p>
         </div>
       </div>

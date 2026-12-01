@@ -124,7 +124,7 @@ export default function BookingSummarySidebar({
         </div>
 
         {/* Support & Guarantee */}
-        <div className="border border-slate-200/90 bg-primary p-6 text-white shadow-xs">
+        {/* <div className="border border-slate-200/90 bg-primary p-6 text-white shadow-xs">
           <div className="flex items-center gap-2.5">
             <ShieldCheck
               aria-hidden="true"
@@ -157,7 +157,7 @@ export default function BookingSummarySidebar({
               24/7 Local Expedition Support
             </span>
           </div>
-        </div>
+        </div> */}
       </div>
     </aside>
   );

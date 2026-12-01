@@ -15,12 +15,14 @@ import Expert from "@/components/home/Expert";
 import Selfie from "@/components/home/Selfie";
 import Founder from "@/components/about/Founder";
 import Clouds from "@/components/about/Cta";
+import Founderhome from "@/components/home/Founder-home";
 
 export default function Home() {
   return (
     <main className="w-full min-h-screen overflow-x-clip">
       <Hero />
       <CompanyInformation />
+      <ImageDivider src={"/images/divider.png"} objectPosition="object-center"/>
       {/* <FeatureGrid /> */}
       <Begineer/>
       <Intermediate/>
@@ -34,7 +36,7 @@ export default function Home() {
       {/* <Adventures/> */}
       <ImageDivider src={"/home/divider.png"} objectPosition="object-center grayscale"/>
       {/* <Guides /> */}
-      <Founder/>
+     <Founderhome/>
       <Testimonials/>
       <FinalCta />
     </main>

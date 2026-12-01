@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
-import Button from "@/components/ui/Button";
 
 const STROKE_DRAW_COLOR = "#C6A76B";
 const FILL_FINAL_COLOR = "#FFFFFF";
@@ -21,13 +20,11 @@ const MOUNTAIN_PATHS = [
 
 export default function MountainPreloader() {
   const [progress, setProgress] = useState(0);
-  const [readyToEnter, setReadyToEnter] = useState(false);
   const [visible, setVisible] = useState(true);
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
   const contentRef = useRef<HTMLDivElement>(null);
-  const actionRef = useRef<HTMLDivElement>(null);
 
   const assetsReadyRef = useRef(false);
   const timelineDoneRef = useRef(false);
@@ -118,30 +115,12 @@ export default function MountainPreloader() {
         setProgress(100);
         setTimeout(() => {
           if (!exitingRef.current) {
-            setReadyToEnter(true);
+            handleEnter();
           }
         }, 300);
       },
     });
-  }, []);
-
-  useEffect(() => {
-    if (!readyToEnter || !actionRef.current) return;
-
-    gsap.fromTo(
-      actionRef.current,
-      { opacity: 0, y: 6, scale: 0.98 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power2.out" },
-    );
-
-    const autoEnterTimer = setTimeout(() => {
-      if (!exitingRef.current) {
-        handleEnter();
-      }
-    }, 25000);
-
-    return () => clearTimeout(autoEnterTimer);
-  }, [readyToEnter, handleEnter]);
+  }, [handleEnter]);
 
   useEffect(() => {
     let cancelled = false;
@@ -203,7 +182,7 @@ export default function MountainPreloader() {
         assetsReadyRef.current = true;
         finalizedRef.current = true;
         setProgress(100);
-        setReadyToEnter(true);
+        handleEnter();
         return;
       }
 
@@ -262,7 +241,7 @@ export default function MountainPreloader() {
     return () => {
       ctx.revert();
     };
-  }, [visible, tryFinalize]);
+  }, [visible, tryFinalize, handleEnter]);
 
   if (!visible) return null;
 
@@ -325,13 +304,7 @@ export default function MountainPreloader() {
           </div>
 
           <div className="relative mt-2.5 flex h-14 w-full max-w-4xl items-center justify-center sm:mt-3 sm:h-16">
-            <div
-              className={`flex flex-col items-center justify-center transition-opacity duration-300 ${
-                readyToEnter
-                  ? "pointer-events-none opacity-0"
-                  : "opacity-100"
-              }`}
-            >
+            <div className="flex flex-col items-center justify-center">
               <div className="font-oswald text-2xl font-light leading-tight tracking-tight text-white tabular-nums sm:text-3xl">
                 {progress}%
               </div>
@@ -339,24 +312,6 @@ export default function MountainPreloader() {
                 PREPARING YOUR JOURNEY
               </p>
             </div>
-
-            {readyToEnter && (
-              <div
-                ref={actionRef}
-                className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-center whitespace-nowrap"
-              >
-                <Button
-                  href="/"
-                  variant="primary-inverse"
-                  size="sm"
-                  onClick={handleEnter}
-                  className="h-12 w-40  border-2 border-primary hover:border hover:border-white 
-                  text-[16px]!"
-                >
-                  Enter Journey
-                </Button>
-              </div>
-            )}
           </div>
         </div>
       </div>
