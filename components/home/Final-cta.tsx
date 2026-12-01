@@ -5,7 +5,7 @@ export default function FinalCta() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="h-[64svh] min-h-[420px] bg-white px-[5%] py-6 sm:h-[74svh] sm:py-8 lg:h-[80svh]"
+      className="h-[64svh] min-h-105 bg-white px-[5%] py-6 sm:h-[74svh] sm:py-8 lg:h-[80svh]"
     >
       <div className="relative mx-auto h-full max-w-[1920px] overflow-hidden rounded-xl bg-[#168ec5]">
         <Image
@@ -26,7 +26,7 @@ export default function FinalCta() {
           </p>
           <h2
             id="final-cta-heading"
-            className="mt-3 max-w-[25ch] text-3xl font-semibold uppercase leading-[1.16] tracking-[-0.025em] drop-shadow-sm sm:text-4xl lg:text-[clamp(2.25rem,3vw,3.25rem)]"
+            className="mt-3 max-w-[25ch] text-3xl font-semibold uppercase leading-[1.16] tracking-tight drop-shadow-sm sm:text-4xl lg:text-[clamp(2.25rem,3vw,3.25rem)]"
           >
             THE MOUNTAINS ARE CALLING.
           </h2>

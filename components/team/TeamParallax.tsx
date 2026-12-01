@@ -37,44 +37,6 @@ export default function TeamParallax({ children }: { children: ReactNode }) {
         });
       });
 
-      // Reveal animations on tablet/desktop only (disabled on mobile view)
-      media.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-        const root = sectionRef.current;
-        if (!root) return;
-
-        const isBelow = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.85;
-
-        root.querySelectorAll(".team-group").forEach((group) => {
-          // Heading rises into view
-          const title = group.querySelector(".team-title");
-          if (title && isBelow(title)) {
-            gsap.from(title, {
-              yPercent: 110,
-              duration: 0.9,
-              ease: "power4.out",
-              scrollTrigger: { trigger: title.parentElement, start: "top 85%", once: true },
-            });
-          }
-
-          // A mountain-shaped curtain drops away from each photo, one after another
-          group.querySelectorAll(".team-card").forEach((card, index) => {
-            const curtain = card.querySelector(".team-curtain");
-            if (!curtain || !isBelow(card)) return;
-            gsap.fromTo(
-              curtain,
-              { autoAlpha: 1, yPercent: 0 },
-              {
-                yPercent: 101,
-                duration: 1.2,
-                delay: (index % 4) * 0.12,
-                ease: "power3.inOut",
-                scrollTrigger: { trigger: card, start: "top 85%", once: true },
-              },
-            );
-          });
-        });
-      });
-
       return () => media.revert();
     },
     { scope: sectionRef },
