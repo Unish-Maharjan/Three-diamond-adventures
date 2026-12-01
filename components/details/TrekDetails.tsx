@@ -36,8 +36,8 @@ const SECTION_TABS = [
   { id: "seasons", target: "seasons", label: "Seasons", icon: Sun },
   { id: "faq", target: "faq", label: "FAQ", icon: CircleHelp },
   { id: "reviews", target: "reviews", label: "Reviews", icon: MessageSquareText },
-  { id: "conclusion", target: "conclusion", label: "Related", icon: Compass },
   { id: "resources", target: "resources", label: "Resources", icon: BookOpen },
+  { id: "conclusion", target: "conclusion", label: "Related", icon: Compass },
 ];
 
 export default function TrekDetails() {
@@ -158,7 +158,7 @@ export default function TrekDetails() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => scrollToSection(tab.id, tab.target)}
-                className={`inline-flex shrink-0 items-center gap-2 px-3 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-4 ${
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-2 px-3 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-4 ${
                   isActive
                     ? "bg-[#dce7f0] text-primary"
                     : "text-slate-700 hover:bg-white hover:text-primary"
@@ -188,31 +188,6 @@ export default function TrekDetails() {
             onOpenMap={() => setMapOpen(true)}
           />
         </div>
-
-        {/* Related Packages */}
-        <section
-          id="conclusion"
-          aria-label="Related Treks"
-          className="mt-20 border-t border-slate-200/80 pt-14"
-        >
-          <DetailsSectionHeader
-            eyebrow="Continue Exploring"
-            title="Related Himalayan Treks"
-          />
-          <MobileDragCarousel
-            className="md:grid-cols-2 lg:grid-cols-3"
-            gapClassName="gap-6"
-          >
-            {RELATED_TREKS.map((trek) => (
-              <TrekkingPackageCard
-                key={trek.id}
-                trek={trek}
-                isCompared={comparedIds.includes(trek.id)}
-                onToggleCompare={toggleCompare}
-              />
-            ))}
-          </MobileDragCarousel>
-        </section>
 
         {/* Trip Resources */}
         <section
@@ -292,6 +267,33 @@ export default function TrekDetails() {
             ))}
           </div>
         </section>
+
+        {/* Related Packages */}
+        <section
+          id="conclusion"
+          aria-label="Related Treks"
+          className="mt-20 border-t border-slate-200/80 pt-14"
+        >
+          <DetailsSectionHeader
+            eyebrow="Continue Exploring"
+            title="Related Himalayan Treks"
+          />
+          <MobileDragCarousel
+            className="md:grid-cols-2 lg:grid-cols-3"
+            gapClassName="gap-6"
+          >
+            {RELATED_TREKS.map((trek) => (
+              <TrekkingPackageCard
+                key={trek.id}
+                trek={trek}
+                isCompared={comparedIds.includes(trek.id)}
+                onToggleCompare={toggleCompare}
+              />
+            ))}
+          </MobileDragCarousel>
+        </section>
+
+
       </div>
 
       {mapOpen && <RouteMapModal onClose={() => setMapOpen(false)} />}

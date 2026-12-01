@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Calendar, Mountain, ShieldCheck } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import Button from "@/components/ui/Button";
@@ -16,44 +16,71 @@ export default function DetailsSidebar({
   return (
     <aside className="lg:col-span-4">
       <div className="divide-y divide-slate-200/80 border border-slate-200/80 bg-white shadow-xs lg:sticky lg:top-16">
-        {/* 1. Pricing Copy */}
+        {/* 1. Trip Summary & Actions */}
         <div className="p-4 sm:p-5">
-          <h3 className="font-oswald text-xl font-bold tracking-tight text-primary sm:text-2xl">
-            Priced for your group
-          </h3>
-          <p className="mt-1.5 font-sans text-xs leading-relaxed text-slate-600">
-            The cost depends on your dates and how many of you are going. Send
-            us both and we&apos;ll reply with a quote.
-          </p>
-        </div>
+          <div className="flex items-baseline justify-between border-b border-slate-100 pb-3">
+            <div>
+              <span className="font-sans text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Trip Summary
+              </span>
+              <div className="mt-1 flex items-baseline gap-1.5">
+                <span className="font-oswald text-3xl font-bold text-primary">
+                  $1,450
+                </span>
+                <span className="font-sans text-xs text-slate-500">
+                  / person
+                </span>
+              </div>
+            </div>
+            <span className="rounded-full bg-primary/10 px-3 py-1 font-sans text-[11px] font-semibold text-primary">
+              14 Days
+            </span>
+          </div>
 
-        {/* 2. Primary Actions */}
-        <div className="space-y-2 p-4 sm:p-5">
-          <Button
-            href="/booking/everest-base-camp"
-            variant="primary"
-            fullWidth
-            className="h-10! font-semibold!"
-          >
-            Book Now
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            fullWidth
-            onClick={onOpenInquiry}
-            className="h-10! font-semibold!"
-          >
-            Check availability
-          </Button>
-          <div className="pt-0.5 text-center">
-            <button
-              type="button"
-              onClick={onOpenInquiry}
-              className="font-sans text-xs font-semibold text-primary underline underline-offset-4 transition-colors hover:text-[#C6A76B]"
+          <ul className="mt-3 space-y-2 font-sans text-xs text-slate-600 sm:text-sm">
+            <li className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2">
+                <Mountain aria-hidden="true" className="h-3.5 w-3.5 text-[#C6A76B]" />
+                Max Altitude
+              </span>
+              <span className="font-semibold text-primary">5,545m</span>
+            </li>
+            <li className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2">
+                <Calendar aria-hidden="true" className="h-3.5 w-3.5 text-[#C6A76B]" />
+                Departures
+              </span>
+              <span className="font-semibold text-primary">
+                Daily (Private / Group)
+              </span>
+            </li>
+            <li className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2">
+                <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5 text-[#C6A76B]" />
+                Permits &amp; Flights
+              </span>
+              <span className="font-semibold text-primary">Included</span>
+            </li>
+          </ul>
+
+          <div className="mt-4 space-y-2">
+            <Button
+              href="/booking/everest-base-camp"
+              variant="primary"
+              fullWidth
+              className="h-10! font-semibold!"
             >
-              Ask a question
-            </button>
+              Book Now
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              fullWidth
+              onClick={onOpenInquiry}
+              className="h-10! font-semibold!"
+            >
+              Inquire Now
+            </Button>
           </div>
         </div>
 

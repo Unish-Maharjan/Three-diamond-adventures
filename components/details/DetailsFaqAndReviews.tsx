@@ -108,6 +108,17 @@ export default function DetailsFaqAndReviews() {
             </article>
           ))}
         </MobileDragCarousel>
+        <div className="mt-8 aspect-video overflow-hidden rounded-lg border border-slate-200/80 bg-slate-100">
+          <iframe
+            className="h-full w-full"
+            src="https://www.youtube-nocookie.com/embed/wH1a5Tihjic"
+            title="Everest Base Camp trek video"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        </div>
       </section>
     </>
   );

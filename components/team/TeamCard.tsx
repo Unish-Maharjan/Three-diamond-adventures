@@ -45,7 +45,7 @@ export default function TeamCard({
       <div className={`relative isolate overflow-hidden bg-slate-100 ${isLeadership ? "aspect-4/5" : "aspect-3/4"}`}>
         {/* Hover zoom and colour live on this wrapper, because GSAP controls the image's transform.
             With a mouse, photos are black and white until hovered. Touch screens show colour. */}
-        <div className="absolute inset-0 transition-[scale,filter] duration-700 ease-out group-focus-within:scale-105 group-hover:scale-105 motion-reduce:transition-none [@media(hover:hover)]:[.group:not(:hover):not(:focus-within)_&]:grayscale">
+        <div className="absolute inset-0 transition-[scale,filter] duration-700 ease-out group-focus-within:scale-105 group-hover:scale-105 motion-reduce:transition-none">
           <Image
             src={member.image}
             alt={`${member.name} — ${member.role}`}

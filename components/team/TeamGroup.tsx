@@ -17,10 +17,7 @@ export default function TeamGroup({
   gridClassName,
 }: TeamGroupProps) {
   // Cards sit at different heights, like a skyline of peaks
-  const skyline =
-    variant === "leadership"
-      ? "md:pb-8 md:[&>*:not(:nth-child(3n+2))]:translate-y-8"
-      : "lg:pb-10 lg:[&>*:nth-child(even)]:translate-y-10";
+
 
   return (
     <section aria-label={title} className="team-group relative">
@@ -57,7 +54,7 @@ export default function TeamGroup({
         </p>
       </div>
 
-      <div className={`relative mt-10 grid grid-cols-1 gap-6 ${gridClassName} ${skyline}`}>
+      <div className={`relative mt-10 grid grid-cols-1 gap-6 ${gridClassName}`}>
         {members.map((member) => (
           <TeamCard key={member.id} member={member} variant={variant} />
         ))}
