@@ -14,14 +14,14 @@ const chapters = [
   {
     title: "Our Vision.",
     body: "To become a trusted name in Nepal's adventure tourism, inspiring people from around the world to discover the beauty of the Himalayas, embrace new perspectives, and connect meaningfully with the places and people they encounter.",
-    image: "/about/ourstory/story-2.jpg",
+    image: "/about/ourstory/story-2.webp",
     alt: "Traditional Nepalese stone mountain village along a misty stone-paved trail",
     position: "object-center",
   },
   {
     title: "Our Mission.",
     body: "To create meaningful and thoughtfully organized adventures through local expertise, genuine hospitality, and a commitment to responsible travel, ensuring every journey brings travellers closer to Nepal's landscapes, culture, and communities.",
-    image: "/about/ourstory/story-1.jpg",
+    image: "/about/ourstory/story-1.webp",
     alt: "Trekkers hiking a high-altitude ridge trail toward snow-capped peaks in Nepal",
     position: "object-[42%_center]",
   },

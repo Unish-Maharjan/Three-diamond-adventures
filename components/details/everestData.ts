@@ -65,15 +65,15 @@ export const TRIP_HIGHLIGHTS: string[] = [
 
 export const GALLERY_IMAGES = [
   {
-    src: "/home/product/product-1.jpg",
+    src: "/home/product/product-1.webp",
     alt: "Khumbu valley trail leading toward snow-capped Himalayan peaks",
   },
   {
-    src: "/about/ourstory/story-1.jpg",
+    src: "/about/ourstory/story-1.webp",
     alt: "High-altitude prayer flags along the Everest Base Camp route",
   },
   {
-    src: "/home/product/product-2.jpg",
+    src: "/home/product/product-2.webp",
     alt: "Panoramic morning light over the Everest massif",
   },
 ];
@@ -395,7 +395,7 @@ export const RELATED_TREKS: TrekkingPackage[] = [
     title: "Manaslu Circuit & Larkya La Pass",
     location: "Gorkha, Nepal",
     category: "Himalayan Icons",
-    image: "/about/ourstory/story-1.jpg",
+    image: "/about/ourstory/story-1.webp",
     elevation: "5,106m",
     duration: "14 Days",
     attractions: ["Larkya La Pass", "Samagaon", "Manaslu Base Camp"],
@@ -406,7 +406,7 @@ export const RELATED_TREKS: TrekkingPackage[] = [
     title: "Annapurna Base Camp Sanctuary",
     location: "Annapurna, Nepal",
     category: "Scenic Escapes",
-    image: "/home/product/product-4.jpg",
+    image: "/home/product/product-4.webp",
     elevation: "4,130m",
     duration: "11 Days",
     attractions: ["Machapuchare Base Camp", "Jhinu Hot Springs"],
@@ -417,7 +417,7 @@ export const RELATED_TREKS: TrekkingPackage[] = [
     title: "Upper Mustang Forbidden Kingdom",
     location: "Mustang, Nepal",
     category: "Sacred & Cultural",
-    image: "/home/countries/nepal.jpg",
+    image: "/home/countries/nepal.webp",
     elevation: "3,840m",
     duration: "14 Days",
     attractions: ["Lo Manthang", "Sky Caves", "Tibetan Monasteries"],

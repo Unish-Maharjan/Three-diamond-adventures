@@ -17,7 +17,7 @@ export default function Detailhero() {
       {/* Background image */}
       <div className="hero-bg absolute inset-0 z-0">
         <Image
-          src="/home/hero/image.png"
+          src="/home/hero/image.webp"
           alt="Snow-capped Himalayan mountain range under a deep teal morning sky"
           fill
           priority

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const INTRO_IMAGES = [
   {
-    src: "/home/hero/manaslu.webp",
+    src: "/product/product-2.webp",
     alt: "Towering 8,000m snow-capped Manaslu massif in the Nepal Himalayas",
     className: "row-span-2",
     sizes: "(min-width: 1024px) 22vw, 90vw",

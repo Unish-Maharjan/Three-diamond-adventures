@@ -33,7 +33,7 @@ export function RouteMapModal({ onClose }: { onClose: () => void }) {
         </div>
         <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden bg-slate-50">
           <Image
-            src="/images/route.png"
+            src="/images/route.webp"
             alt="Everest Base Camp trekking route map"
             fill
             sizes="(min-width: 1024px) 896px, 95vw"
