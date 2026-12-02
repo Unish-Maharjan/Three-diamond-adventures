@@ -24,7 +24,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     title: "Trishuli White-Water Rafting",
     location: "Trishuli River, Nepal",
     category: "Rafting",
-    image: "/home/adventure/rafting.jpg",
+    image: "/home/adventure/rafting.webp",
     description:
       "Navigate exciting white-water rapids through scenic river gorges, surrounded by the beautiful landscapes of central Nepal.",
     attractions: ["White-Water Rapids", "Scenic River Gorge"],
@@ -35,7 +35,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     title: "Kushma Bungee Jumping",
     location: "Kushma, Parbat, Nepal",
     category: "Bungee Jumping",
-    image: "/home/adventure/bungee-jumping.jpg",
+    image: "/home/adventure/bungee-jumping.webp",
     description:
       "Experience a spectacular bungee adventure above the Kali Gandaki Gorge, surrounded by dramatic cliffs and breathtaking scenery.",
     attractions: ["Kali Gandaki Gorge", "Suspension Bridge"],
@@ -46,7 +46,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     title: "Chitwan Wildlife Safari",
     location: "Chitwan National Park, Nepal",
     category: "Jungle Safari",
-    image: "/home/adventure/jungle.jpg",
+    image: "/home/adventure/jungle.webp",
     description:
       "Explore lush forests and open grasslands while discovering the remarkable wildlife and natural beauty of Chitwan National Park.",
     attractions: ["One-Horned Rhinoceros", "Rapti River Canoeing"],
@@ -68,7 +68,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     title: "Bhote Koshi River Rafting",
     location: "Sindhupalchok, Nepal",
     category: "Rafting",
-    image: "/home/adventure/rafting.jpg",
+    image: "/home/adventure/rafting.webp",
     description:
       "Discover the rugged beauty of the Bhote Koshi as the river winds through steep mountain gorges and scenic landscapes.",
     attractions: ["Mountain River Gorges", "Riverside Camping"],
@@ -79,7 +79,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     title: "Bardia Wildlife Safari",
     location: "Bardia National Park, Nepal",
     category: "Jungle Safari",
-    image: "/home/adventure/jungle.jpg",
+    image: "/home/adventure/jungle.webp",
     description:
       "Discover the wilderness of Bardia through its rich forests, river landscapes and diverse wildlife habitats.",
     attractions: ["Bengal Tiger Habitat", "Karnali River"],
@@ -90,7 +90,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     title: "Bhote Koshi Bungee Jumping",
     location: "The Last Resort, Sindhupalchok, Nepal",
     category: "Bungee Jumping",
-    image: "/home/adventure/bungee-jumping.jpg",
+    image: "/home/adventure/bungee-jumping.webp",
     description:
       "Take in the dramatic landscapes of the Bhote Koshi Valley with an unforgettable gorge-side bungee experience.",
     attractions: ["Bhote Koshi Gorge", "Suspension Bridge"],

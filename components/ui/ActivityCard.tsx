@@ -63,7 +63,7 @@ export default function ActivityCard({
         <div className="absolute inset-x-0 bottom-0 p-6">
           <p
             className={`font-sans text-[11px] font-medium uppercase tracking-[0.24em] ${
-              isForest ? "text-[#C6A76B]" : "text-white/80"
+              isForest ? "text-white/80" : "text-white/80"
             }`}
           >
             {trek.location}

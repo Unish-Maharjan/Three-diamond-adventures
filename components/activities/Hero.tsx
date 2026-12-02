@@ -39,7 +39,7 @@ export default function ActivityHero() {
       {/* Background image */}
       <div className="hero-bg absolute inset-0 z-0">
         <Image
-          src="/images/activity.png"
+          src="/images/activity-hero.webp"
           alt="Paragliding high above the Himalayan valleys in Pokhara"
           fill
           priority

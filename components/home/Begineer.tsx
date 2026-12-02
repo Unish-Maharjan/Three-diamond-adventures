@@ -7,7 +7,7 @@ const treks: TrekCardProps[] = [
     title: "Poon Hill Sunrise",
     description:
       "Golden dawn views over Annapurna and Dhaulagiri through rhododendron forests.",
-    image: "/home/countries/nepal.jpg",
+    image: "/home/countries/nepal.webp",
     elevation: "3210m",
     duration: "5 Days",
     href: "/trekking/poon-hill-sunrise",
@@ -16,7 +16,7 @@ const treks: TrekCardProps[] = [
     title: "Mardi Himal Ridge",
     description:
       "Quiet alpine ridge trail leading directly beneath towering Machapuchare.",
-    image: "/home/product/product-1.jpg",
+    image: "/home/product/product-1.webp",
     elevation: "4500m",
     duration: "6 Days",
     href: "/trekking/mardi-himal-ridge",

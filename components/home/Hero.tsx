@@ -12,7 +12,7 @@ gsap.registerPlugin(useGSAP);
 
 const slides = [
   {
-    image: "/home/hero/hero.png",
+    image: "/home/hero/hero.webp",
     alt: "Snow-covered Himalayan peaks beneath a clear mountain sky",
     region: "Manaslu",
     duration: "Approximately 14 Days",
@@ -29,7 +29,7 @@ const slides = [
     endY: 24,
   },
   {
-    image: "/home/hero/hero-1.jpg",
+    image: "/home/hero/hero-1.webp",
     alt: "A trekker taking in the vast Himalayan mountain range",
     region: "Annapurna",
     duration: "Approximately 11 Days",
@@ -46,7 +46,7 @@ const slides = [
     endY: 28,
   },
   {
-    image: "/home/hero/hero-2.jpg",
+    image: "/home/hero/hero-2.webp",
     alt: "A dramatic Himalayan summit rising above the trail",
     region: "Khumbu",
     duration: "Approximately 14 Days",
@@ -63,7 +63,7 @@ const slides = [
     endY: 20,
   },
   {
-    image: "/home/hero/hero-3.jpg",
+    image: "/home/hero/hero-3.webp",
     alt: "The Himalayan mountains along the Mardi Himal trekking trail",
     region: "Annapurna",
     duration: "Approximately 7 Days",

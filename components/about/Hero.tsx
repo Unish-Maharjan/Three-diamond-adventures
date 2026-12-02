@@ -65,7 +65,7 @@ export default function Hero() {
       <div className="hero-bg absolute inset-0">
         <div className="hero-zoom absolute inset-0">
           <Image
-            src="/about/about.jpg"
+            src="/about/about.webp"
             alt="Snow-capped Himalayan mountain range under a deep teal morning sky"
             fill
             priority

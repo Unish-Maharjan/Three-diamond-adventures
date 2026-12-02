@@ -7,7 +7,7 @@ const treks: TrekCardProps[] = [
     title: "Everest Three Passes",
     description:
       "Ultimate Khumbu challenge linking Kongma La, Cho La, and Renjo La passes.",
-    image: "/home/hero/hero-background.png",
+    image: "/home/hero/hero-background.webp",
     elevation: "5535m",
     duration: "18 Days",
     href: "/trekking/everest-three-passes",
@@ -16,7 +16,7 @@ const treks: TrekCardProps[] = [
     title: "8000m Expeditions",
     description:
       "Full-service Sherpa-supported climbs on Everest, Manaslu, and Lhotse.",
-    image: "/home/product/product-2.jpg",
+    image: "/home/product/product-2.webp",
     elevation: "8848m",
     duration: "45 Days",
 
@@ -26,7 +26,7 @@ const treks: TrekCardProps[] = [
     title: "Kanchenjunga Circuit",
     description:
       "Wild eastern Nepal traverse linking both North and South Base Camps.",
-    image: "/about/about.jpg",
+    image: "/about/about.webp",
     elevation: "5143m",
     duration: "22 Days",
 

@@ -8,7 +8,7 @@ interface ImageDividerProps {
 }
 
 export default function ImageDivider({
-  src = "/home/page-divider.jpg",
+  src = "/home/page-divider.webp",
   alt = "Atmospheric alpine mountain landscape above sea of clouds",
   className = "",
   objectPosition = "object-[center_60%]",

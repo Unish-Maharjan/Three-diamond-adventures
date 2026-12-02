@@ -44,7 +44,7 @@ export default function CustomizeTripWizard() {
       {/* Top Hero Header */}
       <section className="relative flex min-h-[340px] items-end overflow-hidden bg-primary pt-28 pb-12 text-white sm:min-h-[380px] sm:pb-14">
         <Image
-          src="/about/about.jpg"
+          src="/about/about.webp"
           alt="Himalayan peaks at sunrise"
           fill
           priority
@@ -67,7 +67,7 @@ export default function CustomizeTripWizard() {
       </section>
 
       {/* Wizard Container */}
-      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <CustomizeStepper
           stepIndex={stepIndex}
           submitted={submitted}
@@ -79,16 +79,18 @@ export default function CustomizeTripWizard() {
         {/* Form Card */}
         <div className="border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
           {submitted ? (
-            <div className="space-y-6 py-2">
+            <div className="space-y-8 py-2">
               <div>
-                <p className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-widest text-slate-500">
-                  <Check className="h-3.5 w-3.5 text-primary" />
+                <p className="inline-flex items-center gap-3 font-sans text-xs font-semibold uppercase tracking-widest text-slate-500">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-green-50 text-green-700">
+                    <Check aria-hidden="true" className="h-5 w-5" strokeWidth={2.5} />
+                  </span>
                   Request Received
                 </p>
                 <h2 className="mt-2 font-oswald text-3xl font-bold uppercase tracking-tight text-primary sm:text-4xl">
                   We&apos;ve Got Your Trip Details
                 </h2>
-                <p className="mt-1.5 font-sans text-sm text-slate-600">
+                <p className="mt-3 max-w-3xl font-sans text-base leading-relaxed text-slate-600">
                   We&apos;ll email a tailored itinerary to{" "}
                   <span className="font-semibold text-primary">
                     {data.email}
@@ -97,12 +99,12 @@ export default function CustomizeTripWizard() {
                 </p>
               </div>
 
-              <dl className="grid grid-cols-1 gap-4 border-y border-slate-200 py-5 sm:grid-cols-3">
+              <dl className="grid grid-cols-1 gap-6 border-y border-slate-200 py-6 sm:grid-cols-3 sm:gap-8">
                 <div>
                   <dt className="font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                     Destination
                   </dt>
-                  <dd className="mt-1 font-sans text-sm font-semibold text-primary">
+                  <dd className="mt-2 font-sans text-base font-semibold text-primary">
                     {data.destination}
                   </dd>
                 </div>
@@ -110,7 +112,7 @@ export default function CustomizeTripWizard() {
                   <dt className="font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                     Duration
                   </dt>
-                  <dd className="mt-1 font-sans text-sm font-semibold text-primary">
+                  <dd className="mt-2 font-sans text-base font-semibold text-primary">
                     {data.duration}
                   </dd>
                 </div>
@@ -118,7 +120,7 @@ export default function CustomizeTripWizard() {
                   <dt className="font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                     Accommodation
                   </dt>
-                  <dd className="mt-1 font-sans text-sm font-semibold text-primary">
+                  <dd className="mt-2 font-sans text-base font-semibold text-primary">
                     {data.accommodation}
                   </dd>
                 </div>

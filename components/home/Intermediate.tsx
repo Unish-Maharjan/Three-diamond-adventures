@@ -7,7 +7,7 @@ const treks: TrekCardProps[] = [
     title: "Everest Base Camp",
     description:
       "Classic Khumbu trail through Sherpa villages to the foot of Mt. Everest.",
-    image: "/home/product/product-4.jpg",
+    image: "/home/product/product-4.webp",
     elevation: "5364m",
     duration: "14 Days",
 
@@ -27,7 +27,7 @@ const treks: TrekCardProps[] = [
     title: "Manaslu Circuit",
     description:
       "Remote Himalayan circuit crossing dramatic Larkya La Pass above 5,100m.",
-    image: "/home/product/product-3.jpg",
+    image: "/home/product/product-3.webp",
     elevation: "5106m",
     duration: "14 Days",
 
@@ -37,7 +37,7 @@ const treks: TrekCardProps[] = [
     title: "Gokyo Lakes & Renjo La",
     description:
       "Turquoise glacial lakes and high-pass views over Everest, Cho Oyu, and Makalu.",
-    image: "/home/countries/tibet.jpg",
+    image: "/home/countries/tibet.webp",
     elevation: "5360m",
     duration: "15 Days",
 

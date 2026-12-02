@@ -156,7 +156,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "Rafting",
         href: "/activities",
-        image: "/home/adventure/rafting.jpg",
+        image: "/home/adventure/rafting.webp",
         packages: [
           { label: "Trishuli River White-Water Day Rafting", href: "/activities" },
           { label: "Bhotekoshi Gorge Grade IV Rapid Run", href: "/activities" },
@@ -167,7 +167,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "Bungee Jumping",
         href: "/activities",
-        image: "/home/adventure/bungee-jumping.jpg",
+        image: "/home/adventure/bungee-jumping.webp",
         packages: [
           { label: "Kushma Cliff Bungee & Canyon Swing (228m)", href: "/activities" },
           { label: "Bhotekoshi Last Resort Gorge Leap (160m)", href: "/activities" },
@@ -189,7 +189,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "Jungle Safari",
         href: "/activities",
-        image: "/home/adventure/jungle.jpg",
+        image: "/home/adventure/jungle.webp",
         packages: [
           { label: "Chitwan National Park 3-Day Wildlife Safari", href: "/activities" },
           { label: "Bardia Tiger Reserve Wilderness Track", href: "/activities" },

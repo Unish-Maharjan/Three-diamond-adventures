@@ -19,7 +19,7 @@ export default function Selfie() {
   return (
     <section className="relative h-90 w-full overflow-hidden bg-white sm:h-100 md:h-120 lg:h-200">
       <Image
-        src="/home/selfie.png"
+        src="/home/selfie.webp"
         alt=""
         fill
         sizes="100vw"

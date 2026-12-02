@@ -9,19 +9,19 @@ import Button from "@/components/ui/Button";
 const destinations = [
   {
     name: "Nepal",
-    image: "/home/countries/nepal.jpg",
+    image: "/home/countries/nepal.webp",
     tagline: "Sacred Peaks & Legendary Trails",
     href: "/trekking",
   },
   {
     name: "Tibet",
-    image: "/home/countries/tibet.jpg",
+    image: "/home/countries/tibet.webp",
     tagline: "The Roof of the World",
     href: "/customize-trip",
   },
   {
     name: "Bhutan",
-    image: "/home/countries/bhutan.jpg",
+    image: "/home/countries/bhutan.webp",
     tagline: "The Kingdom of the Thunder Dragon",
     href: "/customize-trip",
   },

@@ -18,7 +18,7 @@ export default function Home() {
     <main className="w-full min-h-screen overflow-x-clip">
       <Hero />
       <CompanyInformation />
-      <ImageDivider src={"/images/divider.png"} objectPosition="object-center"/>
+      <ImageDivider src={"/images/divider.webp"} objectPosition="object-center"/>
       {/* <FeatureGrid /> */}
       <Begineer/>
       <Intermediate/>
@@ -30,7 +30,7 @@ export default function Home() {
       {/* <Selfie/> */}
       {/* <BunjeeDivider /> */}
       {/* <Adventures/> */}
-      <ImageDivider src={"/home/divider.png"} objectPosition="object-center grayscale"/>
+      <ImageDivider src={"/home/divider.webp"} objectPosition="object-center grayscale"/>
       {/* <Guides /> */}
      <Founderhome/>
       <Testimonials/>

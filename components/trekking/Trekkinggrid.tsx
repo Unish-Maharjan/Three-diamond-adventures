@@ -114,7 +114,7 @@ const TREKKING_PACKAGES: TrekkingPackage[] = [
     title: "Upper Mustang Heritage",
     location: "Mustang, Nepal",
     category: "Sacred & Cultural",
-    image: "/about/about.jpg",
+    image: "/about/about.webp",
     elevation: "3,840m",
     duration: "12 Days",
     attractions: ["Lo Manthang", "Sky Caves"],

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 
-export default function AcitivityCta() {
+export default function Finalcta() {
   return (
     <section
       aria-labelledby="final-cta-heading"
@@ -9,7 +9,7 @@ export default function AcitivityCta() {
     >
       <div className="relative mx-auto h-full max-w-[1920px] overflow-hidden rounded-xl">
         <Image
-          src="/images/finalcta.webp"
+          src="/home/cta/final.webp"
           alt="Snow-covered Himalayan peaks rising above the clouds"
           fill
           sizes="(min-width: 1920px) 1920px, 90vw"
@@ -28,12 +28,12 @@ export default function AcitivityCta() {
             id="final-cta-heading"
             className="mt-3 max-w-lg text-3xl font-semibold uppercase leading-tight tracking-tight drop-shadow-sm sm:text-4xl lg:text-5xl"
           >
-            YOUR NEXT ADVENTURE AWAITS.
+            Mountains are waiting for you
           </h2>
           <Button
             href="/contact"
             variant="primary"
-            className="mt-8 border border-white hover:border-primary bg-[#173f32]"
+            className="mt-8 border border-white hover:border-primary"
           >
             Explore with us
           </Button>

@@ -30,7 +30,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     date: "12 Sep 2024",
     readTime: "5 min read",
     lead: "Walking the Annapurna massif is never just about crossing Thorong La Pass at 5,416m. It requires thoughtful pacing across shifting climatic zones—from terraced subtropical valleys to wind-carved Tibetan plateaus.",
-    coverImage: "/about/about.jpg",
+    coverImage: "/about/about.webp",
     sideImageOne: "/home/product/product-1.jpg",
     sideCaptionOne: "KHUMBU & ANNAPURNA RIDGES —",
     sectionOneTitle: "Match Your Pace to Shifting Altitudes",

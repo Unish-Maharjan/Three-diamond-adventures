@@ -5,7 +5,8 @@ import Clouds from "@/components/about/Cta";
 import BunjeeDivider from "@/components/home/Bunjee-divider";
 import FinalCta from "@/components/home/Final-cta";
 import FeatureGrid from "@/components/activities/Featured-trips";
-import AcitivityCta from "@/components/home/Final-cta";
+import AcitivityCta from "@/components/activities/Activitycta";
+
 
 export default function ActivitiesPage() {
   return (

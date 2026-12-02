@@ -9,7 +9,7 @@ export default function ActivityIntro() {
       <div className="mx-auto grid max-w-[1760px] items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16 xl:gap-20">
         <div className="relative h-[320px] w-full overflow-hidden bg-[#D7DFCE] sm:h-[440px] lg:h-[520px]">
           <Image
-            src="/home/adventure/jungle.jpg"
+            src="/home/adventure/jungle.webp"
             alt="Wildlife safari through lush Terai grasslands in Nepal"
             fill
             sizes="(min-width: 1024px) 48vw, 90vw"

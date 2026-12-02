@@ -18,7 +18,7 @@ const POSTS: BlogPost[] = [
     title: "Exploring the Annapurna Circuit",
     date: "2024-09-12",
     excerpt: "A step‑by‑step guide to trekking the Annapurna Circuit, covering logistics, gear, and breathtaking vistas.",
-    image: "/about/about.jpg",
+    image: "/about/about.webp",
     href: "/blogs/exploring-annapurna",
   },
   {
@@ -42,7 +42,7 @@ const POSTS: BlogPost[] = [
     title: "Exploring the Annapurna Circuit",
     date: "2024-09-12",
     excerpt: "A step‑by‑step guide to trekking the Annapurna Circuit, covering logistics, gear, and breathtaking vistas.",
-    image: "/about/about.jpg",
+    image: "/about/about.webp",
     href: "/blogs/exploring-annapurna",
   },
   {
@@ -66,7 +66,7 @@ const POSTS: BlogPost[] = [
     title: "Exploring the Annapurna Circuit",
     date: "2024-09-12",
     excerpt: "A step‑by‑step guide to trekking the Annapurna Circuit, covering logistics, gear, and breathtaking vistas.",
-    image: "/home/adventure/bungee-jumping.jpg",
+    image: "/home/adventure/bungee-jumping.webp",
     href: "/blogs/exploring-annapurna",
   },
   {

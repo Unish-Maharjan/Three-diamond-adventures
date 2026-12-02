@@ -8,13 +8,13 @@ const products = [
     title: "Bunjee Jumping",
     description:
       "Designed for busy professionals, our Fast-Track schedules deliver safe.",
-    image: "/home/adventure/bungee-jumping.jpg",
+    image: "/home/adventure/bungee-jumping.webp",
     href: "/trekking",
   },
   {
     title: "Rafting",
     description: "The 14 highest mountains in the world, this is a risky approach in the world ",
-    image: "/home/adventure/rafting.jpg",
+    image: "/home/adventure/rafting.webp",
     href: "/expedition",
   },
   {
@@ -26,7 +26,7 @@ const products = [
   {
     title: "Jungle Safari",
     description: "Classic Himalayan journeys to the foot of the giants.",
-    image: "/home/adventure/jungle.jpg",
+    image: "/home/adventure/jungle.webp",
     href: "/treks/base-camp",
   },
 ];

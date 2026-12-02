@@ -13,7 +13,7 @@ export default function TravelAdvisoryPage() {
       {/* Top Hero Banner */}
       <section className="relative flex min-h-[340px] items-end overflow-hidden bg-primary pt-28 pb-12 text-white sm:min-h-[380px] sm:pb-14">
         <Image
-          src="/about/about.jpg"
+          src="/about/about.webp"
           alt="Himalayan peaks and trails in Nepal"
           fill
           priority

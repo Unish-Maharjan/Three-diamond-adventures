@@ -103,7 +103,7 @@ const EXPEDITION_PACKAGES: TrekkingPackage[] = [
     title: "Fast-Track Everest",
     location: "Khumbu, Nepal",
     category: "Fast-Track Ascents",
-    image: "/about/about.jpg",
+    image: "/about/about.webp",
     elevation: "8,848.86m",
     duration: "30 Days",
     attractions: ["Pre-Acclimatized", "Heli Support"],
