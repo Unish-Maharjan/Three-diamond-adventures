@@ -39,7 +39,7 @@ export default function ExpeditionHero() {
       {/* Background image */}
       <div className="hero-bg absolute inset-0 z-0">
         <Image
-          src="/images/expidition.png"
+          src="/images/expidition.webp"
           alt="High-altitude snow-covered Himalayan summit ridge"
           fill
           priority

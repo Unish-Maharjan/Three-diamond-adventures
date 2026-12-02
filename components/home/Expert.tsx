@@ -36,7 +36,7 @@ const treks: TrekCardProps[] = [
     title: "Ama Dablam Ascent",
     description:
       "Iconic technical ridge climb in the heart of the Khumbu Himalaya.",
-    image: "/about/ourvision/mountain.png",
+    image: "/about/ourvision/mountain.webp",
     elevation: "6812m",
     duration: "26 Days",
 

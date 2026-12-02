@@ -18,7 +18,7 @@ export default function AboutPage() {
       <CloudBridge />
       <Intro />
       <Founder/>
-      <ImageDivider src={"/about/divider.png"}/>
+      <ImageDivider src={"/about/divider.webp"}/>
       <Story />
       <Guides/>
       {/* <Founder /> */}

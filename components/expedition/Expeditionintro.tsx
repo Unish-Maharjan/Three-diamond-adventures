@@ -8,13 +8,13 @@ const INTRO_IMAGES = [
     sizes: "(min-width: 1024px) 22vw, 90vw",
   },
   {
-    src: "/home/hero/hero-background.png",
+    src: "/home/hero/hero-background.webp",
     alt: "High-altitude Himalayan ridge rising above alpine glaciers",
     className: "",
     sizes: "(min-width: 1024px) 30vw, 90vw",
   },
   {
-    src: "/home/product/product-3.jpg",
+    src: "/home/product/product-3.webp",
     alt: "Mountaineer ascending a snowy Himalayan summit ridge",
     className: "",
     sizes: "(min-width: 1024px) 30vw, 90vw",

@@ -30,7 +30,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "Everest Region Trek",
         href: "/trekking",
-        image: "/home/product/product-4.jpg",
+        image: "/home/product/product-4.webp",
         packages: [
           { label: "Everest Base Camp Trek", href: "/treks/base-camp" },
           {
@@ -50,7 +50,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "Annapurna Region Trek",
         href: "/trekking",
-        image: "/home/product/product-1.jpg",
+        image: "/home/product/product-1.webp",
         packages: [
           { label: "Annapurna Base Camp (ABC) Sanctuary Trek", href: "/trekking/annapurna-base-camp" },
           { label: "Annapurna Circuit with Thorong La Pass Trek", href: "/trekking/annapurna-circuit" },
@@ -61,7 +61,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "Kanchenjunga Region Trek",
         href: "/trekking",
-        image: "/home/product/product-2.jpg",
+        image: "/home/product/product-2.webp",
         packages: [
           { label: "Kanchenjunga North & South Base Camp Circuit", href: "/trekking/kanchenjunga-circuit" },
           { label: "Makalu Base Camp Alpine Wilderness Trek", href: "/trekking/makalu-base-camp" },
@@ -72,7 +72,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "Manaslu Region Trek",
         href: "/trekking",
-        image: "/home/product/product-3.jpg",
+        image: "/home/product/product-3.webp",
         packages: [
           { label: "Manaslu Circuit & Larkya La Pass Trek", href: "/trekking/manaslu-circuit" },
           { label: "Tsum Valley Sacred Buddhist Trail", href: "/trekking/manaslu-tsum-valley" },
@@ -83,7 +83,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "Hidden Paradise – Off Beaten Trails",
         href: "/trekking",
-        image: "/about/ourstory/story-2.jfif",
+        image: "/about/ourstory/story-2.webp",
         packages: [
           { label: "Upper Mustang Forbidden Kingdom Trail", href: "/trekking/upper-mustang" },
           { label: "Upper Dolpo & Phoksundo Lake Traverse", href: "/trekking/upper-dolpo" },
@@ -103,7 +103,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "8000m Expeditions",
         href: "/expedition#8000m-expeditions",
-        image: "/home/product/product-2.jpg",
+        image: "/home/product/product-2.webp",
         packages: [
           { label: "Mt. Everest (8,848.86m) South Col Expedition", href: "/trekking/everest-south-col" },
           { label: "Manaslu (8,163m) Autumn Summit Expedition", href: "/trekking/manaslu-summit" },
@@ -114,7 +114,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "7000m Alpine Peaks",
         href: "/expedition#7000m-alpine-peaks",
-        image: "/about/ourstory/story-1.jfif",
+        image: "/about/ourstory/story-1.webp",
         packages: [
           { label: "Ama Dablam (6,812m) Technical Ridge Climb", href: "/trekking/ama-dablam-ridge" },
           { label: "Himlung Himal (7,126m) Expedition", href: "/trekking/himlung-himal" },
@@ -125,7 +125,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "6000m Peak Climbing",
         href: "/expedition#6000m-peak-climbing",
-        image: "/home/product/product-3.jpg",
+        image: "/home/product/product-3.webp",
         packages: [
           { label: "Island Peak (Imja Tse 6,189m) Climb", href: "/trekking/island-peak-climb" },
           { label: "Mera Peak (6,476m) High-Camp Expedition", href: "/trekking/mera-peak-climb" },
@@ -136,7 +136,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "Fast-Track Ascents",
         href: "/expedition#fast-track-ascents",
-        image: "/home/product/product-1.jpg",
+        image: "/home/product/product-1.webp",
         packages: [
           { label: "Fast-Track Everest Pre-Acclimatised Ascent", href: "/trekking/fast-track-everest" },
           { label: "Fast-Track Manaslu 24-Day Summit", href: "/trekking/fast-track-manaslu" },
@@ -178,7 +178,7 @@ export const leftNavGroups: MegaMenuGroup[] = [
       {
         name: "Paragliding",
         href: "/activities",
-        image: "/home/adventure/para.jpg",
+        image: "/home/adventure/para.webp",
         packages: [
           { label: "Sarangkot Sunrise Tandem Flight over Phewa Lake", href: "/activities" },
           { label: "Extended Himalayan Ridge Thermal Soar", href: "/activities" },

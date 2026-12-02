@@ -9,19 +9,19 @@ import Button from "@/components/ui/Button";
 const destinations = [
   {
     name: "Trekking",
-    image: "/images/trekking-hero.jpg",
+    image: "/images/trekking-hero.webp",
     tagline: "Sacred Peaks & Legendary Trails",
     href: "/trekking",
   },
   {
     name: "Expedition",
-    image: "/images/expidition.png",
+    image: "/images/expidition.webp",
     tagline: "The Roof of the World",
     href: "/expedition",
   },
   {
     name: "Activities",
-    image: "/images/activity-hero.png",
+    image: "/images/activity-hero.webp",
     tagline: "The Kingdom of the Thunder Dragon",
     href: "/activities",
   },

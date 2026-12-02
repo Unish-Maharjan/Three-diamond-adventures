@@ -34,15 +34,15 @@ const socialLinks = [
 const affiliations = [
   {
     name: "Ministry of Culture, Tourism and Civil Aviation",
-    image: "/images/ministry.png",
+    image: "/images/ministry.webp",
   },
   {
     name: "Nepal Mountaineering Association",
-    image: "/images/image.jpg",
+    image: "/images/image.webp",
   },
   {
     name: "Trekking Agencies' Association of Nepal",
-    image: "/images/images.png",
+    image: "/images/images.webp",
   },
   {
     name: "Nepal Toursim Board",
@@ -224,7 +224,7 @@ export default function Footer() {
           src={
             isActivitiesPage
               ? "/images/activities-footer.webp"
-              : "/home/footer (2).png"
+              : "/home/footer (2).webp"
           }
           alt=""
           aria-hidden="true"

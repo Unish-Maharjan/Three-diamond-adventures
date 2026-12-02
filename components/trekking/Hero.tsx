@@ -35,7 +35,7 @@ export default function Trekkinghero() {
       {/* Background image */}
       <div className="hero-bg absolute inset-0 z-0">
         <Image
-          src="/images/trekking-hero.jpg"
+          src="/images/trekking-hero.webp"
           alt="Snow-capped Himalayan mountain range under a deep teal morning sky"
           fill
           priority

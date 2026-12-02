@@ -2,19 +2,19 @@ import Image from "next/image";
 
 const INTRO_IMAGES = [
   {
-    src: "/home/product/product-3.jpg",
+    src: "/home/product/product-3.webp",
     alt: "Snow-covered Himalayan peak beneath a clear sky",
     className: "row-span-2",
     sizes: "(min-width: 1024px) 22vw, 90vw",
   },
   {
-    src: "/home/product/product-1.jpg",
+    src: "/home/product/product-1.webp",
     alt: "Climber preparing for an alpine ascent",
     className: "",
     sizes: "(min-width: 1024px) 30vw, 90vw",
   },
   {
-    src: "/home/countries/nepal.jpg",
+    src: "/home/countries/nepal.webp",
     alt: "Travelers rafting through a Nepalese river",
     className: "",
     sizes: "(min-width: 1024px) 30vw, 90vw",

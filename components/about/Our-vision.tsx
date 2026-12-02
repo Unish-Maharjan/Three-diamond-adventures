@@ -82,7 +82,7 @@ export default function OurVision() {
       {/* Mountain */}
       <div className="vision-mountain absolute inset-x-0 -inset-y-[10%] will-change-transform">
         <Image
-          src="/about/ourvision/mountain.png"
+          src="/about/ourvision/mountain.webp"
           alt="Snow-capped Himalayan peaks beneath a deep blue sky"
           fill
           sizes="100vw"
@@ -112,7 +112,7 @@ export default function OurVision() {
       {/* Hiker */}
       <div className="vision-hiker pointer-events-none absolute inset-x-0 -bottom-[6%] h-[112%] will-change-transform">
         <Image
-          src="/about/ourvision/hiker.png"
+          src="/about/ourvision/hiker.webp"
           alt=""
           fill
           sizes="100vw"

@@ -26,7 +26,7 @@ const POSTS: BlogPost[] = [
     title: "How to Prepare for High‑Altitude Treks",
     date: "2024-08-28",
     excerpt: "Tips on acclimatization, nutrition, and training to stay safe on the world’s highest peaks.",
-    image: "/product/product-3.jpg",
+    image: "/product/product-3.webp",
     href: "/blogs/high-altitude-prep",
   },
   {
@@ -34,7 +34,7 @@ const POSTS: BlogPost[] = [
     title: "Cultural Gems of the Himalayas",
     date: "2024-07-15",
     excerpt: "Discover the villages, festivals, and traditions that make a Himalayan trek unforgettable.",
-    image: "/trekking/trekk.jpg",
+    image: "/trekking/trekk.webp",
     href: "/blogs/himalayan-culture",
   },
   {
@@ -50,7 +50,7 @@ const POSTS: BlogPost[] = [
     title: "How to Prepare for High‑Altitude Treks",
     date: "2024-08-28",
     excerpt: "Tips on acclimatization, nutrition, and training to stay safe on the world’s highest peaks.",
-    image: "/team/women.jpg",
+    image: "/team/women.webp",
     href: "/blogs/high-altitude-prep",
   },
   {
@@ -58,7 +58,7 @@ const POSTS: BlogPost[] = [
     title: "Cultural Gems of the Himalayas",
     date: "2024-07-15",
     excerpt: "Discover the villages, festivals, and traditions that make a Himalayan trek unforgettable.",
-    image: "/trekking/trekk.jpg",
+    image: "/trekking/trekk.webp",
     href: "/blogs/himalayan-culture",
   },
   {
@@ -74,7 +74,7 @@ const POSTS: BlogPost[] = [
     title: "How to Prepare for High‑Altitude Treks",
     date: "2024-08-28",
     excerpt: "Tips on acclimatization, nutrition, and training to stay safe on the world’s highest peaks.",
-    image: "/team/man.jpg",
+    image: "/team/man.webp",
     href: "/blogs/high-altitude-prep",
   },
   {
@@ -82,7 +82,7 @@ const POSTS: BlogPost[] = [
     title: "Cultural Gems of the Himalayas",
     date: "2024-07-15",
     excerpt: "Discover the villages, festivals, and traditions that make a Himalayan trek unforgettable.",
-    image: "/product/product-1.jpg",
+    image: "/product/product-1.webp",
     href: "/blogs/himalayan-culture",
   },
 ];

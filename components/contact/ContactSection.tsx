@@ -35,7 +35,7 @@ export default function ContactSection() {
       {/* Full-Bleed Background Image */}
       <div aria-hidden="true" className="absolute inset-0 z-0">
         <Image
-          src="/images/contact.png"
+          src="/images/contact.webp"
           alt=""
           fill
           priority

@@ -31,7 +31,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: "5 min read",
     lead: "Walking the Annapurna massif is never just about crossing Thorong La Pass at 5,416m. It requires thoughtful pacing across shifting climatic zones—from terraced subtropical valleys to wind-carved Tibetan plateaus.",
     coverImage: "/about/about.webp",
-    sideImageOne: "/home/product/product-1.jpg",
+    sideImageOne: "/home/product/product-1.webp",
     sideCaptionOne: "KHUMBU & ANNAPURNA RIDGES —",
     sectionOneTitle: "Match Your Pace to Shifting Altitudes",
     sectionOneIntro:
@@ -43,7 +43,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Keep hydration steady at 3–4 liters daily to support altitude adaptation.",
       "Start Thorong La summit day before dawn to cross before midday winds.",
     ],
-    sideImageTwo: "/home/countries/nepal.jpg",
+    sideImageTwo: "/home/countries/nepal.webp",
     sideCaptionTwo: "MORNING PRAYER FLAGS —",
     sectionTwoTitle: "Plan Beyond Gear Weight Alone",
     sectionTwoIntro:
@@ -58,7 +58,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "The mountains reward patience—when you slow your stride to match the rhythm of the valley, every pass opens up.",
     authorName: "Unish Maharjan",
     authorRole: "Three Diamond Adventures • Founder & Expedition Lead",
-    authorImage: "/team/man.jpg",
+    authorImage: "/team/man.webp",
   },
   {
     slug: "high-altitude-prep",
@@ -67,8 +67,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     date: "28 Aug 2024",
     readTime: "6 min read",
     lead: "Reaching Everest Base Camp or crossing high Himalayan passes starts months before you lace up at Lukla. Smart cardiovascular conditioning, layering, and hydration turn thin air into an unforgettable journey.",
-    coverImage: "/home/product/product-3.jpg",
-    sideImageOne: "/home/product/product-4.jpg",
+    coverImage: "/home/product/product-3.webp",
+    sideImageOne: "/home/product/product-4.webp",
     sideCaptionOne: "KHUMBU GLACIER TRAIL —",
     sectionOneTitle: "Train Endurance Before You Arrive",
     sectionOneIntro:
@@ -79,7 +79,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Include downhill leg strength work to protect knees on steep descents.",
       "Schedule two dedicated rest and acclimatization days above 3,400m.",
     ],
-    sideImageTwo: "/home/product/product-2.jpg",
+    sideImageTwo: "/home/product/product-2.webp",
     sideCaptionTwo: "HIGH CAMP SUNRISE —",
     sectionTwoTitle: "Layering & Recovery Habits",
     sectionTwoIntro:
@@ -94,7 +94,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Preparation removes worry—so when you stand beneath the Khumbu Icefall, all that remains is the view.",
     authorName: "Suman Gurung",
     authorRole: "Three Diamond Adventures • Head Guide",
-    authorImage: "/team/man.jpg",
+    authorImage: "/team/man.webp",
   },
   {
     slug: "himalayan-culture",
@@ -103,8 +103,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     date: "15 Jul 2024",
     readTime: "4 min read",
     lead: "Beyond towering 8,000-meter silhouettes, Nepal's trails weave through centuries-old stone villages, prayer-flag passes, and warm teahouse kitchens shaped by Sherpa, Gurung, and Tamang hospitality.",
-    coverImage: "/home/countries/nepal.jpg",
-    sideImageOne: "/about/ourstory/story-2.jpg",
+    coverImage: "/home/countries/nepal.webp",
+    sideImageOne: "/about/ourstory/story-2.webp",
     sideCaptionOne: "ANCIENT MONASTERY COURTYARD —",
     sectionOneTitle: "Respectful Trail Etiquette",
     sectionOneIntro:
@@ -115,7 +115,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Dress modestly inside monasteries and remove shoes before entering prayer halls.",
       "Support local lodges and family-owned bakeries along the trail.",
     ],
-    sideImageTwo: "/home/product/product-1.jpg",
+    sideImageTwo: "/home/product/product-1.webp",
     sideCaptionTwo: "VALLEY TEAHouses —",
     sectionTwoTitle: "Flavors & Festivals of the High Valleys",
     sectionTwoIntro:
@@ -130,7 +130,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Every pass carries a prayer flag, and every village carries a story passed down across generations.",
     authorName: "Riya Shrestha",
     authorRole: "Three Diamond Adventures • Co-Founder & COO",
-    authorImage: "/team/women.jpg",
+    authorImage: "/team/women.webp",
   },
 ];
 

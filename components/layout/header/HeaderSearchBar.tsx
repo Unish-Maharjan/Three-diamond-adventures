@@ -15,37 +15,37 @@ const ADVENTURES = [
   {
     title: "Everest Base Camp Trek",
     category: "Himalayan Icons",
-    image: "/home/product/product-4.jpg",
+    image: "/home/product/product-4.webp",
     href: "/trekking/everest-base-camp",
   },
   {
     title: "Annapurna Circuit Trek",
     category: "Himalayan Icons",
-    image: "/home/product/product-1.jpg",
+    image: "/home/product/product-1.webp",
     href: "/trekking/annapurna-sanctuary",
   },
   {
     title: "Mardi Himal Ridge Trek",
     category: "Scenic Escapes",
-    image: "/home/countries/nepal.jpg",
+    image: "/home/countries/nepal.webp",
     href: "/trekking/mardi-himal-ridge",
   },
   {
     title: "Manaslu & Tsum Valley",
     category: "Sacred & Cultural",
-    image: "/about/ourstory/story-2.jfif",
+    image: "/about/ourstory/story-2.webp",
     href: "/trekking/manaslu-tsum-valley",
   },
   {
     title: "Mt. Everest South Col",
     category: "8000m Expeditions",
-    image: "/home/product/product-2.jpg",
+    image: "/home/product/product-2.webp",
     href: "/expedition",
   },
   {
     title: "Sarangkot Paragliding",
     category: "Paragliding",
-    image: "/home/adventure/para.jpg",
+    image: "/home/adventure/para.webp",
     href: "/activities",
   },
 ];

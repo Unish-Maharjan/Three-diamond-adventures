@@ -25,7 +25,7 @@ const treks: TrekCardProps[] = [
     title: "Langtang Valley",
     description:
       "Glacial valley close to Kathmandu rich in Tamang culture and mountain vistas.",
-    image: "/about/ourstory/story-2.jpg",
+    image: "/about/ourstory/story-2.webp",
     elevation: "4984m",
     duration: "8 Days",
     href: "/trekking/langtang-valley",
@@ -34,7 +34,7 @@ const treks: TrekCardProps[] = [
     title: "Pikey Peak",
     description:
       "Lower Solukhumbu ridge famed for sweeping sunrise panoramas of Mt. Everest.",
-    image: "/about/ourstory/story-3.jpg",
+    image: "/about/ourstory/story-3.webp",
     elevation: "4065m",
     duration: "7 Days",
     href: "/trekking/pikey-peak",

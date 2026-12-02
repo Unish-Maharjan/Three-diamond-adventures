@@ -13,7 +13,7 @@ export default function Founderhome() {
         <div className="flex justify-center md:justify-end">
           <div className="relative aspect-[4/5] w-full max-w-[360px] overflow-hidden sm:max-w-[400px] lg:max-w-[440px] [mask-image:linear-gradient(to_bottom,black_0%,black_68%,transparent_98%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_68%,transparent_98%)]">
             <Image
-              src="/about/founder.png"
+              src="/about/founder.webp"
               alt="Founder of Three Diamond Adventures"
               fill
               sizes="(min-width: 1024px) 440px, (min-width: 640px) 400px, 360px"
