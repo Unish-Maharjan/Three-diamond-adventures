@@ -143,7 +143,7 @@ export default function BunjeeDivider() {
     order.forEach((i) => {
       const img = new Image();
       img.decoding = "async";
-      img.src = `${FRAME_PATH}${String(i + 1).padStart(3, "0")}.jpg`;
+      img.src = `${FRAME_PATH}${String(i + 1).padStart(3, "0")}.webp`;
       img
         .decode()
         .then(() => {
