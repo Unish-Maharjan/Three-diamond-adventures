@@ -95,7 +95,7 @@ export default function Guides() {
       ref={sectionRef}
       id="meet-our-guides"
       aria-labelledby="guides-heading"
-      className="overflow-hidden bg-white px-[5%] py-16 sm:py-20 md:py-24 lg:px-[8.5%]"
+      className="overflow-hidden bg-white px-[5%] py-16 sm:py-18 md:py-16 lg:px-[8.5%]"
     >
       <SectionHeading id="guides-heading" title="Meet Our Guides" />
 
@@ -150,19 +150,19 @@ export default function Guides() {
           </div>
 
           <div className="overflow-hidden">
-            <p className="guide-line text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="guide-line text-xs font-semibold uppercase text-primary">
               {guide.role}
             </p>
           </div>
 
           <div className="mt-8 overflow-hidden pb-1">
-            <p className="guide-line font-sans text-xl leading-relaxed text-slate-800 lg:text-2xl">
+            <p className="guide-line font-sans text-xl text-slate-800 lg:text-2xl">
               {lead}
             </p>
           </div>
 
           <div className="mt-4 overflow-hidden">
-            <p className="guide-line mx-auto max-w-[52ch] text-base leading-loose text-[#606060] lg:mx-0">
+            <p className="guide-line mx-auto max-w-[52ch] text-base text-[#606060] lg:mx-0">
               {rest.join(" ")}
             </p>
           </div>

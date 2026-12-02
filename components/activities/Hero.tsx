@@ -34,12 +34,12 @@ export default function ActivityHero() {
     <section
       ref={container}
       aria-label="Adventure Activities by Three Diamond Adventures"
-      className="relative h-svh min-h-155 max-h-230 w-full overflow-hidden bg-white text-white"
+      className="relative h-svh min-h-155 max-h-230 w-full overflow-hidden bg-[#173F32] text-white"
     >
       {/* Background image */}
       <div className="hero-bg absolute inset-0 z-0">
         <Image
-          src="/images/activity-hero.png"
+          src="/images/activity.png"
           alt="Paragliding high above the Himalayan valleys in Pokhara"
           fill
           priority
@@ -48,14 +48,14 @@ export default function ActivityHero() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/35 via-black/15 to-black/75"
+          className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#0D281F]/55 via-[#173F32]/45 via-55% to-[#0D281F]/90"
         />
       </div>
 
       {/* Headline */}
       <div className="relative z-30 mx-auto flex h-full max-w-[1920px] items-end justify-center px-[5%] pb-48 sm:pb-56 md:pb-44 lg:pb-52">
         <div className="hero-copy w-full text-center">
-          <h1 className="mx-auto max-w-[20ch] font-oswald text-4xl font-bold uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-[60px]">
+          <h1 className="mx-auto max-w-[20ch] font-oswald text-4xl font-bold uppercase leading-[0.98] tracking-tight text-white drop-shadow sm:text-5xl lg:text-[60px]">
             <span className="block">Thrill &amp; Adventure</span>
             <span className="mt-1 block">Across Nepal.</span>
           </h1>

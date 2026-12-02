@@ -48,7 +48,7 @@ export default function Expert() {
   return (
     <section
       aria-labelledby="expert-treks-heading"
-      className="mx-auto max-w-[1920px] bg-white px-[5%] py-16 sm:py-20 md:py-24"
+      className="mx-auto max-w-[1920px] bg-white px-[5%] py-16 sm:py-18 md:py-16"
     >
       <SectionHeading
         id="expert-treks-heading"
@@ -58,7 +58,7 @@ export default function Expert() {
 
       <MobileDragCarousel className="sm:grid-cols-2 lg:grid-cols-4">
         {treks.map((trek) => (
-          <TrekCard key={trek.title} {...trek} />
+          <TrekCard key={trek.title} bookingOpen {...trek} />
         ))}
       </MobileDragCarousel>
     </section>

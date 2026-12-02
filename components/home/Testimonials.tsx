@@ -179,7 +179,7 @@ export default function Testimonials() {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="w-full overflow-hidden bg-white py-16 sm:py-20 md:py-28"
+      className="w-full overflow-hidden bg-white py-16 sm:py-18 md:py-16"
     >
       <div className="mx-auto max-w-[1920px] px-[5%]">
         <SectionHeading

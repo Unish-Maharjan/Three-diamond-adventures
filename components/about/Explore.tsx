@@ -20,10 +20,10 @@ const destinations = [
     href: "/expedition",
   },
   {
-    name: "Activites",
+    name: "Activities",
     image: "/images/activity-hero.png",
     tagline: "The Kingdom of the Thunder Dragon",
-    href: "/activites",
+    href: "/activities",
   },
 ];
 
@@ -33,7 +33,7 @@ export default function Explore() {
   return (
     <section
       aria-labelledby="international-tours-heading"
-      className="w-full bg-white py-16 sm:py-20 md:py-28"
+      className="w-full bg-white py-16 sm:py-20 md:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1920px] px-[5%]">
         {/* Section Heading matching website typography */}
@@ -106,9 +106,15 @@ export default function Explore() {
                 />
 
                 {/* Content Overlay */}
-                <div className="relative z-20 p-6 sm:p-8 flex flex-col items-center text-center pointer-events-none">
-                  {/* Country Name */}
-                  <h3 className="font-oswald text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-wide text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+                <div className="relative z-20 flex flex-col items-center p-4 text-center pointer-events-none sm:p-6">
+                  {/* Category Name */}
+                  <h3
+                    className={`font-oswald font-bold uppercase tracking-wide text-white drop-shadow transition-all duration-500 ${
+                      isOther
+                        ? "text-xl sm:text-2xl lg:text-3xl"
+                        : "text-3xl sm:text-4xl lg:text-5xl"
+                    }`}
+                  >
                     {destination.name}
                   </h3>
 

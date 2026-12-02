@@ -74,12 +74,12 @@ export default function Story() {
       ref={sectionRef}
       id="our-story"
       aria-labelledby="our-story-heading"
-      className="w-full overflow-x-clip bg-white px-[5%] pb-16 sm:pb-20 md:pb-28"
+      className="w-full overflow-x-clip bg-white px-[5%] pb-16 sm:pb-20 md:pb-16"
     >
 
       {/* <SectionHeading id="our-story-heading" title="Our Story" /> */}
 
-      <div className="mt-20 flex flex-col gap-20 md:mt-30 md:gap-32">
+      <div className="mt-14 flex flex-col gap-16 md:mt-16 md:gap-24">
         {chapters.map((chapter, i) => (
           <div key={chapter.title} className="story-row grid items-center gap-10 md:grid-cols-2 lg:gap-20">
             {/* Image */}

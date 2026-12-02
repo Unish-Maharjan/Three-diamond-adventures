@@ -10,6 +10,7 @@ interface TrekkingMegaMenuProps {
   menu: MegaMenuGroup;
   activeCategoryIdx: number;
   activePackageIdx: number;
+  bgClass?: string;
   onSelectCategory: (idx: number) => void;
   onSelectPackage: (idx: number) => void;
   onClose: () => void;
@@ -30,6 +31,7 @@ export default function TrekkingMegaMenu({
   menu,
   activeCategoryIdx,
   activePackageIdx,
+  bgClass = "bg-primary",
   onSelectCategory,
   onSelectPackage,
   onClose,
@@ -38,7 +40,7 @@ export default function TrekkingMegaMenu({
   const categoryHref = menu.label === "Trekking" ? "/trekking" : activeCategory.href;
 
   return (
-    <div className="hidden border-t border-white/15 bg-primary text-white shadow-2xl lg:block">
+    <div className={`hidden border-t border-white/15 ${bgClass} text-white shadow-2xl lg:block`}>
       <div className="mx-auto grid max-w-[1920px] grid-cols-[240px_1fr_340px] gap-8 px-[5%] py-8 xl:grid-cols-[270px_1fr_400px] xl:gap-12 xl:py-9">
         {/* Column 1: Categories / Regions */}
         <div className="border-r border-white/15 pr-6">

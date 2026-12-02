@@ -37,6 +37,8 @@ export default function Header() {
 
   const isMenuOpen = menuOpenPath === pathname;
   const activeMenuGroup = leftNavGroups.find((g) => g.label === openDropdown);
+  const isActivitiesPage = pathname.startsWith("/activities");
+  const headerBg = isActivitiesPage ? "bg-[#173F32]" : "bg-primary";
 
   useEffect(() => {
     lastScrollY.current = Math.max(0, window.scrollY);
@@ -167,7 +169,7 @@ export default function Header() {
         openDropdown !== null ||
         pathname.startsWith("/blogs") ||
         pathname.startsWith("/team")
-          ? "bg-primary shadow-md"
+          ? `${headerBg} shadow-md`
           : "bg-transparent"
       } ${
         isHidden
@@ -199,6 +201,17 @@ export default function Header() {
             aria-label="Primary categories"
             className="flex items-center gap-4 whitespace-nowrap xl:gap-7"
           >
+            <Link
+              href="/"
+              aria-current={pathname === "/" ? "page" : undefined}
+              onClick={closeAll}
+              onMouseEnter={() => setOpenDropdown(null)}
+              className={`${navUnderline} text-[11px] font-semibold uppercase tracking-[0.07em] transition-colors hover:text-[#e9d33b] xl:text-xs ${
+                pathname === "/" ? "text-[#e9d33b]" : "text-white/95"
+              }`}
+            >
+              Home
+            </Link>
             {leftNavGroups.map((group) => {
               const isOpen = openDropdown === group.label;
               const isActive = pathname === group.href;
@@ -258,8 +271,9 @@ export default function Header() {
                 />
               </Link>
               {openDropdown === "About" && (
-                <div className="absolute left-0 top-full z-50 mt-2 min-w-44 
-               border border-white/10 bg-primary p-2 shadow-xl">
+                <div
+                  className={`absolute left-0 top-full z-50 mt-2 min-w-44 border border-white/10 ${headerBg} p-2 shadow-xl`}
+                >
                   {aboutNavLinks.map(({ label, href }) => (
                     <Link
                       key={href}
@@ -304,7 +318,9 @@ export default function Header() {
                 />
               </button>
               {openDropdown === "Useful Info" && (
-                <div className="absolute left-0 top-full z-50 mt-2 min-w-60 -none border border-white/10 bg-primary p-2 shadow-xl">
+                <div
+                  className={`absolute left-0 top-full z-50 mt-2 min-w-60 border border-white/10 ${headerBg} p-2 shadow-xl`}
+                >
                   {usefulInfoNavLinks.map(({ label, href }) => (
                     <Link
                       key={href}
@@ -366,7 +382,11 @@ export default function Header() {
             variant="primary"
             size="sm"
             onClick={closeAll}
-            className="hidden! h-9! border border-white px-4! text-[11px]! font-semibold! uppercase! tracking-[0.07em]! lg:inline-flex!"
+            className={`hidden! h-9! border border-white px-4! text-[11px]! font-semibold! uppercase! tracking-[0.07em]! lg:inline-flex! ${
+              isActivitiesPage
+                ? "bg-[#173F32]! hover:bg-[#315C45]!"
+                : ""
+            }`}
           >
             Customize Trip
           </Button>
@@ -392,6 +412,7 @@ export default function Header() {
           menu={activeMenuGroup}
           activeCategoryIdx={activeCategoryIdx}
           activePackageIdx={activePackageIdx}
+          bgClass={headerBg}
           onSelectCategory={(idx) => {
             setActiveCategoryIdx(idx);
             setActivePackageIdx(0);
@@ -401,11 +422,14 @@ export default function Header() {
         />
       )}
 
-      {searchOpen && <HeaderSearchBar onClose={() => setSearchOpen(false)} />}
+      {searchOpen && (
+        <HeaderSearchBar bgClass={headerBg} onClose={() => setSearchOpen(false)} />
+      )}
 
       <MobileNavDrawer
         isOpen={isMenuOpen}
         pathname={pathname}
+        bgClass={headerBg}
         onClose={closeAll}
       />
     </header>

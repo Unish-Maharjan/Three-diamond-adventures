@@ -9,12 +9,14 @@ import { aboutNavLinks, leftNavGroups, rightNavLinks } from "./navData";
 interface MobileNavDrawerProps {
   isOpen: boolean;
   pathname: string;
+  bgClass?: string;
   onClose: () => void;
 }
 
 export default function MobileNavDrawer({
   isOpen,
   pathname,
+  bgClass = "bg-primary",
   onClose,
 }: MobileNavDrawerProps) {
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
@@ -23,7 +25,7 @@ export default function MobileNavDrawer({
   return (
     <div
       id="mobile-navigation"
-      className={`overflow-hidden border-t border-white/10 bg-primary transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
+      className={`overflow-hidden border-t border-white/10 ${bgClass} transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
         isOpen
           ? "max-h-[80svh] overflow-y-auto opacity-100"
           : "pointer-events-none max-h-0 opacity-0"
@@ -33,6 +35,16 @@ export default function MobileNavDrawer({
         aria-label="Mobile navigation"
         className="flex flex-col gap-1 px-[5%] py-5"
       >
+        <Link
+          href="/"
+          aria-current={pathname === "/" ? "page" : undefined}
+          onClick={onClose}
+          className={`border-b border-white/10 px-2 py-2.5 pb-3 text-sm font-semibold uppercase tracking-wider transition-colors hover:text-[#e9d33b] ${
+            pathname === "/" ? "text-[#e9d33b]" : "text-white/95"
+          }`}
+        >
+          Home
+        </Link>
         {leftNavGroups.map((group) => {
           const expanded = expandedGroup === group.label;
           return (

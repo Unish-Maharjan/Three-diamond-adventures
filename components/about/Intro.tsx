@@ -53,7 +53,7 @@ export default function Intro() {
     <section
       ref={sectionRef}
       aria-labelledby="about-intro-heading"
-      className="relative z-30 -mt-10 w-full px-[5%] pb-20 text-center sm:pb-28 md:-mt-16 md:pb-36 lg:-mt-28"
+      className="relative z-30 -mt-10 w-full px-[5%] pb-20 text-center sm:pb-24 md:-mt-16 md:pb-20 lg:-mt-28"
     >
       <h2
         id="about-intro-heading"

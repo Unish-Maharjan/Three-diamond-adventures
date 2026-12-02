@@ -6,12 +6,12 @@ export default function Founder() {
     <section
       id="founder-intro"
       aria-labelledby="founder-heading"
-      className="w-full overflow-x-clip bg-white py-16  sm:py-24 md:py-28"
+      className="w-full overflow-x-clip bg-white py-16 sm:py-20 md:py-16 lg:py-20"
     >
       <div className="mx-auto grid max-w-[1920px] grid-cols-1 items-center gap-10 px-[5%] md:grid-cols-[0.85fr_1.15fr] md:gap-12 lg:gap-20 xl:gap-24">
         {/* Left Column: Portrait with soft white bottom dissolve */}
         <div className="flex justify-center md:justify-end">
-          <div className="relative aspect-[4/5] w-full max-w-[360px] overflow-hidden sm:max-w-[400px] lg:max-w-[440px] [mask-image:linear-gradient(to_bottom,black_0%,black_68%,transparent_98%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_68%,transparent_98%)]">
+          <div className="relative aspect-[4/5] w-full max-w-[360px] overflow-hidden sm:max-w-[400px] lg:max-w-[480px] [mask-image:linear-gradient(to_bottom,black_0%,black_68%,transparent_98%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_68%,transparent_98%)]">
             <Image
               src="/about/founder.png"
               alt="Founder of Three Diamond Adventures"

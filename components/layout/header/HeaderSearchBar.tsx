@@ -7,6 +7,7 @@ import { useState, type FormEvent } from "react";
 import { Search } from "lucide-react";
 
 interface HeaderSearchBarProps {
+  bgClass?: string;
   onClose: () => void;
 }
 
@@ -49,7 +50,10 @@ const ADVENTURES = [
   },
 ];
 
-export default function HeaderSearchBar({ onClose }: HeaderSearchBarProps) {
+export default function HeaderSearchBar({
+  bgClass = "bg-primary",
+  onClose,
+}: HeaderSearchBarProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
 
@@ -70,7 +74,7 @@ export default function HeaderSearchBar({ onClose }: HeaderSearchBarProps) {
   };
 
   return (
-    <div className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-white/15 bg-primary px-[5%] py-5 text-white shadow-2xl sm:static sm:z-auto sm:max-h-none sm:overflow-visible sm:overscroll-auto sm:py-7">
+    <div className={`absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-white/15 ${bgClass} px-[5%] py-5 text-white shadow-2xl sm:static sm:z-auto sm:max-h-none sm:overflow-visible sm:overscroll-auto sm:py-7`}>
       <div className="mx-auto max-w-[1920px]">
         {/* Top Row: Heading + Search Input */}
           <div className="flex flex-col gap-4 border-b border-white/15 pb-5 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:pb-6">

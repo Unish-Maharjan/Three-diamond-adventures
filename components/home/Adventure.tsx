@@ -32,7 +32,7 @@ const products = [
 
 export default function Adventures() {
   return (
-    <section aria-labelledby="featured-trips-heading" className="mx-auto max-w-[1920px] px-[5%] py-16 sm:py-20 md:py-24 bg-white">
+    <section aria-labelledby="featured-trips-heading" className="mx-auto max-w-[1920px] px-[5%] py-16 sm:py-18 md:py-16 bg-white">
       {/* Section Header */}
       <SectionHeading
         id="featured-trips-heading"

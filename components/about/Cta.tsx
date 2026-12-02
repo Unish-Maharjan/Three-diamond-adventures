@@ -140,9 +140,8 @@ export default function Clouds({ className = "" }: CloudsProps) {
       className={`relative w-full h-90 sm:h-100 md:h-110 lg:h-120 overflow-hidden bg-white ${className}`}
     >
       {/* Scroll-scrubbed cloud timelapse canvas with vertical alpha fade matching ImageDivider */}
-      <div aria-hidden="true" className="relative h-full w-full 
-      [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_84%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_84%,transparent_100%)]">
-        <canvas ref={canvasRef} className="block h-full w-full grayscale" />
+      <div aria-hidden="true" className="relative h-full w-full">
+        <canvas ref={canvasRef} className="block h-full w-full " />
       </div>
 
       {/* Top seamless blend into the section above */}

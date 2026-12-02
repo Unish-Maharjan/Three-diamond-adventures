@@ -1,15 +1,15 @@
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 
-export default function FinalCta() {
+export default function AcitivityCta() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="h-[64svh] min-h-105 bg-white px-[5%] py-6 sm:h-[74svh] sm:py-8 lg:h-[80svh]"
+      className="h-[64svh] min-h-96 px-[5%] py-6 sm:h-[74svh]  sm:py-8 lg:h-[80svh]"
     >
-      <div className="relative mx-auto h-full max-w-[1920px] overflow-hidden rounded-xl bg-[#168ec5]">
+      <div className="relative mx-auto h-full max-w-[1920px] overflow-hidden rounded-xl">
         <Image
-          src="/home/cta/final.jpeg"
+          src="/images/finalcta.webp"
           alt="Snow-covered Himalayan peaks rising above the clouds"
           fill
           sizes="(min-width: 1920px) 1920px, 90vw"
@@ -17,20 +17,26 @@ export default function FinalCta() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#07528a]/15 via-transparent to-[#082e50]/10"
+          className="absolute inset-0 bg-linear-to-b from-black/55 via-black/25 to-black/45"
         />
 
-        <div className="relative z-10 mx-auto flex h-full max-w-xl flex-col items-center px-5 pt-8 text-center text-white sm:pt-10 lg:pt-[4%]">
-          <p className="text-xs font-medium uppercase tracking-[0.08em] sm:text-sm">
+        <div className="relative z-10 mx-auto flex h-full max-w-xl flex-col items-center px-5 pt-8 text-center text-white sm:pt-10 lg:pt-12">
+          <p className="text-xs font-medium uppercase tracking-wider sm:text-sm">
             Explore with us
           </p>
           <h2
             id="final-cta-heading"
-            className="mt-3 max-w-[25ch] text-3xl font-semibold uppercase leading-[1.16] tracking-tight drop-shadow-sm sm:text-4xl lg:text-[clamp(2.25rem,3vw,3.25rem)]"
+            className="mt-3 max-w-lg text-3xl font-semibold uppercase leading-tight tracking-tight drop-shadow-sm sm:text-4xl lg:text-5xl"
           >
-            THE MOUNTAINS ARE CALLING.
+            YOUR NEXT ADVENTURE AWAITS.
           </h2>
-        <Button href="/contact" variant="primary" className="mt-8 border-2 border-white hover:border-2 hover:border-primary">Explore with us</Button>
+          <Button
+            href="/contact"
+            variant="primary"
+            className="mt-8 border border-white hover:border-primary bg-[#173f32]"
+          >
+            Explore with us
+          </Button>
         </div>
       </div>
     </section>

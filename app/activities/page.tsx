@@ -4,15 +4,18 @@ import ActivityIntro from "@/components/activities/ActivityIntro";
 import Clouds from "@/components/about/Cta";
 import BunjeeDivider from "@/components/home/Bunjee-divider";
 import FinalCta from "@/components/home/Final-cta";
+import FeatureGrid from "@/components/activities/Featured-trips";
+import AcitivityCta from "@/components/home/Final-cta";
 
 export default function ActivitiesPage() {
   return (
-    <main className="w-full min-h-screen bg-white">
+    <main className="w-full min-h-screen bg-[#F7F6EF]">
       <ActivityHero />
-      <Activitygrid />
-      <BunjeeDivider/>
       <ActivityIntro />
-      <FinalCta/>
+      <FeatureGrid/>
+      <BunjeeDivider/>
+      <Activitygrid />
+     <AcitivityCta/>
       {/* <Clouds/> */}
     </main>
   );

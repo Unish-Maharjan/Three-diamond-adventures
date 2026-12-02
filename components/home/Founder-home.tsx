@@ -6,7 +6,7 @@ export default function Founderhome() {
     <section
       id="founder-home"
       aria-labelledby="founder-home"
-      className="w-full overflow-x-clip bg-white py-16 sm:py-24 md:py-28"
+      className="w-full overflow-x-clip bg-white py-16 sm:py-18 md:py-16"
     >
       <div className="mx-auto grid max-w-[1920px] grid-cols-1 items-center gap-10 px-[5%] md:grid-cols-[0.85fr_1.15fr] md:gap-12 lg:gap-20 xl:gap-24">
         {/* Left Column: Portrait with soft white bottom dissolve */}
@@ -39,14 +39,14 @@ export default function Founderhome() {
             <path d="M0 20V10.5L3.9 0H9.4L6.7 10.5H9.4V20H0ZM14.1 20V10.5L18.1 0H23.6L20.8 10.5H23.6V20H14.1Z" />
           </svg> */}
 
-          {/* <h3 className="mt-5 font-oswald text-xl font-semibold tracking-wide text-primary sm:mt-6 sm:text-2xl">
+          <h3 className="mt-5 font-oswald text-xl font-semibold tracking-wide text-primary sm:mt-6 sm:text-2xl">
             A Local Perspective on Every Journey
-          </h3> */}
+          </h3>
 
-          {/* <p className="mt-4 max-w-[60ch] font-sans text-base leading-[1.8] text-slate-600 sm:text-[17px]">
+          <p className="mt-4 max-w-[60ch] font-sans text-base leading-[1.8] text-slate-600 sm:text-[17px]">
             Behind every journey with Three Diamond Adventures is a deep-rooted
             connection to the mountains of Nepal.
-          </p> */}
+          </p>
 
           <Button href="/about#founder-intro" className="mt-7">Learn more</Button>
         </div>

@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Button from "../ui/Button";
@@ -13,42 +14,87 @@ const slides = [
   {
     image: "/home/hero/hero.png",
     alt: "Snow-covered Himalayan peaks beneath a clear mountain sky",
-    title: "Manaslu Circuit",
-    accent: "Trek",
-    description: "Cross remote mountain villages, ancient trails, and dramatic Himalayan passes on a journey around the magnificent Manaslu.",
+    region: "Manaslu",
+    duration: "Approximately 14 Days",
+    title: "Manaslu Circuit Trek.",
+    location: "Gorkha, Nepal",
+    destination: "Manaslu Circuit",
+    elevation: "5,106m",
+    href: "/trekking",
+    routePath:
+      "M 20 114 C 38 118, 44 92, 64 96 C 84 100, 78 72, 102 74 C 126 76, 120 48, 144 52 C 168 56, 162 28, 186 34 C 206 39, 210 26, 224 24",
+    startX: 20,
+    startY: 114,
+    endX: 224,
+    endY: 24,
   },
   {
     image: "/home/hero/hero-1.jpg",
     alt: "A trekker taking in the vast Himalayan mountain range",
-    title: "Annapurna Base Camp",
-    accent: "Trek",
-    description: "Follow the trail into the heart of the Annapurna range, surrounded by towering peaks and unforgettable mountain scenery.",
+    region: "Annapurna",
+    duration: "Approximately 11 Days",
+    title: "Annapurna Base Camp.",
+    location: "Annapurna Sanctuary, Nepal",
+    destination: "Annapurna Base Camp",
+    elevation: "4,130m",
+    href: "/trekking",
+    routePath:
+      "M 24 116 C 52 120, 62 104, 84 108 C 108 112, 98 82, 122 76 C 146 70, 134 46, 158 44 C 180 42, 188 22, 218 28",
+    startX: 24,
+    startY: 116,
+    endX: 218,
+    endY: 28,
   },
   {
     image: "/home/hero/hero-2.jpg",
     alt: "A dramatic Himalayan summit rising above the trail",
-    title: "Everest Base Camp",
-    accent: "Trek",
-    description: "Journey through Sherpa villages, legendary trails, and breathtaking high-altitude landscapes toward the foot of the world's highest mountain.",
+    region: "Khumbu",
+    duration: "Approximately 14 Days",
+    title: "Everest Base Camp.",
+    location: "Sagarmatha, Nepal",
+    destination: "Everest Base Camp",
+    elevation: "5,364m",
+    href: "/trekking",
+    routePath:
+      "M 18 112 C 42 102, 54 114, 74 92 C 94 70, 110 86, 130 64 C 150 42, 166 56, 184 36 C 202 18, 212 28, 228 20",
+    startX: 18,
+    startY: 112,
+    endX: 228,
+    endY: 20,
   },
   {
     image: "/home/hero/hero-3.jpg",
     alt: "The Himalayan mountains along the Mardi Himal trekking trail",
-    title: "Mardi Himal",
-    accent: "Trek",
-    description: "Discover quiet forest trails, alpine ridges, and remarkable close-up views of the Annapurna mountains on the way to Mardi Himal.",
+    region: "Annapurna",
+    duration: "Approximately 7 Days",
+    title: "Mardi Himal Trek.",
+    location: "Annapurna Ridge, Nepal",
+    destination: "Mardi Himal",
+    elevation: "4,500m",
+    href: "/trekking",
+    routePath:
+      "M 22 108 C 46 90, 64 96, 86 78 C 108 60, 124 68, 148 48 C 170 30, 188 42, 206 28 C 214 22, 218 24, 222 26",
+    startX: 22,
+    startY: 108,
+    endX: 222,
+    endY: 26,
   },
 ];
 
-const DELAY = 6.5; // seconds per slide
-const MAX_WAIT = 4000; // ms to wait for a photo before changing slides anyway
+const SLIDE_DURATION = 6.5;
 
-// Mountain-shaped mask. Each pair is [left %, peak height %]: edit these to reshape the ridge.
-const peaks = [[0, 0], [12, 9], [22, 3], [37, 19], [49, 7], [62, 15], [74, 2], [87, 12], [100, 4]];
-
-// The ridge is a fixed shape that slides up. Animating clip-path itself would
-// repaint the whole screen every frame; moving a layer is done by the GPU.
-// The mask is taller than the slide so the peaks can finish above the top edge.
+// Mountain-shaped clip mask for slide transitions
+const peaks = [
+  [0, 0],
+  [12, 9],
+  [22, 3],
+  [37, 19],
+  [49, 7],
+  [62, 15],
+  [74, 2],
+  [87, 12],
+  [100, 4],
+];
 const HEADROOM = Math.max(...peaks.map(([, h]) => h)) + 1;
 const MASK_STYLE = {
   top: `-${HEADROOM}%`,
@@ -57,255 +103,344 @@ const MASK_STYLE = {
     .map(([x, h]) => `${x}% ${((HEADROOM - h) / (100 + HEADROOM)) * 100}%`)
     .join(", ")}, 100% 100%, 0% 100%)`,
 };
-// Keeps the contents the size of the slide, inside the taller mask.
 const INNER_STYLE = { height: `${(100 / (100 + HEADROOM)) * 100}%` };
-const LAYERS = ".slide-mask, .slide-inner, .slide-image";
 
-const wrap = (i: number) => (i + slides.length) % slides.length;
-const include = (list: number[], ...items: number[]) =>
-  items.every((i) => list.includes(i)) ? list : Array.from(new Set([...list, ...items]));
-
-// Browser only. deviceMemory and connection are not available in Safari or Firefox.
-const getDevice = () => {
-  const nav = navigator as Navigator & {
-    deviceMemory?: number;
-    connection?: { saveData?: boolean };
-  };
-  const saveData = !!nav.connection?.saveData;
-  const lite =
-    saveData || (nav.hardwareConcurrency || 4) <= 2 || (nav.deviceMemory ?? 4) <= 2;
-  return { saveData, lite };
-};
-
-// Shared by the text and the controls so their edges line up.
-const container = "mx-auto w-full max-w-[1920px] px-[5%]";
-const arrowButton =
-  "flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/45 bg-black/10 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white";
-
-const getImage = (section: HTMLElement | null, index: number) =>
-  section?.querySelectorAll(".slide")[index]?.querySelector("img");
+const labelStyle = {
+  paintOrder: "stroke",
+  stroke: "rgba(2, 6, 23, 0.85)",
+  strokeWidth: 4,
+  strokeLinejoin: "round",
+} as const;
 
 export default function Hero() {
-  const [active, setActive] = useState(0); // slide on screen
-  const [target, setTarget] = useState(0); // slide asked for, may still be loading
-  const [loaded, setLoaded] = useState([0]); // slides whose photo is in the page
-  const sectionRef = useRef<HTMLElement>(null);
-  const previous = useRef(0);
-  const transition = useRef<gsap.core.Timeline | null>(null);
-  const zoom = useRef<gsap.core.Tween | null>(null);
-  const timer = useRef<gsap.core.Tween | null>(null);
-  const hovering = useRef(false);
-  const waiting = useRef(false);
-  const onScreen = useRef(true);
-  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const [active, setActive] = useState(0);
 
-  const move = (step: number) => setTarget((i) => wrap(i + step));
+  const rootRef = useRef<HTMLElement>(null);
+  const previousRef = useRef(0);
+  const transitionRef = useRef<gsap.core.Timeline | null>(null);
+  const zoomRef = useRef<gsap.core.Tween | null>(null);
+  const timerRef = useRef<gsap.core.Tween | null>(null);
+  const hoveringRef = useRef(false);
+  const onScreenRef = useRef(true);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
 
-  // Single place that decides what is allowed to run.
-  const syncPlayback = useCallback(() => {
-    const off = !onScreen.current;
-    transition.current?.paused(off);
-    zoom.current?.paused(off);
-    timer.current?.paused(off || hovering.current || waiting.current);
-  }, []);
+  function syncPlayback() {
+    const offScreen = !onScreenRef.current;
+    transitionRef.current?.paused(offScreen);
+    zoomRef.current?.paused(offScreen);
+    timerRef.current?.paused(offScreen || hoveringRef.current);
+  }
 
-  // Stop animating once the hero is scrolled away, leaving the frames to the rest of the page.
+  function goToSlide(index: number) {
+    setActive((index + slides.length) % slides.length);
+  }
+
+  // Pause animations when the hero is scrolled out of view
   useEffect(() => {
-    const io = new IntersectionObserver((entries) => {
-      onScreen.current = entries[entries.length - 1].isIntersecting;
+    const observer = new IntersectionObserver((entries) => {
+      onScreenRef.current = entries[entries.length - 1].isIntersecting;
       syncPlayback();
     });
-    if (sectionRef.current) io.observe(sectionRef.current);
-    return () => io.disconnect();
-  }, [syncPlayback]);
 
-  // Download and decode the requested photo first, then start the transition.
-  useEffect(() => {
-    waiting.current = target !== active;
-    // The viewer went back before the change happened: restart a finished timer.
-    if (!waiting.current && timer.current?.progress() === 1) timer.current.restart();
-    syncPlayback();
-    if (!waiting.current) return;
+    if (rootRef.current) {
+      observer.observe(rootRef.current);
+    }
 
-    let cancelled = false;
-    let timeout = 0;
-    Promise.race([
-      getImage(sectionRef.current, target)?.decode(),
-      new Promise((done) => (timeout = window.setTimeout(done, MAX_WAIT))),
-    ])
-      .catch(() => {})
-      .then(() => {
-        if (cancelled) return;
-        setLoaded((list) => include(list, target));
-        setActive(target);
-      });
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timeout);
-    };
-  }, [target, active, syncPlayback]);
-
-  // When the current photo is ready, quietly fetch its neighbours.
-  useEffect(() => {
-    let cancelled = false;
-    getImage(sectionRef.current, active)
-      ?.decode()
-      .catch(() => {})
-      .then(() => {
-        const { saveData, lite } = getDevice();
-        if (cancelled || saveData) return;
-        const next = wrap(active + 1);
-        setLoaded((list) =>
-          lite ? include(list, next) : include(list, next, wrap(active - 1)),
-        );
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [active]);
+    return () => observer.disconnect();
+  }, []);
 
   useGSAP(
     () => {
-      const all = gsap.utils.toArray<HTMLElement>(".slide");
-      const next = all[active];
-      const last = all[previous.current];
-      const changed = next !== last;
-      const q = gsap.utils.selector(next);
-      const { lite } = getDevice();
+      const allSlides = gsap.utils.toArray<HTMLElement>(".slide");
+      const nextSlide = allSlides[active];
+      const prevSlide = allSlides[previousRef.current];
+      const hasChanged = nextSlide !== prevSlide;
+      const select = gsap.utils.selector(nextSlide);
 
-      // Finish any running change before starting the next one
-      transition.current?.progress(1).kill();
-      zoom.current?.kill();
-      timer.current?.kill();
-      zoom.current = null;
-      timer.current = null;
+      transitionRef.current?.progress(1).kill();
+      zoomRef.current?.kill();
+      timerRef.current?.kill();
 
-      gsap.set(all, { autoAlpha: 0, zIndex: 0 });
-      gsap.set(last, { autoAlpha: 1, zIndex: 1 });
-      gsap.set(next, { autoAlpha: 1, zIndex: 2 });
-      // Release the GPU layers of slides that are out of sight
-      all
-        .filter((slide) => slide !== next && slide !== last)
-        .forEach((slide) => gsap.set(slide.querySelectorAll(LAYERS), { clearProps: "transform" }));
-      gsap.set(q(".slide-mask, .slide-inner"), { yPercent: 0 });
-      gsap.set(q(".slide-text"), { y: 0, opacity: 1 });
+      gsap.set(allSlides, { autoAlpha: 0, zIndex: 0 });
+      gsap.set(prevSlide, { autoAlpha: 1, zIndex: 1 });
+      gsap.set(nextSlide, { autoAlpha: 1, zIndex: 2 });
+      gsap.set(select(".slide-mask, .slide-inner"), { yPercent: 0 });
+      gsap.set(select(".slide-text"), { y: 0, opacity: 1 });
       gsap.set(".slide-progress", { scaleX: 0 });
-      previous.current = active;
+      previousRef.current = active;
 
-      // Once covered, the old slide no longer needs to be drawn
       const tl = gsap.timeline({
         onComplete: () => {
-          if (changed) gsap.set(last, { autoAlpha: 0 });
+          if (hasChanged) gsap.set(prevSlide, { autoAlpha: 0 });
         },
       });
-      transition.current = tl;
+      transitionRef.current = tl;
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        tl.from(next, { opacity: 0, duration: 0.4 });
+        tl.from(nextSlide, { opacity: 0, duration: 0.4 });
         syncPlayback();
         return;
       }
 
-      if (changed) {
-        // New photo rises as a mountain ridge, old photo and text drift up.
-        // The mask moves up while its contents move the opposite way, so they stay still.
-        const reveal = { yPercent: 0, duration: 1.5, ease: "power3.inOut", force3D: true };
-        tl.fromTo(q(".slide-mask"), { yPercent: 100 }, { ...reveal }, 0)
-          .fromTo(q(".slide-inner"), { yPercent: -(100 + HEADROOM) }, { ...reveal }, 0)
-          .to(last.querySelector(".slide-text"), { y: -50, opacity: 0, duration: 0.6 }, 0);
-        if (!lite) tl.to(last.querySelector(".slide-image"), { ...reveal, yPercent: -10 }, 0);
+      if (hasChanged) {
+        tl.fromTo(
+          select(".slide-mask"),
+          { yPercent: 100 },
+          { yPercent: 0, duration: 1.5, ease: "power3.inOut", force3D: true },
+          0,
+        )
+          .fromTo(
+            select(".slide-inner"),
+            { yPercent: -(100 + HEADROOM) },
+            { yPercent: 0, duration: 1.5, ease: "power3.inOut", force3D: true },
+            0,
+          )
+          .to(
+            prevSlide.querySelector(".slide-text"),
+            { y: -50, opacity: 0, duration: 0.6 },
+            0,
+          )
+          .to(
+            prevSlide.querySelector(".slide-image"),
+            { yPercent: -10, duration: 1.5, ease: "power3.inOut", force3D: true },
+            0,
+          )
+          .fromTo(
+            select(".slide-line"),
+            { yPercent: 110, rotate: 5 },
+            { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.12, ease: "power4.out", force3D: true },
+            0.8,
+          )
+          .fromTo(
+            select(".slide-fade"),
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, force3D: true },
+            1.1,
+          );
       }
 
-      if (!lite) {
-        tl.fromTo(q(".slide-image"), { scale: 1.35, yPercent: 8 }, { scale: 1.05, yPercent: 0, duration: 1.8, ease: "power3.out", force3D: true }, 0);
-        // Slow zoom while the slide is on screen
-        zoom.current = gsap.to(q(".slide-image"), { scale: 1.12, delay: 1.8, duration: DELAY, ease: "none", force3D: true });
-      }
+      tl.fromTo(
+        select(".slide-image"),
+        { scale: 1.35, yPercent: 8 },
+        { scale: 1.05, yPercent: 0, duration: 1.8, ease: "power3.out", force3D: true },
+        0,
+      );
 
-      // On slow devices the first slide's text stays put, so it doesn't blink on load
-      if (changed || !lite) {
-        tl.fromTo(q(".slide-line"), { yPercent: 110, rotate: 5 }, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.12, ease: "power4.out", force3D: true }, 0.8)
-          .fromTo(q(".slide-fade"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, force3D: true }, 1.1);
-      }
+      zoomRef.current = gsap.to(select(".slide-image"), {
+        scale: 1.12,
+        delay: 1.8,
+        duration: SLIDE_DURATION,
+        ease: "none",
+        force3D: true,
+      });
 
-      // Autoplay: the active dot fills up, then the next slide starts
-      timer.current = gsap.fromTo(
+      timerRef.current = gsap.fromTo(
         `.progress-${active}`,
         { scaleX: 0 },
-        { scaleX: 1, duration: DELAY, ease: "none", force3D: true, paused: true, onComplete: () => move(1) },
+        {
+          scaleX: 1,
+          duration: SLIDE_DURATION,
+          ease: "none",
+          force3D: true,
+          paused: true,
+          onComplete: () => goToSlide(active + 1),
+        },
       );
+
       syncPlayback();
     },
-    { scope: sectionRef, dependencies: [active] },
+    { scope: rootRef, dependencies: [active] },
   );
 
-  const hover = (value: boolean) => (e: PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    hovering.current = value;
-    syncPlayback();
-  };
+  function handlePointerEnd(e: PointerEvent) {
+    if (!swipeStartRef.current) return;
+    const dx = e.clientX - swipeStartRef.current.x;
+    const dy = e.clientY - swipeStartRef.current.y;
+    swipeStartRef.current = null;
 
-  const endSwipe = (e: PointerEvent) => {
-    if (!swipeStart.current) return;
-    const dx = e.clientX - swipeStart.current.x;
-    const dy = e.clientY - swipeStart.current.y;
-    swipeStart.current = null;
-    // Ignore mostly vertical drags
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
-  };
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      goToSlide(active + (dx < 0 ? 1 : -1));
+    }
+  }
 
   return (
     <section
-      ref={sectionRef}
+      ref={rootRef}
       aria-label="Discover Nepal"
       aria-roledescription="carousel"
-      onPointerEnter={hover(true)}
-      onPointerLeave={hover(false)}
-      onPointerDown={(e) => (swipeStart.current = { x: e.clientX, y: e.clientY })}
-      onPointerUp={endSwipe}
-      onPointerCancel={() => (swipeStart.current = null)}
-      className="relative isolate h-svh min-h-155 w-full touch-pan-y select-none overflow-hidden bg-slate-900 text-white"
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        hoveringRef.current = true;
+        syncPlayback();
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== "mouse") return;
+        hoveringRef.current = false;
+        syncPlayback();
+      }}
+      onPointerDown={(e) => {
+        swipeStartRef.current = { x: e.clientX, y: e.clientY };
+      }}
+      onPointerUp={handlePointerEnd}
+      onPointerCancel={() => {
+        swipeStartRef.current = null;
+      }}
+      className="relative isolate h-svh min-h-[620px] w-full touch-pan-y select-none overflow-hidden bg-slate-900 text-white"
     >
+      {/* Shared SVG glow filters for route maps */}
+      <svg aria-hidden className="pointer-events-none absolute size-0 overflow-hidden">
+        <defs>
+          <filter id="route-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="0" stdDeviation="3.5" floodColor="#fff" floodOpacity="0.85" />
+            {/* <feDropShadow dx="0" dy="0" stdDeviation="1.5" floodColor="#fff" floodOpacity="0.95" /> */}
+          </filter>
+          <filter id="pin-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#FCBF01" floodOpacity="0.85" />
+          </filter>
+        </defs>
+      </svg>
+
       {slides.map((slide, index) => (
-        <div key={slide.title} className={`slide absolute inset-0 overflow-hidden ${index ? "invisible" : ""}`}>
+        <div
+          key={slide.title}
+          className={`slide absolute inset-0 overflow-hidden ${index === 0 ? "" : "invisible"}`}
+        >
           <div className="slide-mask absolute inset-x-0" style={MASK_STYLE}>
             <div className="slide-inner absolute inset-x-0 bottom-0" style={INNER_STYLE}>
               <div className="slide-image absolute inset-0">
-                {(index === active || index === target || loaded.includes(index)) && (
-                  <Image
-                    src={slide.image}
-                    alt={slide.alt}
-                    fill
-                    loading="eager"
-                    fetchPriority={index === 0 ? "high" : index === target ? "auto" : "low"}
-                    sizes="100vw"
-                    draggable={false}
-                    className="object-cover"
-                  />
-                )}
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  fill
+                  priority={index === 0}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  sizes="100vw"
+                  draggable={false}
+                  className="object-cover"
+                />
               </div>
 
-              {/* Dark shading: left side, then bottom */}
-              <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-slate-950/80 via-slate-950/25 to-transparent" />
-              <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-slate-950/60 to-transparent to-20%" />
+              {/* Balanced gradient overlays: clear mountain peaks, strong contrast at bottom, left & right */}
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-linear-to-t from-slate-950/80 via-slate-950/35 via-45% to-transparent"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-linear-to-r from-slate-950/55 via-slate-950/15 via-45% to-transparent"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-linear-to-l from-slate-950/45 via-slate-950/15 via-40% to-transparent"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-linear-to-b from-slate-950/35 to-transparent to-25%"
+              />
 
-              {/* Text */}
-              <div className={`slide-text ${container} relative flex h-full flex-col justify-end pb-28 sm:pb-32`}>
-                <div className="max-w-2xl">
-                  <h1 className="max-w-xl text-balance font-oswald text-4xl leading-none font-bold uppercase tracking-tight [text-shadow:0_3px_6px_rgb(0_0_0/0.3)] sm:text-5xl lg:text-[60px]">
-                    {[slide.title, slide.accent].map((line) => (
-                      <span key={line} className="block overflow-hidden py-1">
-                        <span className="slide-line block origin-left">{line}</span>
+              {/* Slide Content & Route Map */}
+              <div className="slide-text relative mx-auto flex h-full w-full max-w-[1920px] flex-col items-center justify-end gap-4 px-[5%] pb-22 text-center sm:gap-5 sm:pb-26 md:flex-row md:items-end md:justify-between md:gap-8 md:pb-28 md:text-left">
+                <div className="contents md:block md:max-w-2xl">
+                  <div className="order-1">
+                    <div className="slide-fade flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
+                      <span className="bg-[#d3aa0f] px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-950">
+                        {slide.region}
                       </span>
-                    ))}
-                  </h1>
-                  <p className="slide-fade mt-3 max-w-lg text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
-                    {slide.description}
-                  </p>
-                  <div className="slide-fade mt-10">
-                    <Button href="/trekking">Explore Treks</Button>
+                      <span className="border border-white/25 bg-slate-950/45 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-white">
+                        {slide.duration}
+                      </span>
+                    </div>
+
+                    <h1 className="mx-auto mt-4 max-w-xl text-balance font-oswald text-4xl font-bold leading-tight tracking-tight drop-shadow sm:text-5xl md:mx-0 lg:text-[64px]">
+                      <span className="block overflow-hidden py-1">
+                        <span className="slide-line block origin-left">{slide.title}</span>
+                      </span>
+                    </h1>
+
+                    <p className="slide-fade mt-2 text-sm text-white/80 sm:text-base">{slide.location}</p>
                   </div>
+
+                  <div className="slide-fade order-3 md:mt-7">
+                  <Button size="md" className="border border-white hover:border hover:border-primary">Explore Treks</Button>
+                  </div>
+                </div>
+
+                {/* SVG Trekking Route Map */}
+                <div
+                  aria-hidden
+                  className="slide-fade pointer-events-none order-2 w-72 self-center sm:w-80 md:order-last md:mb-6 md:w-96 md:self-auto lg:mb-8 lg:w-[480px] xl:w-[540px]"
+                >
+                  <svg viewBox="0 0 380 140" className="h-auto w-full font-sans">
+                    <path
+                      d={slide.routePath}
+                      fill="none"
+                      stroke="#fff"
+                      strokeWidth="2.25"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      filter="url(#route-glow)"
+                    />
+                    
+                    {/* Start Marker: Kathmandu */}
+                    <g filter="url(#pin-glow)">
+                      <circle
+                        cx={slide.startX}
+                        cy={slide.startY}
+                        r="7.5"
+                        fill="#FCBF01"
+                        stroke="rgba(2, 6, 23, 0.45)"
+                      />
+                      <circle cx={slide.startX} cy={slide.startY} r="3" fill="#fff" />
+                    </g>
+                    <text
+                      x={slide.startX + 15}
+                      y={slide.startY + 4}
+                      fill="#fff"
+                      fontSize="12"
+                      fontWeight="700"
+                      strokeOpacity={0}
+                      style={labelStyle}
+                      className="translate-y-4 -translate-x-8"
+                    >
+                      Kathmandu
+                    </text>
+                   
+
+                    {/* End Marker: Destination & Elevation */}
+                    <g filter="url(#pin-glow)">
+                      <circle
+                        cx={slide.endX}
+                        cy={slide.endY}
+                        r="7.5"
+                        fill="#FCBF01"
+                        stroke="rgba(2, 6, 23, 0.45)"
+                      />
+                      <circle cx={slide.endX} cy={slide.endY} r="3" fill="#fff" />
+                    </g>
+                    
+                    <text
+                      x={slide.endX + 15}
+                      y={slide.endY - 2}
+                      fill="#fff"
+                      fontSize="12"
+                      fontWeight="700"
+                      strokeOpacity={0}
+                      style={labelStyle}
+                    >
+                      {slide.destination}
+                    </text>
+                    <text
+                      x={slide.endX + 15}
+                      y={slide.endY + 14}
+                      fill="#fff"
+                      fontSize="12"
+                      fontWeight="700"
+                      strokeOpacity={0}
+                      style={labelStyle}
+                    >
+                      {slide.elevation}
+                    </text>
+                  </svg>
                 </div>
               </div>
             </div>
@@ -313,39 +448,53 @@ export default function Hero() {
         </div>
       ))}
 
-      {/* Controls */}
-      <div className="absolute inset-x-0 bottom-6 z-20 sm:bottom-10">
-        <div className={`${container} flex items-center justify-center gap-5 sm:justify-end`}>
-          {/* Dots (hidden on mobile) */}
-          <div role="group" aria-label="Choose a hero slide" className="hidden items-center gap-2 sm:flex">
-            {slides.map((slide, index) => (
-              <button
-                key={slide.title}
-                type="button"
-                onClick={() => setTarget(index)}
-                aria-label={`Go to slide ${index + 1}: ${slide.title}`}
-                aria-current={active === index ? "true" : undefined}
-                className={`relative h-1 cursor-pointer overflow-hidden rounded-full bg-white/40 transition-[width] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
-                  active === index ? "w-12" : "w-4 hover:bg-white/80"
-                }`}
-              >
-                <span className={`slide-progress progress-${index} absolute inset-0 origin-left bg-white`} style={{ transform: "scaleX(0)" }} />
-              </button>
-            ))}
+      {/* Bottom Controls */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20 sm:bottom-10">
+        <div className="mx-auto flex w-full max-w-[1920px] items-end justify-between gap-4 px-[5%]">
+          {/* Progress Bars & Counter */}
+          <div className="pointer-events-auto flex items-center gap-4">
+            <div role="group" aria-label="Choose a hero slide" className="flex items-center gap-1.5">
+              {slides.map((slide, index) => (
+                <button
+                  key={slide.title}
+                  type="button"
+                  onClick={() => goToSlide(index)}
+                  aria-label={`Go to slide ${index + 1}: ${slide.title}`}
+                  aria-current={active === index ? "true" : undefined}
+                  className={`relative h-[3px] cursor-pointer overflow-hidden bg-white/30 transition-[width] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
+                    active === index ? "w-10" : "w-5 hover:bg-white/60"
+                  }`}
+                >
+                  <span
+                    className={`slide-progress progress-${index} absolute inset-0 origin-left bg-[#C6A76B]`}
+                    style={{ transform: "scaleX(0)" }}
+                  />
+                </button>
+              ))}
+            </div>
+
+            <span className="font-mono text-xs tracking-widest text-white/85 tabular-nums">
+              0{active + 1} <span className="text-white/45">/ 0{slides.length}</span>
+            </span>
           </div>
 
-          {/* Counter */}
-          <span className="text-xs text-white/85 tabular-nums">
-            0{active + 1} <span className="text-white/45">/ 0{slides.length}</span>
-          </span>
-
-          {/* Arrows */}
-          <div className="flex gap-2">
-            <button type="button" onClick={() => move(-1)} aria-label="Previous hero slide" className={arrowButton}>
-              <ChevronLeft aria-hidden="true" className="size-4" />
+          {/* Prev / Next Arrows */}
+          <div className="pointer-events-auto flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => goToSlide(active - 1)}
+              aria-label="Previous hero slide"
+              className="flex h-10 w-10 items-center justify-center border border-white/25 bg-slate-950/45 text-white transition-colors hover:border-white/50 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <ChevronLeft aria-hidden className="size-4" />
             </button>
-            <button type="button" onClick={() => move(1)} aria-label="Next hero slide" className={arrowButton}>
-              <ChevronRight aria-hidden="true" className="size-4" />
+            <button
+              type="button"
+              onClick={() => goToSlide(active + 1)}
+              aria-label="Next hero slide"
+              className="flex h-10 w-10 items-center justify-center border border-white/25 bg-slate-950/45 text-white transition-colors hover:border-white/50 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <ChevronRight aria-hidden className="size-4" />
             </button>
           </div>
         </div>

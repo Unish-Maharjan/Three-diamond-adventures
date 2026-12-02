@@ -44,6 +44,10 @@ const affiliations = [
     name: "Trekking Agencies' Association of Nepal",
     image: "/images/images.png",
   },
+  {
+    name: "Nepal Toursim Board",
+    image: "/logo/ntb.jpg",
+  },
 ];
 
 function FooterColumn({
@@ -79,6 +83,8 @@ export default function Footer() {
   if (pathname === "/contact") {
     return null;
   }
+
+  const isActivitiesPage = pathname.startsWith("/activities");
 
   return (
     <footer className="relative isolate flex flex-col justify-between border-t border-slate-400/30 overflow-hidden bg-white text-slate-800 md:min-h-svh">
@@ -127,7 +133,7 @@ export default function Footer() {
               <h2 className="mb-3.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:mb-4">
                 Associated With
               </h2>
-              <div className="flex items-center gap-6 sm:grid sm:max-w-md sm:grid-cols-3 sm:gap-5">
+              <div className="flex items-center gap-6 sm:grid sm:max-w-lg sm:grid-cols-4 sm:items-start sm:gap-5">
                 {affiliations.map(({ name, image }) => (
                   <div
                     key={name}
@@ -215,12 +221,18 @@ export default function Footer() {
       {/* Bottom Illustrated Landscape Background + Bottom Copyright Bar */}
       <div className="relative mt-auto flex min-h-56 w-full flex-1 flex-col justify-end overflow-hidden sm:min-h-80 md:min-h-104 lg:min-h-110">
         <Image
-          src="/home/footer (2).png"
+          src={
+            isActivitiesPage
+              ? "/images/activities-footer.webp"
+              : "/home/footer (2).png"
+          }
           alt=""
           aria-hidden="true"
           fill
           sizes="100vw"
-          className="pointer-events-none object-cover object-bottom"
+          className={`pointer-events-none object-cover ${
+            isActivitiesPage ? "object-center" : "object-bottom"
+          }`}
         />
         <div
           aria-hidden="true"

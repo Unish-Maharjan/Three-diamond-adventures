@@ -33,7 +33,7 @@ export default function Countries() {
   return (
     <section
       aria-labelledby="international-tours-heading"
-      className="w-full bg-white py-16 sm:py-20 md:py-28"
+      className="w-full bg-white py-16 sm:py-18 md:py-16"
     >
       <div className="mx-auto max-w-[1920px] px-[5%]">
         {/* Section Heading matching website typography */}
@@ -93,7 +93,6 @@ export default function Countries() {
                   className={`object-cover transition-transform duration-700 ease-out ${
                     isHovered ? "scale-105" : "scale-100"
                   }`}
-                  priority={index === 0}
                 />
 
                 {/* Gradient Overlays for Readability and Depth */}

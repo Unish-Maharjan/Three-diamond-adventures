@@ -44,7 +44,7 @@ export default function WhyUs() {
   return (
     <section
       aria-labelledby="why-us-heading"
-      className="w-full bg-white py-16 sm:py-20 md:py-28"
+      className="w-full bg-white py-16 sm:py-18 md:py-16"
     >
       <div className="mx-auto max-w-[1920px] px-[5%]">
         <SectionHeading

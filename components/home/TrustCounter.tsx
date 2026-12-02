@@ -80,7 +80,7 @@ function StatCard({ stat, inView }: { stat: StatItem; inView: boolean }) {
         {formattedNumber}
         {stat.suffix}
       </span>
-      <span className="font-sans text-[8px] sm:text-xs md:text-[13px] font-medium tracking-[0.04em] sm:tracking-[0.2em] uppercase text-neutral-600 mt-2 sm:mt-4 block">
+      <span className="font-sans text-[8px] sm:text-xs md:text-[13px] font-medium uppercase text-neutral-600 mt-2 sm:mt-4 block">
         {stat.label}
       </span>
     </div>
