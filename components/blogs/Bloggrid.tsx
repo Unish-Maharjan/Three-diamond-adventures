@@ -34,7 +34,7 @@ const POSTS: BlogPost[] = [
     title: "Cultural Gems of the Himalayas",
     date: "2024-07-15",
     excerpt: "Discover the villages, festivals, and traditions that make a Himalayan trek unforgettable.",
-    image: "/trekking/trekk.webp",
+    image: "/trekking/trekk.jpg",
     href: "/blogs/himalayan-culture",
   },
   {
@@ -50,7 +50,7 @@ const POSTS: BlogPost[] = [
     title: "How to Prepare for High‑Altitude Treks",
     date: "2024-08-28",
     excerpt: "Tips on acclimatization, nutrition, and training to stay safe on the world’s highest peaks.",
-    image: "/team/women.webp",
+    image: "/team/women.jpg",
     href: "/blogs/high-altitude-prep",
   },
   {
@@ -58,7 +58,7 @@ const POSTS: BlogPost[] = [
     title: "Cultural Gems of the Himalayas",
     date: "2024-07-15",
     excerpt: "Discover the villages, festivals, and traditions that make a Himalayan trek unforgettable.",
-    image: "/trekking/trekk.webp",
+    image: "/trekking/trekk.jpg",
     href: "/blogs/himalayan-culture",
   },
   {
@@ -74,7 +74,7 @@ const POSTS: BlogPost[] = [
     title: "How to Prepare for High‑Altitude Treks",
     date: "2024-08-28",
     excerpt: "Tips on acclimatization, nutrition, and training to stay safe on the world’s highest peaks.",
-    image: "/team/man.webp",
+    image: "/team/man.jpg",
     href: "/blogs/high-altitude-prep",
   },
   {
