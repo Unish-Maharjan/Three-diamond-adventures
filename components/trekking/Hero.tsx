@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -44,8 +43,7 @@ export default function Trekkinghero() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-linear-to-r
-           from-slate-950/45 via-slate-950/5 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/85 via-slate-950/25 to-transparent"
         />
         <div
           aria-hidden="true"
@@ -53,18 +51,15 @@ export default function Trekkinghero() {
         />
       </div>
 
-      <div className="relative z-30 mx-auto mt-0 flex h-full max-w-[1920px] items-end px-[6%] pb-28 pt-32 sm:-mt-30 sm:items-center sm:pb-12 md:px-[7%] lg:pb-0">
-        <div className="hero-copy w-full max-w-[680px] text-left">
+      <div className="relative z-30 mx-auto mt-0 translate-y-70 flex h-full max-w-[1920px] items-center justify-center px-[6%] pb-28 pt-32 sm:-mt-30 sm:items-center sm:pb-12 lg:pb-0">
+        <div className="hero-copy w-full max-w-[680px] mt-10">
           <h1
             id="trekking-hero-heading"
-            className="font-oswald text-4xl font-bold uppercase leading-[0.98] tracking-[-0.025em] text-white sm:text-5xl lg:text-[60px]"
+            className="font-oswald text-4xl font-bold text-center uppercase leading-[0.98] tracking-[-0.025em] text-white sm:text-5xl lg:text-[60px]"
           >
             <span className="block">Rooted in Nepal,</span>
             <span className="mt-1 block">made for high peaks.</span>
           </h1>
-          {/* <p className="mt-5 max-w-[48ch] font-sans text-sm leading-relaxed text-white/90 sm:text-base">
-            Thoughtful Himalayan treks, led by local guides who know every trail.
-          </p> */}
         </div>
       </div>
     </section>

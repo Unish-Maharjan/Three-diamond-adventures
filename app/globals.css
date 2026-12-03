@@ -53,6 +53,7 @@
   --background: #ffffff;
   --foreground: #171717;
   --primary: #013F77;
+  --secondary: #FDBE01;
   --accent: #C6A76B;
 }
 
@@ -60,6 +61,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
   --color-accent: var(--accent);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-lora: var(--font-lora), ui-sans-serif, system-ui, sans-serif;
@@ -74,6 +76,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --primary: #013F77;
+    --secondary: #FDBE01;
     --background: #F8FAFC;
     --accent: #C6A76B;
     --foreground: var(--primary);

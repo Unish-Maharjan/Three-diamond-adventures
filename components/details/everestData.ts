@@ -43,6 +43,12 @@ export interface ReviewItem {
   comment: string;
 }
 
+export interface ShortItineraryDay {
+  day: number;
+  title: string;
+  description: string;
+}
+
 export const TRIP_FACTS: TripFact[] = [
   { label: "Duration", value: "14 Days" },
   { label: "Max Elevation", value: "5,545m (Kala Patthar)" },
@@ -54,6 +60,11 @@ export const TRIP_FACTS: TripFact[] = [
   { label: "Start / End", value: "Kathmandu / Lukla" },
 ];
 
+export const TRIP_AVAILABILITY = {
+  durationDays: 14,
+  maxTravelers: 12,
+};
+
 export const TRIP_HIGHLIGHTS: string[] = [
   "Scenic mountain flight into Lukla, the gateway to the Khumbu Himalayas.",
   "Two dedicated acclimatization days in Namche Bazaar (3,440m) and Dingboche (4,410m).",
@@ -61,6 +72,15 @@ export const TRIP_HIGHLIGHTS: string[] = [
   "Stand at Everest Base Camp (5,364m) beside the Khumbu Icefall.",
   "Sunrise panoramic climb up Kala Patthar (5,545m) facing Mt. Everest, Lhotse, and Nuptse.",
   "Led by licensed Sherpa guides with oximeter checks, first-aid kits, and full permit handling.",
+  "Walk across iconic suspension bridges decorated with colorful prayer flags.",
+  "Discover Namche Bazaar, the vibrant gateway to the Everest region.",
+  "Enjoy spectacular views of Thamserku, Kongde Ri, and Ama Dablam.",
+  "Experience authentic Sherpa hospitality in traditional mountain teahouses.",
+  "Visit the famous Tengboche Monastery, surrounded by Himalayan peaks.",
+  "Follow scenic trails through Sagarmatha National Park, a UNESCO World Heritage Site.",
+  "Explore the quiet alpine landscapes of Lobuche and Gorak Shep.",
+  "Witness the dramatic glacial terrain of the Khumbu Valley.",
+  "Experience unforgettable Himalayan sunrises above the world's highest peaks.",
 ];
 
 export const GALLERY_IMAGES = [
@@ -218,6 +238,96 @@ export const ITINERARY_DAYS: ItineraryDay[] = [
     accommodation: "—",
     description:
       "Private transfer to Tribhuvan International Airport three hours prior to your onward flight, or extend your stay with Chitwan or Pokhara.",
+  },
+];
+
+
+
+
+export const SHORT_ITINERARY: ShortItineraryDay[] = [
+  {
+    day: 1,
+    title: "Arrival in Kathmandu",
+    description:
+      "Arrive in Kathmandu, transfer to your hotel, and meet your trekking team for a trip briefing.",
+  },
+  {
+    day: 2,
+    title: "Fly to Lukla & Trek to Phakding",
+    description:
+      "Enjoy a scenic mountain flight to Lukla before trekking along the Dudh Koshi River to Phakding.",
+  },
+  {
+    day: 3,
+    title: "Trek to Namche Bazaar",
+    description:
+      "Cross suspension bridges and enter Sagarmatha National Park before ascending to Namche Bazaar.",
+  },
+  {
+    day: 4,
+    title: "Acclimatization in Namche",
+    description:
+      "Explore Namche Bazaar and hike towards Everest View Hotel for spectacular Himalayan scenery.",
+  },
+  {
+    day: 5,
+    title: "Trek to Tengboche",
+    description:
+      "Follow scenic mountain trails through rhododendron forests to the famous Tengboche Monastery.",
+  },
+  {
+    day: 6,
+    title: "Trek to Dingboche",
+    description:
+      "Pass traditional Sherpa villages and enjoy close-up views of Ama Dablam along the way.",
+  },
+  {
+    day: 7,
+    title: "Acclimatization in Dingboche",
+    description:
+      "Hike to Nagarjun Hill for panoramic views of Makalu, Lhotse, and the surrounding peaks.",
+  },
+  {
+    day: 8,
+    title: "Trek to Lobuche",
+    description:
+      "Pass the Everest Memorials at Thukla Pass and follow the Khumbu Glacier towards Lobuche.",
+  },
+  {
+    day: 9,
+    title: "Everest Base Camp",
+    description:
+      "Trek through Gorak Shep and across glacial terrain to reach Everest Base Camp at 5,364m.",
+  },
+  {
+    day: 10,
+    title: "Kala Patthar & Trek to Pheriche",
+    description:
+      "Witness a spectacular Himalayan sunrise from Kala Patthar before descending to Pheriche.",
+  },
+  {
+    day: 11,
+    title: "Return to Namche Bazaar",
+    description:
+      "Retrace the scenic Khumbu trails through Pangboche and Tengboche back to Namche Bazaar.",
+  },
+  {
+    day: 12,
+    title: "Trek to Lukla",
+    description:
+      "Descend through the Dudh Koshi Valley and return to Lukla to celebrate the completion of your trek.",
+  },
+  {
+    day: 13,
+    title: "Fly Back to Kathmandu",
+    description:
+      "Take a scenic flight back to Kathmandu and enjoy a relaxing afternoon in the city.",
+  },
+  {
+    day: 14,
+    title: "International Departure",
+    description:
+      "Transfer to Tribhuvan International Airport for your onward journey.",
   },
 ];
 
@@ -395,6 +505,7 @@ export const RELATED_TREKS: TrekkingPackage[] = [
     title: "Manaslu Circuit & Larkya La Pass",
     location: "Gorkha, Nepal",
     category: "Himalayan Icons",
+    difficulty: "Expert",
     image: "/about/ourstory/story-1.webp",
     elevation: "5,106m",
     duration: "14 Days",
@@ -406,6 +517,7 @@ export const RELATED_TREKS: TrekkingPackage[] = [
     title: "Annapurna Base Camp Sanctuary",
     location: "Annapurna, Nepal",
     category: "Scenic Escapes",
+    difficulty: "Intermediate",
     image: "/home/product/product-4.webp",
     elevation: "4,130m",
     duration: "11 Days",
@@ -417,6 +529,7 @@ export const RELATED_TREKS: TrekkingPackage[] = [
     title: "Upper Mustang Forbidden Kingdom",
     location: "Mustang, Nepal",
     category: "Sacred & Cultural",
+    difficulty: "Beginner",
     image: "/home/countries/nepal.webp",
     elevation: "3,840m",
     duration: "14 Days",

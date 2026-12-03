@@ -9,16 +9,14 @@ import TrekkingPackageCard, {
 import SectionHeading from "../ui/SectionHeading";
 import MobileDragCarousel from "@/components/home/MobileDragCarousel";
 
-const CATEGORIES = [
+const DIFFICULTIES = [
   "All Treks",
-  "Himalayan Icons",
-  "Luxury & Premium",
-  "Sacred & Cultural",
-  "Hidden Gems",
-  "Scenic Escapes",
+  "Beginner",
+  "Intermediate",
+  "Expert",
 ] as const;
 
-type CategoryFilter = (typeof CATEGORIES)[number];
+type DifficultyFilter = (typeof DIFFICULTIES)[number];
 
 const TREKKING_PACKAGES: TrekkingPackage[] = [
   {
@@ -26,6 +24,7 @@ const TREKKING_PACKAGES: TrekkingPackage[] = [
     title: "Rolwaling Valley Trek",
     location: "Himalayas, Nepal",
     category: "Hidden Gems",
+    difficulty: "Expert",
     image: "/about/ourstory/story-3.webp",
     elevation: "5,100m",
     duration: "12 Days",
@@ -37,6 +36,7 @@ const TREKKING_PACKAGES: TrekkingPackage[] = [
     title: "Lumba Sumba Trek",
     location: "Himalayas, Nepal",
     category: "Hidden Gems",
+    difficulty: "Expert",
     image: "/about/ourstory/story-1.webp",
     elevation: "5,100m",
     duration: "12 Days",
@@ -48,6 +48,7 @@ const TREKKING_PACKAGES: TrekkingPackage[] = [
     title: "Dhaulagiri Circuit Trek",
     location: "Himalayas, Nepal",
     category: "Himalayan Icons",
+    difficulty: "Expert",
     image: "/home/product/product-2.webp",
     elevation: "5,416m",
     duration: "16 Days",
@@ -59,6 +60,7 @@ const TREKKING_PACKAGES: TrekkingPackage[] = [
     title: "Everest Base Camp Trek",
     location: "Khumbu, Nepal",
     category: "Himalayan Icons",
+    difficulty: "Intermediate",
     image: "/home/product/product-4.webp",
     elevation: "5,364m",
     duration: "14 Days",
@@ -70,6 +72,7 @@ const TREKKING_PACKAGES: TrekkingPackage[] = [
     title: "Manaslu & Tsum Valley",
     location: "Gorkha, Nepal",
     category: "Sacred & Cultural",
+    difficulty: "Expert",
     image: "/about/ourstory/story-2.webp",
     elevation: "5,106m",
     duration: "15 Days",
@@ -81,6 +84,7 @@ const TREKKING_PACKAGES: TrekkingPackage[] = [
     title: "Annapurna Sanctuary",
     location: "Annapurna, Nepal",
     category: "Luxury & Premium",
+    difficulty: "Beginner",
     image: "/home/product/product-1.webp",
     elevation: "4,130m",
     duration: "10 Days",
@@ -92,6 +96,7 @@ const TREKKING_PACKAGES: TrekkingPackage[] = [
     title: "Mardi Himal Ridge Trek",
     location: "Annapurna, Nepal",
     category: "Scenic Escapes",
+    difficulty: "Beginner",
     image: "/home/countries/nepal.webp",
     elevation: "4,500m",
     duration: "6 Days",
@@ -103,6 +108,7 @@ const TREKKING_PACKAGES: TrekkingPackage[] = [
     title: "Ama Dablam Ridge Trek",
     location: "Khumbu, Nepal",
     category: "Luxury & Premium",
+    difficulty: "Intermediate",
     image: "/home/product/product-3.webp",
     elevation: "4,600m",
     duration: "9 Days",
@@ -114,6 +120,7 @@ const TREKKING_PACKAGES: TrekkingPackage[] = [
     title: "Upper Mustang Heritage",
     location: "Mustang, Nepal",
     category: "Sacred & Cultural",
+    difficulty: "Beginner",
     image: "/about/about.webp",
     elevation: "3,840m",
     duration: "12 Days",
@@ -123,15 +130,15 @@ const TREKKING_PACKAGES: TrekkingPackage[] = [
 ];
 
 export default function Trekkinggrid() {
-  const [selectedCategory, setSelectedCategory] =
-    useState<CategoryFilter>("All Treks");
+  const [selectedDifficulty, setSelectedDifficulty] =
+    useState<DifficultyFilter>("All Treks");
   const [viewMode, setViewMode] = useState<"list" | "compare">("list");
   const [comparedIds, setComparedIds] = useState<string[]>([]);
 
   const filteredTreks =
-    selectedCategory === "All Treks"
+    selectedDifficulty === "All Treks"
       ? TREKKING_PACKAGES
-      : TREKKING_PACKAGES.filter((trek) => trek.category === selectedCategory);
+      : TREKKING_PACKAGES.filter((trek) => trek.difficulty === selectedDifficulty);
 
   const comparedTreks = TREKKING_PACKAGES.filter((trek) =>
     comparedIds.includes(trek.id),
@@ -158,25 +165,25 @@ export default function Trekkinggrid() {
         {/* Category Pills */}
         <div
           role="tablist"
-          aria-label="Filter treks by category"
+          aria-label="Filter treks by difficulty"
           className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0"
         >
-          {CATEGORIES.map((category) => {
-            const active = selectedCategory === category;
+          {DIFFICULTIES.map((difficulty) => {
+            const active = selectedDifficulty === difficulty;
             return (
               <button
-                key={category}
+                key={difficulty}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => setSelectedDifficulty(difficulty)}
                 className={`shrink-0 -full px-4 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   active
                     ? "bg-primary text-white shadow-sm"
                     : "border border-slate-200 bg-white text-slate-600 hover:border-primary/40 hover:text-primary"
                 }`}
               >
-                {category}
+                {difficulty}
               </button>
             );
           })}

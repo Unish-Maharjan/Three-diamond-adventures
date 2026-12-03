@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Oswald, Inter, Lora, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import AppChrome from "@/components/layout/AppChrome";
 import LenisProvider from "@/components/provider/LenisProvider";
 import PageTransition from "@/components/provider/PageTransition";
 import MountainPreloader from "@/components/provider/MountainPreloader";
@@ -51,9 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <LenisProvider>
           <MountainPreloader/>
-          <Header />
-          {children}
-          <Footer />
+          <AppChrome>{children}</AppChrome>
           <PageTransition />
         </LenisProvider>
       </body>

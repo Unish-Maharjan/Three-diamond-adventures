@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ChevronDown, Phone } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { aboutNavLinks, leftNavGroups, rightNavLinks } from "./navData";
 
@@ -10,6 +10,7 @@ interface MobileNavDrawerProps {
   isOpen: boolean;
   pathname: string;
   bgClass?: string;
+  socialLinks?: { label: string; href: string; icon: ReactNode }[];
   onClose: () => void;
 }
 
@@ -17,6 +18,7 @@ export default function MobileNavDrawer({
   isOpen,
   pathname,
   bgClass = "bg-primary",
+  socialLinks = [],
   onClose,
 }: MobileNavDrawerProps) {
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
@@ -172,6 +174,30 @@ export default function MobileNavDrawer({
         >
           Customize Trip
         </Button>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4 text-sm text-white">
+          <a
+            href="tel:+9779860107268"
+            className="inline-flex items-center gap-2 transition-colors hover:text-[#C6A76B]"
+          >
+            <Phone aria-hidden="true" className="h-4 w-4" />
+            <span>+977 XXX-XXXXXXX</span>
+          </a>
+          <div className="flex items-center gap-4">
+            {socialLinks.map(({ label, href, icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="text-white transition-colors hover:text-[#C6A76B]"
+              >
+                {icon}
+              </a>
+            ))}
+          </div>
+        </div>
       </nav>
     </div>
   );

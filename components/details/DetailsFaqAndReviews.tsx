@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { ChevronDown, Star } from "lucide-react";
 import MobileDragCarousel from "@/components/home/MobileDragCarousel";
-import DetailsSectionHeader from "./DetailsSectionHeader";
 import { FAQ_ITEMS, REVIEWS } from "./everestData";
 
 function QuoteIcon() {
@@ -25,25 +24,24 @@ export default function DetailsFaqAndReviews() {
     <>
       {/* FAQs */}
       <section id="faq" className="scroll-mt-24">
-        <DetailsSectionHeader
-          eyebrow=""
-          title="Frequently Asked Questions"
-        />
+        <h2 className="mb-8 font-sans text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+          Frequently Asked Questions
+        </h2>
         <div className="space-y-3">
           {FAQ_ITEMS.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
               <div
                 key={faq.question}
-                className="overflow-hidden -2xl border border-slate-200/80 bg-white"
+                className="overflow-hidden border-b border-slate-300/80"
               >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C6A76B]"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                 >
-                  <span className="font-sans text-sm font-semibold text-primary sm:text-base">
+                  <span className="font-sans text-base font-normal text-black sm:text-lg">
                     {faq.question}
                   </span>
                   <ChevronDown
@@ -55,7 +53,7 @@ export default function DetailsFaqAndReviews() {
                 </button>
                 {isOpen && (
                   <div className="border-t border-slate-100 px-5 pt-3 pb-4">
-                    <p className="font-sans text-sm leading-relaxed text-slate-600">
+                    <p className="font-sans text-base leading-relaxed text-slate-600 sm:text-lg">
                       {faq.answer}
                     </p>
                   </div>
@@ -70,14 +68,14 @@ export default function DetailsFaqAndReviews() {
       <section id="reviews" className="scroll-mt-24">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="mt-1 font-oswald text-2xl font-bold uppercase tracking-tight text-primary sm:text-3xl">
+            <h2 className="font-sans text-3xl font-bold tracking-tight text-primary sm:text-4xl">
               Traveler Reviews
             </h2>
           </div>
           <p className="flex items-center gap-1.5 font-sans text-sm text-slate-500">
             <Star
               aria-hidden="true"
-              className="h-4 w-4 fill-[#C6A76B] text-[#C6A76B]"
+              className="h-4 w-4 fill-secondary text-[#C6A76B]"
             />
             <span className="font-semibold text-primary">4.9 out of 5</span>
             <span>from 128 reviews</span>
@@ -92,13 +90,13 @@ export default function DetailsFaqAndReviews() {
             >
               <div>
                 <QuoteIcon />
-                <p className="mt-6 font-sans text-[14px] leading-[1.7] text-[#606060] sm:text-[15px]">
+                <p className="mt-6 font-sans text-base leading-relaxed text-slate-600 sm:text-lg">
                   {review.comment}
                 </p>
               </div>
 
               <footer className="mt-8 pt-2">
-                <p className="font-sans text-[15px] font-semibold tracking-tight text-[#444]">
+                <p className="font-sans text-base font-semibold text-primary">
                   {review.author}
                 </p>
                 <p className="mt-1 font-sans text-xs text-[#7c7c7c]">

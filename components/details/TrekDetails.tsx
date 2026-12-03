@@ -4,40 +4,46 @@ import { useEffect, useState } from "react";
 import {
   Backpack,
   BookOpen,
+  CalendarDays,
   CircleHelp,
-  Compass,
-  Eye,
+  ClipboardCheck,
+  CloudSun,
+  Info,
   List,
-  MessageSquareText,
-  Package,
+  Mountain,
+  Route,
+  Sparkles,
   Star,
-  Sun,
-  Zap,
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import MobileDragCarousel from "@/components/home/MobileDragCarousel";
 import TrekkingPackageCard from "@/components/trekking/TrekkingPackageCard";
 import DetailsFaqAndReviews from "./DetailsFaqAndReviews";
-import DetailsGearAndSeasons from "./DetailsGearAndSeasons";
-import DetailsInclusions from "./DetailsInclusions";
-import DetailsItinerary from "./DetailsItinerary";
+import DetailsGearAndSeasons from "./TripRequirements";
+import DetailsInclusions from "./TripInclusions";
+import DetailsItinerary from "./ShortItenary";
+import DetailedItinerary from "./DetailedItinerary";
+import DatesAvailability from "./DatesAvailability";
 import { InquiryModal, RouteMapModal } from "./DetailsModals";
-import DetailsOverview from "./DetailsOverview";
+import DetailsOverview from "./TripOverview";
 import DetailsSectionHeader from "./DetailsSectionHeader";
 import DetailsSidebar from "./DetailsSidebar";
 import { RELATED_TREKS } from "./everestData";
+import TripSeasons from "./TripSeasons";
 
 const SECTION_TABS = [
-  { id: "overview", target: "overview", label: "Overview", icon: Eye },
-  { id: "highlights", target: "highlights", label: "Highlights", icon: Zap },
-  { id: "itinerary", target: "itinerary", label: "Itinerary", icon: List },
-  { id: "inclusions", target: "included", label: "Inclusions", icon: Package },
+  { id: "overview", target: "overview", label: "Overview", icon: Info },
+  { id: "highlights", target: "highlights", label: "Highlights", icon: Sparkles },
+  { id: "itinerary", target: "itinerary", label: "Short Itinerary", icon: List },
+  { id: "availability", target: "availability", label: "Availability", icon: CalendarDays },
+  { id: "detailed-itinerary", target: "detailed-itinerary", label: "Itinerary", icon: Route },
+  { id: "included", target: "included", label: "Inclusions", icon: ClipboardCheck },
   { id: "gear", target: "gear", label: "Gear", icon: Backpack },
-  { id: "seasons", target: "seasons", label: "Seasons", icon: Sun },
+  { id: "seasons", target: "seasons", label: "Seasons", icon: CloudSun },
   { id: "faq", target: "faq", label: "FAQ", icon: CircleHelp },
-  { id: "reviews", target: "reviews", label: "Reviews", icon: MessageSquareText },
+  { id: "reviews", target: "reviews", label: "Reviews", icon: Star },
   { id: "resources", target: "resources", label: "Resources", icon: BookOpen },
-  { id: "conclusion", target: "conclusion", label: "Related", icon: Compass },
+  { id: "conclusion", target: "conclusion", label: "Related", icon: Mountain },
 ];
 
 export default function TrekDetails() {
@@ -178,8 +184,11 @@ export default function TrekDetails() {
           <div className="space-y-16 lg:col-span-8">
             <DetailsOverview />
             <DetailsItinerary />
+            <DatesAvailability />
+            <DetailedItinerary />
             <DetailsInclusions />
             <DetailsGearAndSeasons />
+            <TripSeasons/>
             <DetailsFaqAndReviews />
           </div>
 

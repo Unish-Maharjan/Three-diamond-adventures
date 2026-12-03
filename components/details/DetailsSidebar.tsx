@@ -50,9 +50,7 @@ export default function DetailsSidebar({
                 <Calendar aria-hidden="true" className="h-3.5 w-3.5 text-[#C6A76B]" />
                 Departures
               </span>
-              <span className="font-semibold text-primary">
-                Daily (Private / Group)
-              </span>
+              <span className="font-semibold text-primary">Private trips</span>
             </li>
             <li className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2">

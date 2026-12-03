@@ -12,7 +12,7 @@ export default function Detailhero() {
     <section
       ref={container}
       aria-label="About Three Diamond Adventures"
-      className="relative h-svh min-h-155 max-h-230 w-full overflow-hidden bg-white text-white"
+      className="relative h-svh min-h-[520px] max-h-230 w-full overflow-hidden bg-slate-900 text-white"
     >
       {/* Background image */}
       <div className="hero-bg absolute inset-0 z-0">
@@ -26,19 +26,14 @@ export default function Detailhero() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/35 via-black/15 to-black/75"
+          className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-black/30 via-55% to-black/85"
         />
-        {/* <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/65 via-black/15 to-transparent"
-        /> */}
       </div>
 
       {/* Text positioned clearly above the cloud transition */}
-      <div className="relative z-30 mx-auto flex h-full max-w-[1920px]
-       items-end justify-center px-[5%] pb-48 sm:pb-56 md:pb-44 lg:pb-52">
+      <div className="relative z-30 mx-auto flex h-full max-w-[1920px] items-end justify-center px-[5%] pb-24 sm:pb-32 md:pb-36 lg:pb-44">
         <div className="hero-copy w-full text-center">
-          <h1 className="mx-auto max-w-[20ch] font-oswald text-4xl font-bold uppercase leading-[0.98] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)] sm:text-5xl lg:text-[60px]">
+          <h1 className="mx-auto max-w-[20ch] font-oswald text-4xl font-bold uppercase leading-[0.98] tracking-tight text-white drop-shadow sm:text-5xl lg:text-[60px]">
             <span className="block">Everest</span>
             <span className="mt-1 block">Base Camp</span>
           </h1>

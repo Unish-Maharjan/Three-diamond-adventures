@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { ChevronDown, Mail, Menu, Phone, Search, X } from "lucide-react";
 import Button from "@/components/ui/Button";
 import {
   aboutNavLinks,
@@ -18,6 +18,60 @@ import MobileNavDrawer from "./header/MobileNavDrawer";
 
 const navUnderline =
   "relative py-2 after:pointer-events-none after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#e9d33b] after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 motion-reduce:after:transition-none";
+
+const SOCIAL_LINKS = [
+  {
+    label: "Facebook",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+        <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.5-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V11H8v3h2.3v8h3.2z" />
+      </svg>
+    ),
+  },
+  {
+    label: "Instagram",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="h-4 w-4">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    label: "YouTube",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+        <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z" />
+      </svg>
+    ),
+  },
+  {
+    label: "TikTok",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+        <path d="M16.6 5.8A4.2 4.2 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.8 5.8 0 1 0 5 5.7V9.2a7.2 7.2 0 0 0 4.2 1.3V7.4a4.2 4.2 0 0 1-3.2-1.6z" />
+      </svg>
+    ),
+  },
+  {
+    label: "TripAdvisor",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-4 w-4">
+        <circle cx="8" cy="13.5" r="3.5" />
+        <circle cx="16" cy="13.5" r="3.5" />
+        <circle cx="8" cy="13.5" r="1" fill="currentColor" stroke="none" />
+        <circle cx="16" cy="13.5" r="1" fill="currentColor" stroke="none" />
+        <path d="M5 9.5c2.2-1.4 4.6-2 7-2s4.8.6 7 2M12 15.5l-1.5 2h3L12 15.5z" />
+      </svg>
+    ),
+  },
+];
 
 export default function Header() {
   const pathname = usePathname();
@@ -168,7 +222,8 @@ export default function Header() {
         searchOpen ||
         openDropdown !== null ||
         pathname.startsWith("/blogs") ||
-        pathname.startsWith("/team")
+        pathname.startsWith("/team") ||
+        pathname.startsWith("/booking")
           ? `${headerBg} shadow-md`
           : "bg-transparent"
       } ${
@@ -177,6 +232,51 @@ export default function Header() {
           : "translate-y-0 opacity-100 duration-700"
       }`}
     >
+      {/* Top contact & social bar (tablet & desktop, only at top of page) */}
+      <div
+        className={`hidden transition-[grid-template-rows,opacity] duration-300 ease-out md:grid ${
+          isScrolled ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
+        }`}
+      >
+        <div className={`overflow-hidden ${isScrolled ? "" : "border-b border-white/15"}`}>
+          <div className="mx-auto flex max-w-[1920px] items-center justify-between px-[5%] py-2 text-sm text-white lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
+          <div className="hidden lg:block" aria-hidden="true" />
+          <div className="flex items-center gap-5 lg:mr-36 xl:mr-44">
+            <span className="hidden text-white/80 lg:inline">Talk to an expert</span>
+            <a
+              href="tel:+9779860107268"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#C6A76B]"
+            >
+              <Phone aria-hidden="true" className="h-4 w-4" />
+              <span>+977 9865539323</span>
+            </a>
+            <a
+              href="mailto:info@threediamondadventures.com"
+              className="hidden items-center gap-1.5 transition-colors hover:text-[#C6A76B] lg:inline-flex"
+            >
+              <Mail aria-hidden="true" className="h-4 w-4" />
+              <span>info@threediamondadventures.com</span>
+            </a>
+          </div>
+
+          <div className="flex items-center gap-4 lg:justify-self-end">
+            {SOCIAL_LINKS.map(({ label, href, icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="text-white transition-colors hover:text-[#C6A76B]"
+              >
+                {icon}
+              </a>
+            ))}
+          </div>
+          </div>
+        </div>
+      </div>
+
       <div className="relative mx-auto flex h-14 max-w-[1920px] items-center justify-between px-[5%] sm:h-16 lg:grid lg:h-[4.5rem] lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
         {/* Logo: left on mobile, aligned with the desktop grid on lg+ */}
         <Link
@@ -430,6 +530,7 @@ export default function Header() {
         isOpen={isMenuOpen}
         pathname={pathname}
         bgClass={headerBg}
+        socialLinks={SOCIAL_LINKS}
         onClose={closeAll}
       />
     </header>

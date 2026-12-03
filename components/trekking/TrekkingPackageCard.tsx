@@ -7,6 +7,7 @@ export interface TrekkingPackage {
   title: string;
   location: string;
   category: string;
+  difficulty?: "Beginner" | "Intermediate" | "Expert";
   image: string;
   elevation: string;
   duration: string;
