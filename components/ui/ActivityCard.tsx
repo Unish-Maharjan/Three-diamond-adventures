@@ -87,7 +87,7 @@ export default function ActivityCard({
 
         <div className="relative z-20">
           <Button
-            href="/contact"
+            href={`/activities/${trek.id}`}
             variant="primary"
         
             className={`h-11! px-5! font-semibold! ${

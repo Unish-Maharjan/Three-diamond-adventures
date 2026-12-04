@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, TrendingUp } from "lucide-react";
+import { Clock, Star, TrendingUp } from "lucide-react";
 import Button from "@/components/ui/Button";
 
 export interface TrekCardProps {
@@ -13,6 +13,8 @@ export interface TrekCardProps {
   bookHref?: string;
   imageAlt?: string;
   bookingOpen?: boolean;
+  rating?: string | number;
+  reviews?: number;
 }
 
 export default function TrekCard({
@@ -25,6 +27,8 @@ export default function TrekCard({
   bookHref = "/booking",
   imageAlt,
   bookingOpen = false,
+  rating = "5.0",
+  reviews,
 }: TrekCardProps) {
   const stats = [
     { icon: TrendingUp, label: "Elevation", value: elevation },
@@ -84,14 +88,23 @@ export default function TrekCard({
           </p>
         )} */}
 
-        <h3 className="mt-1.5 line-clamp-1 font-oswald text-lg font-bold uppercase leading-tight tracking-tight text-primary">
-          <Link
-            href={href}
-            className="transition-colors hover:text-[#C6A76B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C6A76B]"
-          >
-            {title}
-          </Link>
-        </h3>
+        <div className="mt-1.5 flex items-center justify-between gap-2">
+          <h3 className="min-w-0 truncate font-oswald text-lg font-bold uppercase leading-tight tracking-tight text-primary">
+            <Link
+              href={href}
+              className="transition-colors hover:text-[#C6A76B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C6A76B]"
+            >
+              {title}
+            </Link>
+          </h3>
+          <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-semibold text-primary">
+            <Star aria-hidden="true" className="h-3.5 w-3.5 fill-secondary text-secondary" />
+            <span>{rating}</span>
+            {reviews !== undefined && (
+              <span className="font-normal text-slate-500">({reviews})</span>
+            )}
+          </span>
+        </div>
 
         <dl className="mt-3.5 grid grid-cols-2 divide-x divide-slate-200 border-y border-slate-200 py-2.5 text-center">
           {stats.map(({ icon: Icon, label, value }) => (

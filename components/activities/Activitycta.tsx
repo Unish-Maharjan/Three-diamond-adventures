@@ -1,41 +1,30 @@
-import Image from "next/image";
 import Button from "@/components/ui/Button";
 
-export default function AcitivityCta() {
+export default function ActivityCTA() {
   return (
     <section
-      aria-labelledby="final-cta-heading"
-      className="h-[64svh] min-h-96 px-[5%] py-6 sm:h-[74svh]  sm:py-8 lg:h-[80svh]"
+      aria-labelledby="activity-cta-heading"
+      className="bg-[#173F32] px-[5%] py-16 text-center text-[#F7F6EF] sm:py-20"
     >
-      <div className="relative mx-auto h-full max-w-[1920px] overflow-hidden rounded-xl">
-        <Image
-          src="/images/finalcta.webp"
-          alt="Snow-covered Himalayan peaks rising above the clouds"
-          fill
-          sizes="(min-width: 1920px) 1920px, 90vw"
-          className="object-cover object-top"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-linear-to-b from-black/35 via-black/15 to-black/30"
-        />
-
-        <div className="relative z-10 mx-auto flex h-full max-w-xl flex-col items-center px-5 pt-8 text-center text-white sm:pt-10 lg:pt-12">
-          <p className="text-xs font-medium uppercase tracking-wider sm:text-sm">
-            Explore with us
-          </p>
-          <h2
-            id="final-cta-heading"
-            className="mt-3 max-w-lg text-3xl font-semibold uppercase leading-tight tracking-tight drop-shadow-sm sm:text-4xl lg:text-5xl"
-          >
-            YOUR NEXT ADVENTURE AWAITS.
-          </h2>
+      <div className="mx-auto max-w-2xl">
+        <h2
+          id="activity-cta-heading"
+          className="font-oswald text-3xl font-bold uppercase tracking-tight sm:text-4xl lg:text-5xl"
+        >
+          Ready to Experience Nepal?
+        </h2>
+        <p className="mt-4 font-sans text-base leading-relaxed text-[#E9EDE3]/90 sm:text-lg">
+          Reserve your preferred dates with our local guides and let us handle
+          every detail on the ground.
+        </p>
+        <div className="mt-8">
           <Button
-            href="/contact"
+            href="/booking"
             variant="primary"
-            className="mt-8 border border-white hover:border-primary bg-[#173f32]!"
+            arrow
+            className="border border-[#C6A76B]! bg-[#C6A76B]! text-[#173F32]! hover:bg-[#F7F6EF]!"
           >
-            Explore with us
+            Book This Activity
           </Button>
         </div>
       </div>

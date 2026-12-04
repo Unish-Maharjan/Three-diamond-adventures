@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Calendar, Mountain, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Calendar, Mountain, ShieldCheck, Star } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import Button from "@/components/ui/Button";
@@ -17,8 +17,12 @@ export default function DetailsSidebar({
     <aside className="lg:col-span-4">
       <div className="divide-y divide-slate-200/80 border border-slate-200/80 bg-white shadow-xs lg:sticky lg:top-16">
         {/* 1. Trip Summary & Actions */}
-        <div className="p-4 sm:p-5">
-          <div className="flex items-baseline justify-between border-b border-slate-100 pb-3">
+        <div className="relative overflow-hidden p-4 sm:p-5">
+          <span className="pointer-events-none absolute top-4 -left-9 z-10 w-32 -rotate-45 bg-emerald-600 py-1 text-center font-sans text-[10px] font-semibold tracking-wide text-white">
+            Special Offer
+          </span>
+
+          <div className="flex items-baseline justify-between border-b border-slate-100 pb-3 pt-3">
             <div>
               <span className="font-sans text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Trip Summary
@@ -70,15 +74,24 @@ export default function DetailsSidebar({
             >
               Book Now
             </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              fullWidth
-              onClick={onOpenInquiry}
-              className="h-10! font-semibold!"
-            >
-              Inquire Now
-            </Button>
+          </div>
+
+          <div className="mt-4 border-t border-slate-100 pt-4">
+            <div className="flex items-center gap-1" aria-label="Rated 5 out of 5">
+              {Array.from({ length: 5 }, (_, index) => (
+                <Star
+                  key={index}
+                  aria-hidden="true"
+                  className="h-4 w-4 fill-[#C6A76B] text-[#C6A76B]"
+                />
+              ))}
+            </div>
+            <p className="mt-2 font-sans text-sm font-medium text-primary">
+              Everest Base Camp Trek, 14 Days
+            </p>
+            <p className="mt-0.5 font-sans text-xs text-slate-500">
+              5.0 / 5 (24 reviews)
+            </p>
           </div>
         </div>
 
