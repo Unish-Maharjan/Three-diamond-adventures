@@ -75,27 +75,27 @@ export const DESTINATIONS = [
   {
     name: "Everest Region",
     subtitle: "EBC, Gokyo Lakes & Three Passes",
-    image: "/home/product/product-4.jpg",
+    image: "/home/product/product-4.webp",
   },
   {
     name: "Annapurna Region",
     subtitle: "ABC Sanctuary, Circuit & Mardi Himal",
-    image: "/home/product/product-1.jpg",
+    image: "/home/product/product-1.webp",
   },
   {
     name: "Manaslu & Tsum",
     subtitle: "Larkya La Pass & Sacred Valleys",
-    image: "/about/ourstory/story-1.jpg",
+    image: "/about/ourstory/story-1.webp",
   },
   {
     name: "Upper Mustang",
     subtitle: "Lo Manthang & Forbidden Kingdom",
-    image: "/home/countries/nepal.jpg",
+    image: "/home/countries/nepal.webp",
   },
   {
     name: "High-Altitude Peaks",
     subtitle: "6000m–8000m Summit Expeditions",
-    image: "/home/product/product-2.jpg",
+    image: "/home/product/product-2.webp",
   },
   {
     name: "Adventure Activities",
