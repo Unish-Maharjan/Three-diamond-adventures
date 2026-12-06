@@ -181,7 +181,7 @@ export default function MobileNavDrawer({
             className="inline-flex items-center gap-2 transition-colors hover:text-[#C6A76B]"
           >
             <Phone aria-hidden="true" className="h-4 w-4" />
-            <span>+977 XXX-XXXXXXX</span>
+            <span>+977 9860107268</span>
           </a>
           <div className="flex items-center gap-4">
             {socialLinks.map(({ label, href, icon }) => (

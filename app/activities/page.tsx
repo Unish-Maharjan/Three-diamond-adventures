@@ -10,7 +10,7 @@ import AcitivityCta from "@/components/activities/Activitycta";
 
 export default function ActivitiesPage() {
   return (
-    <main className="w-full min-h-screen bg-[#F7F6EF]">
+    <main className="w-full min-h-screen bg-white">
       <ActivityHero />
       <ActivityIntro />
       <FeatureGrid/>

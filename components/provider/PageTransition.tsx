@@ -65,6 +65,9 @@ export default function PageTransition() {
       isTransitioning.current = true;
 
       const targetPath = `${url.pathname}${url.search}${url.hash}`;
+      overlay.style.backgroundColor = url.pathname.startsWith("/activities")
+        ? "#173F32"
+        : "";
 
       gsap.killTweensOf([overlay, logo]);
       const tl = gsap.timeline({

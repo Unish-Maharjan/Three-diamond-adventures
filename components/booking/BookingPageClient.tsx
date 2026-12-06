@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
+import BookingConfirmation from "./BookingConfirmation";
 import BookingForm from "./BookingForm";
 import BookingSummarySidebar from "./BookingSummarySidebar";
 import { BOOKING_ADDONS, BOOKING_TREKS, HOTEL_TIERS } from "./bookingData";
@@ -14,12 +15,14 @@ interface BookingPageClientProps {
 const STEPS = ["Package", "Participant info", "Review"];
 
 export default function BookingPageClient({ initialSlug }: BookingPageClientProps) {
+  const router = useRouter();
   const matchedTrek = BOOKING_TREKS.find((trek) => trek.slug === initialSlug) ?? BOOKING_TREKS[0];
   const [step, setStep] = useState(1);
   const [selectedSlug, setSelectedSlug] = useState(matchedTrek.slug);
   const [tripType, setTripType] = useState<"group" | "private">("private");
   const [departureDate, setDepartureDate] = useState("");
   const [travelers, setTravelers] = useState(1);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -39,40 +42,40 @@ export default function BookingPageClient({ initialSlug }: BookingPageClientProp
     );
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const addonNames = BOOKING_ADDONS
-      .filter((addon) => selectedAddons.includes(addon.id))
-      .map((addon) => addon.label);
-    const body = [
-      `Trek: ${activeTrek.title}`,
-      `Trip type: ${tripType === "private" ? "Private trip" : "Group departure"}`,
-      `Departure date: ${departureDate}`,
-      `Travelers: ${travelers}`,
-      `Name: ${fullName}`,
-      `Email: ${email}`,
-      `Phone: ${phone}`,
-      `Country: ${country}`,
-      `Passport number: ${passportNumber || "Not provided"}`,
-      `Emergency contact: ${emergencyContact || "Not provided"}`,
-      `Hotel: ${activeHotel.label}`,
-      `Extras: ${addonNames.length ? addonNames.join(", ") : "None"}`,
-      `Notes: ${specialNotes || "None"}`,
-    ].join("\n");
-    window.location.href = `mailto:booking@threediamondadventures.com?subject=${encodeURIComponent(`Booking request: ${activeTrek.title}`)}&body=${encodeURIComponent(body)}`;
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const randomCode = Math.floor(100000 + Math.random() * 900000);
+    setSubmittedRef(`TDA-${randomCode}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <div className="w-full bg-white">
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-        <>
-            <Link
-              href={`/trekking/${activeTrek.slug}`}
-              className="mb-6 inline-flex items-center gap-2 font-sans text-sm font-semibold text-primary transition-colors hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        {submittedRef ? (
+          <BookingConfirmation
+            referenceCode={submittedRef}
+            trek={activeTrek}
+            fullName={fullName}
+            email={email}
+            travelers={travelers}
+            tripType={tripType}
+            departureDate={departureDate}
+            grandTotal={activeTrek.pricePerPerson * travelers}
+            dueToday={0}
+            paymentMode="reserve"
+            onModify={() => setSubmittedRef(null)}
+          />
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={() => router.back()}
+              className="mb-6 inline-flex cursor-pointer items-center gap-2 font-sans text-sm font-semibold text-primary transition-colors hover:text-[#C6A76B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <span aria-hidden="true">←</span>
               Back to itinerary
-            </Link>
+            </button>
             <nav aria-label="Booking progress" className="mx-auto mb-8 flex max-w-3xl items-center">
               {STEPS.map((label, index) => {
                 const stepNumber = index + 1;
@@ -136,7 +139,8 @@ export default function BookingPageClient({ initialSlug }: BookingPageClientProp
                 departureDate={departureDate}
               />
             </div>
-        </>
+          </>
+        )}
       </section>
     </div>
   );

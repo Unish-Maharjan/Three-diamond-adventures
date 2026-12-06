@@ -1,30 +1,46 @@
+import Image from "next/image";
 import Button from "@/components/ui/Button";
+import { ACTIVITIES_DATA, type ActivityDetail } from "./activityData";
 
-export default function ActivityCTA() {
+export default function ActivityCTA({
+  activity = ACTIVITIES_DATA[0],
+}: {
+  activity?: ActivityDetail;
+}) {
   return (
     <section
       aria-labelledby="activity-cta-heading"
-      className="bg-[#173F32] px-[5%] py-16 text-center text-[#F7F6EF] sm:py-20"
+      className="h-[64svh] min-h-96 text-white sm:h-[74svh]  lg:h-[80svh]"
     >
-      <div className="mx-auto max-w-2xl">
-        <h2
-          id="activity-cta-heading"
-          className="font-oswald text-3xl font-bold uppercase tracking-tight sm:text-4xl lg:text-5xl"
-        >
-          Ready to Experience Nepal?
-        </h2>
-        <p className="mt-4 font-sans text-base leading-relaxed text-[#E9EDE3]/90 sm:text-lg">
-          Reserve your preferred dates with our local guides and let us handle
-          every detail on the ground.
-        </p>
-        <div className="mt-8">
+      <div className="relative h-full w-full overflow-hidden">
+        <Image
+          src={activity.heroImage}
+          alt={`${activity.title} in ${activity.location}`}
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-linear-to-b from-black/55 via-black/25 to-black/45"
+        />
+
+        <div className="relative z-10 mx-auto flex h-full max-w-xl flex-col items-center px-5 pt-8 text-center sm:pt-10 lg:pt-12">
+          <p className="text-xs font-medium uppercase tracking-wider sm:text-sm">
+            Explore with us
+          </p>
+          <h2
+            id="activity-cta-heading"
+            className="mt-3 max-w-lg text-3xl font-semibold uppercase leading-tight tracking-tight drop-shadow-sm sm:text-4xl lg:text-5xl"
+          >
+            {activity.title} is waiting for you
+          </h2>
           <Button
             href="/booking"
-            variant="primary"
-            arrow
-            className="border border-[#C6A76B]! bg-[#C6A76B]! text-[#173F32]! hover:bg-[#F7F6EF]!"
+            variant="green"
+            className="mt-8"
           >
-            Book This Activity
+            Book The Activity
           </Button>
         </div>
       </div>

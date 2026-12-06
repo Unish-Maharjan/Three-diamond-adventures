@@ -29,9 +29,9 @@ export default function ImageDivider({
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
           ".divider-parallax",
-          { yPercent: -10 },
+          { yPercent: -30 },
           {
-            yPercent: 10,
+            yPercent: 30,
             ease: "none",
             scrollTrigger: {
               trigger: containerRef.current,

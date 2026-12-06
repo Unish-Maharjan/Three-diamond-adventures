@@ -12,7 +12,7 @@ export default function ActivityGallery({
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   return (
-    <section aria-labelledby="activity-gallery-heading">
+    <section id="gallery" aria-labelledby="activity-gallery-heading" className="scroll-mt-24">
       <h2
         id="activity-gallery-heading"
         className="font-oswald text-3xl font-bold uppercase tracking-tight text-[#173F32] sm:text-4xl"
@@ -26,7 +26,7 @@ export default function ActivityGallery({
             key={image.src}
             type="button"
             onClick={() => setSelectedIndex(index)}
-            className={`group relative overflow-hidden bg-[#E9EDE3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#173F32] ${
+            className={`group relative overflow-hidden bg-[#E9EDE3]  ${
               index === 0 ? "aspect-[16/10] sm:col-span-2" : "aspect-[4/3]"
             }`}
           >

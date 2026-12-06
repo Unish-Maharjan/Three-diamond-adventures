@@ -129,7 +129,7 @@ export default function TrekDetails() {
                   <Star
                     key={index}
                     aria-hidden="true"
-                    className="h-4 w-4 fill-none text-amber-500"
+                    className="h-4 w-4 fill-none text-[#fdbe01]"
                     strokeWidth={1.8}
                   />
                 ))}
@@ -150,7 +150,7 @@ export default function TrekDetails() {
       </div>
 
       {/* Sticky section navigation */}
-      <div className="sticky top-0 z-30 border-b border-slate-200 bg-slate-50">
+      <div className="sticky top-0 z-20 border-b border-slate-200 bg-slate-50">
         <nav
           aria-label="Trek sections"
           className="no-scrollbar mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-1.5 sm:px-6 lg:px-8"

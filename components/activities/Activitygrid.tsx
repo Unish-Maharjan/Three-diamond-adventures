@@ -28,7 +28,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     description:
       "Navigate exciting white-water rapids through scenic river gorges, surrounded by the beautiful landscapes of central Nepal.",
     attractions: ["White-Water Rapids", "Scenic River Gorge"],
-    href: "/trekking/trishuli-rafting",
+    href: "/activities/trishuli-rafting",
   },
   {
     id: "kushma-bungee",
@@ -39,7 +39,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     description:
       "Experience a spectacular bungee adventure above the Kali Gandaki Gorge, surrounded by dramatic cliffs and breathtaking scenery.",
     attractions: ["Kali Gandaki Gorge", "Suspension Bridge"],
-    href: "/trekking/kushma-bungee",
+    href: "/activities/kushma-bungee",
   },
   {
     id: "chitwan-safari",
@@ -50,7 +50,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     description:
       "Explore lush forests and open grasslands while discovering the remarkable wildlife and natural beauty of Chitwan National Park.",
     attractions: ["One-Horned Rhinoceros", "Rapti River Canoeing"],
-    href: "/trekking/chitwan-safari",
+    href: "/activities/chitwan-safari",
   },
   {
     id: "sarangkot-paragliding",
@@ -61,7 +61,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     description:
       "Soar above Pokhara Valley and enjoy sweeping views of Phewa Lake, green hills and the magnificent Annapurna mountain range.",
     attractions: ["Phewa Lake Views", "Annapurna Mountain Range"],
-    href: "/trekking/sarangkot-paragliding",
+    href: "/activities/sarangkot-paragliding",
   },
   {
     id: "bhotekoshi-rafting",
@@ -72,7 +72,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     description:
       "Discover the rugged beauty of the Bhote Koshi as the river winds through steep mountain gorges and scenic landscapes.",
     attractions: ["Mountain River Gorges", "Riverside Camping"],
-    href: "/trekking/bhotekoshi-rafting",
+    href: "/activities/bhotekoshi-rafting",
   },
   {
     id: "bardia-wilderness",
@@ -83,7 +83,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     description:
       "Discover the wilderness of Bardia through its rich forests, river landscapes and diverse wildlife habitats.",
     attractions: ["Bengal Tiger Habitat", "Karnali River"],
-    href: "/trekking/bardia-wilderness",
+    href: "/activities/bardia-wilderness",
   },
   {
     id: "bhotekoshi-bungee",
@@ -94,7 +94,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     description:
       "Take in the dramatic landscapes of the Bhote Koshi Valley with an unforgettable gorge-side bungee experience.",
     attractions: ["Bhote Koshi Gorge", "Suspension Bridge"],
-    href: "/trekking/bhotekoshi-bungee",
+    href: "/activities/bhotekoshi-bungee",
   },
   {
     id: "pokhara-thermal-soar",
@@ -105,7 +105,7 @@ const ACTIVITY_PACKAGES: TrekkingPackage[] = [
     description:
       "Take in panoramic Himalayan views while gliding above Pokhara's beautiful valley, surrounded by mountain peaks and green hills.",
     attractions: ["Machhapuchhre Views", "Pokhara Valley"],
-    href: "/trekking/pokhara-thermal-soar",
+    href: "/activities/pokhara-thermal-soar",
   },
 ];
 
@@ -123,7 +123,7 @@ export default function Activitygrid() {
   return (
     <section
       aria-label="Explore Adventure Activities"
-      className="mx-auto max-w-[1920px] bg-[#F7F6EF] px-[5%] py-14 sm:py-18 md:py-24"
+      className="mx-auto max-w-[1920px] bg-white px-[5%] py-14 sm:py-18 md:py-24"
     >
       <div className="mb-12">
         <SectionHeading
@@ -149,7 +149,7 @@ export default function Activitygrid() {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setSelectedCategory(category)}
-                className={`shrink-0 rounded-none px-4 py-2 font-sans text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A76B] sm:text-[13px] ${
+                className={`shrink-0 rounded-none px-4 py-2 font-sans text-xs font-semibold transition-colors sm:text-[13px] ${
                   isActive
                     ? "border border-[#173F32] bg-[#173F32] text-[#F7F6EF]"
                     : "border border-[#A8B99A]/60 bg-[#F7F6EF] text-[#315C45] hover:border-[#315C45] hover:bg-[#E9EDE3]/70 hover:text-[#173F32]"

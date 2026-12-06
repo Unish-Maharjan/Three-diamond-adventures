@@ -18,11 +18,11 @@ export default function DetailsSidebar({
       <div className="divide-y divide-slate-200/80 border border-slate-200/80 bg-white shadow-xs lg:sticky lg:top-16">
         {/* 1. Trip Summary & Actions */}
         <div className="relative overflow-hidden p-4 sm:p-5">
-          <span className="pointer-events-none absolute top-4 -left-9 z-10 w-32 -rotate-45 bg-emerald-600 py-1 text-center font-sans text-[10px] font-semibold tracking-wide text-white">
+          <span className="pointer-events-none absolute top-4 -left-9 z-10 w-32 -rotate-45 bg-emerald-500 py-1 text-center font-sans text-[10px] font-semibold tracking-wide text-white">
             Special Offer
           </span>
 
-          <div className="flex items-baseline justify-between border-b border-slate-100 pb-3 pt-3">
+          <div className="flex items-baseline justify-between border-b border-slate-100 pb-3 pt-7">
             <div>
               <span className="font-sans text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Trip Summary
@@ -82,7 +82,7 @@ export default function DetailsSidebar({
                 <Star
                   key={index}
                   aria-hidden="true"
-                  className="h-4 w-4 fill-[#C6A76B] text-[#C6A76B]"
+                  className="h-4 w-4 fill-[#fdbe01] text-[#fdbe01]"
                 />
               ))}
             </div>

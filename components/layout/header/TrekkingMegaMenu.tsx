@@ -21,7 +21,7 @@ const getMenuRowClass = (
   activeBold = "font-semibold",
   inactiveWeight = "font-medium",
 ) =>
-  `flex items-center justify-between gap-3 rounded-none px-4 py-2.5 text-sm transition-colors ${
+  `flex items-center justify-between gap-3 rounded-none px-4 py-2.5 text-sm transition-all duration-300 ease-out ${
     isActive
       ? `bg-white/12 ${activeBold} text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]`
       : `${inactiveWeight} text-white/75 hover:bg-white/6 hover:text-white`

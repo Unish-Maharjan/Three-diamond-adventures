@@ -157,7 +157,7 @@ function BlogCard({ post }: { post: BlogPost }) {
 export default function Bloggrid() {
   return (
     <section aria-label="Blog" className="w-full bg-white py-16 sm:py-14 lg:py-16">
-      <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1920px] space-y-12 px-[5%]">
         <SectionHeading
           title="Our Blog"
           subtitle="Stories, tips, and travel guides from the mountains to the valleys."

@@ -98,7 +98,7 @@ export default function TrekCard({
             </Link>
           </h3>
           <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-semibold text-primary">
-            <Star aria-hidden="true" className="h-3.5 w-3.5 fill-secondary text-secondary" />
+            <Star aria-hidden="true" className="h-3.5 w-3.5 fill-[#fdbe01] text-[#fdbe01]" />
             <span>{rating}</span>
             {reviews !== undefined && (
               <span className="font-normal text-slate-500">({reviews})</span>

@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Button from "@/components/ui/Button";
 
 const FRAME_COUNT = 103;
 const FRAME_PATH = "/about/frames/ezgif-frame-";
 const EASE = 0.12;
+const MAX_DPR = 1.5; // 2x makes the canvas ~78% bigger for little visible gain
+const CONCURRENCY = 4; // frames fetched/decoded at the same time
+const FOCUS_Y = 0.55; // same vertical focus as before
 
 const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
@@ -24,60 +26,69 @@ export default function Clouds({ className = "" }: CloudsProps) {
     if (!container || !canvas || !ctx) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const frames: (HTMLImageElement | null)[] = new Array(FRAME_COUNT).fill(null);
+    // Phones get every 2nd frame: half the memory/network, still smooth
+    const step = window.matchMedia("(max-width: 767px)").matches ? 2 : 1;
+    const count = Math.ceil(FRAME_COUNT / step);
+
+    // Frames are stored already cropped + resized to the canvas size,
+    // so drawing is a cheap 1:1 blit instead of a big scaled drawImage.
+    const frames: (ImageBitmap | null)[] = new Array(count).fill(null);
+
     let disposed = false;
     let raf = 0;
     let last = 0;
+    let visible = false;
+    let started = false;
+    let generation = 0; // invalidates in-flight loads after a resize
+    let drawn = -1;
+    let cw = 0;
+    let ch = 0;
+    let srcW = 0;
+    let srcH = 0;
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
 
-    const findFrame = (i: number) => {
-      for (let k = i; k >= 0; k--) if (frames[k]) return frames[k];
-      for (let k = i + 1; k < FRAME_COUNT; k++) if (frames[k]) return frames[k];
-      return null;
+    const frameUrl = (i: number) =>
+      `${FRAME_PATH}${String(i * step + 1).padStart(3, "0")}.webp`;
+
+    const currentIdx = () => Math.round(current * (count - 1));
+
+    const draw = () => {
+      const idx = currentIdx();
+      if (idx === drawn) return;
+      let bmp = frames[idx];
+      if (!bmp) {
+        // nearest loaded frame as a fallback while the exact one loads
+        for (let d = 1; d < count && !bmp; d++) {
+          bmp = frames[idx - d] ?? frames[idx + d] ?? null;
+        }
+        if (!bmp) return;
+        ctx.drawImage(bmp, 0, 0);
+        return; // leave `drawn` unset so the exact frame is drawn once it arrives
+      }
+      ctx.drawImage(bmp, 0, 0);
+      drawn = idx;
     };
 
-    const drawCover = (img: HTMLImageElement, alpha: number) => {
-      const { width, height } = canvas;
-      if (!width || !height || !img.naturalWidth || !img.naturalHeight) return;
-      const scale = Math.max(width / img.naturalWidth, height / img.naturalHeight);
-      const w = img.naturalWidth * scale;
-      const h = img.naturalHeight * scale;
-      ctx.globalAlpha = alpha;
-      // Focus slightly lower than center (55%) to showcase both the snow peaks and swirling clouds
-      ctx.drawImage(img, (width - w) * 0.5, (height - h) * 0.55, w, h);
-    };
-
-    const render = (pos: number) => {
-      const base = Math.floor(pos);
-      const mix = pos - base;
-      const a = findFrame(base);
-      if (!a) return;
-      drawCover(a, 1);
-      const b = frames[base + 1];
-      if (b && mix > 0.01) drawCover(b, mix);
-      ctx.globalAlpha = 1;
-    };
-
-    // Progress runs 0 -> 1 as the divider travels from bottom edge to top edge of the viewport
-    const getTarget = () => {
+    // ---- scroll progress (0 -> 1 as the section travels through the viewport) ----
+    const computeTarget = () => {
       if (reducedMotion) return 0;
       const rect = container.getBoundingClientRect();
-      const totalTravel = window.innerHeight + rect.height;
-      return totalTravel > 0 ? clamp((window.innerHeight - rect.top) / totalTravel) : 0;
+      const total = window.innerHeight + rect.height;
+      return total > 0 ? clamp((window.innerHeight - rect.top) / total) : 0;
     };
 
-    let target = getTarget();
+    let target = computeTarget();
     let current = target;
 
     const tick = (now: number) => {
       const dt = last ? Math.min(now - last, 50) : 16.7;
       last = now;
 
-      target = getTarget();
       const k = 1 - Math.pow(1 - EASE, dt / 16.7);
       current += (target - current) * k;
-      if (Math.abs(target - current) < 0.00005) current = target;
+      if (Math.abs(target - current) < 0.0005) current = target;
 
-      render(current * (FRAME_COUNT - 1));
+      draw();
 
       if (current === target) {
         raf = 0;
@@ -87,50 +98,124 @@ export default function Clouds({ className = "" }: CloudsProps) {
       }
     };
 
-    const start = () => {
-      if (!reducedMotion && !raf) raf = requestAnimationFrame(tick);
+    const onScroll = () => {
+      if (!visible || reducedMotion) return;
+      target = computeTarget(); // one layout read per scroll event, not per frame
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    // ---- loading ----
+    const load = async () => {
+      const gen = ++generation;
+      frames.forEach((b) => b?.close());
+      frames.fill(null);
+      drawn = -1;
+      if (!cw || !ch) return;
+
+      try {
+        if (!srcW) {
+          // probe the native frame size once
+          const probe = await createImageBitmap(await (await fetch(frameUrl(0))).blob());
+          srcW = probe.width;
+          srcH = probe.height;
+          probe.close();
+        }
+        if (gen !== generation || disposed) return;
+
+        // "cover" crop: only decode the part of the frame that is actually visible
+        const scale = Math.max(cw / srcW, ch / srcH);
+        const sw = Math.min(srcW, Math.round(cw / scale));
+        const sh = Math.min(srcH, Math.round(ch / scale));
+        const sx = Math.round((srcW - sw) * 0.5);
+        const sy = Math.round((srcH - sh) * FOCUS_Y);
+
+        const startIdx = currentIdx();
+        const queue = reducedMotion
+          ? [0]
+          : Array.from({ length: count }, (_, i) => i).sort(
+              (a, b) => Math.abs(a - startIdx) - Math.abs(b - startIdx),
+            );
+
+        const worker = async () => {
+          while (queue.length && gen === generation && !disposed) {
+            const i = queue.shift()!;
+            try {
+              const blob = await (await fetch(frameUrl(i))).blob();
+              if (gen !== generation || disposed) return;
+              const bmp = await createImageBitmap(blob, sx, sy, sw, sh, {
+                resizeWidth: cw,
+                resizeHeight: ch,
+                resizeQuality: "medium",
+              });
+              if (gen !== generation || disposed) {
+                bmp.close();
+                return;
+              }
+              frames[i] = bmp;
+              if (drawn === -1 || i === currentIdx()) {
+                drawn = -1;
+                draw();
+              }
+            } catch {
+              /* skip a failed frame; nearest-frame fallback covers it */
+            }
+          }
+        };
+
+        await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+      } catch {
+        /* probe failed: leave the canvas blank (white background) */
+      }
+    };
+
+    // ---- sizing ----
+    const setSize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      const r = canvas.getBoundingClientRect();
+      const w = Math.round(r.width * dpr);
+      const h = Math.round(r.height * dpr);
+      if (!w || !h || (w === cw && h === ch)) return false;
+      cw = w;
+      ch = h;
+      canvas.width = w;
+      canvas.height = h;
+      return true;
     };
 
     const ro = new ResizeObserver(() => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const r = canvas.getBoundingClientRect();
-      canvas.width = Math.round(r.width * dpr);
-      canvas.height = Math.round(r.height * dpr);
-      ctx.imageSmoothingQuality = "high";
-      render(current * (FRAME_COUNT - 1));
+      if (!setSize() || !started) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(load, 250); // debounce re-decode at the new size
     });
     ro.observe(canvas);
+    setSize();
 
-    // Load frames outward from the current scroll position for instant first paint
-    const startIndex = Math.round(current * (FRAME_COUNT - 1));
-    const order = reducedMotion
-      ? [0]
-      : Array.from({ length: FRAME_COUNT }, (_, i) => i).sort(
-          (a, b) => Math.abs(a - startIndex) - Math.abs(b - startIndex),
-        );
+    // Only load frames / react to scroll once the section is near the viewport
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !started) {
+          started = true;
+          target = computeTarget();
+          current = target;
+          load();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(container);
 
-    order.forEach((i) => {
-      const img = new Image();
-      img.decoding = "async";
-      img.src = `${FRAME_PATH}${String(i + 1).padStart(3, "0")}.webp`;
-      img
-        .decode()
-        .then(() => {
-          if (disposed) return;
-          frames[i] = img;
-          const pos = current * (FRAME_COUNT - 1);
-          if (Math.abs(i - pos) <= 1 || reducedMotion) render(pos);
-        })
-        .catch(() => {});
-    });
-
-    window.addEventListener("scroll", start, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       disposed = true;
+      generation++;
+      clearTimeout(resizeTimer);
       cancelAnimationFrame(raf);
       ro.disconnect();
-      window.removeEventListener("scroll", start);
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      frames.forEach((b) => b?.close());
     };
   }, []);
 
@@ -139,9 +224,9 @@ export default function Clouds({ className = "" }: CloudsProps) {
       ref={containerRef}
       className={`relative w-full h-90 sm:h-100 md:h-110 lg:h-120 overflow-hidden bg-white ${className}`}
     >
-      {/* Scroll-scrubbed cloud timelapse canvas with vertical alpha fade matching ImageDivider */}
+      {/* Scroll-scrubbed cloud timelapse canvas */}
       <div aria-hidden="true" className="relative h-full w-full">
-        <canvas ref={canvasRef} className="block h-full w-full " />
+        <canvas ref={canvasRef} className="block h-full w-full" />
       </div>
 
       {/* Top seamless blend into the section above */}
@@ -149,32 +234,6 @@ export default function Clouds({ className = "" }: CloudsProps) {
 
       {/* Bottom seamless blend into the section below */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/50 to-transparent sm:h-32 md:h-44" />
-
-      {/* Centered text and button */}
-      <div className="absolute inset-0 z-10 flex items-center justify-center px-6">
-        {/* Soft shade so the white text stays readable over the clouds */}
-        {/* <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-radial from-black/60 via-black/15 to-transparent to-70%"
-        /> */}
-
-        {/* <div className="relative flex max-w-2xl flex-col items-center text-center">
-          <h2 className="font-oswald text-3xl font-bold uppercase tracking-tight text-white drop-shadow-md sm:text-4xl md:text-5xl">
-            Above the Clouds
-          </h2>
-          <p className="mt-3 max-w-md text-sm text-white drop-shadow-md sm:text-base">
-            Follow Himalayan trails to the places where the sky begins.
-          </p>
-          <Button
-            href="/contact"
-            variant="primary"
-            size="sm"
-            className="mt-6 h-11! px-8!"
-          >
-            Plan Your Trek
-          </Button>
-        </div> */}
-      </div>
     </div>
   );
 }

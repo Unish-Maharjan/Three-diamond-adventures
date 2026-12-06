@@ -90,7 +90,7 @@ export default function ContactSection() {
                   href="tel:+9779860107268"
                   className="transition-colors hover:text-white"
                 >
-                  +977 9865539323
+                  +977 9860107268
                 </a>
               </li>
             </ul>

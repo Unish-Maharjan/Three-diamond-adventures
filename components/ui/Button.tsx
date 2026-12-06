@@ -41,7 +41,8 @@ export type ButtonVariant =
   | "secondary" // Snow fill, navy border, navy sweep on hover.
   | "outline" // Quiet navy hairline, soft tint on hover. For light backgrounds.
   | "light" // Snow fill, gold sweep on hover. For dark backgrounds / hero images.
-  | "outline-light"; // Snow hairline, soft tint on hover. For dark backgrounds.
+  | "outline-light" // Snow hairline, soft tint on hover. For dark backgrounds.
+  | "green"; // Forest green fill for activity pages.
 
 export type ButtonSize = "sm" | "md" | "lg";
 
@@ -88,7 +89,7 @@ const BASE = [
   "font-[family-name:var(--font-inter,Inter,system-ui,sans-serif)] font-medium tracking-[0.02em]",
   // Smooth hover lift + press, calm easing
   `transition-all duration-300 ${EASE}`,
-  "hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
+  "active:translate-y-0 active:scale-[0.98]",
   // Keyboard focus
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
   // Reduced motion: keep color changes, drop movement
@@ -101,7 +102,6 @@ const VARIANTS: Record<ButtonVariant, { root: string; sweep: string }> = {
     root: [
       "border-[#013F77] bg-[#013F77] text-[#F8FAFC]",
       "hover:border hover:text-primary",
-      "focus-visible:ring-[#013F77] focus-visible:ring-offset-[#F8FAFC]",
       "hover:border hover:border-primary",
     ].join(" "),
     sweep: "bg-white",
@@ -148,6 +148,16 @@ const VARIANTS: Record<ButtonVariant, { root: string; sweep: string }> = {
       "focus-visible:ring-[#C6A76B] focus-visible:ring-offset-[#013F77]",
     ].join(" "),
     sweep: "bg-[#F8FAFC]/10",
+  },
+  green: {
+    root: [
+      "border-[#173F32] bg-[#173F32] text-[#F7F6EF]",
+      "hover:border-2",
+      "hover:border-[#173F32]",
+      "hover:text-[#173F32]",
+      "focus-visible:ring-[#173F32] focus-visible:ring-offset-[#F7F6EF]",
+    ].join(" "),
+    sweep: "bg-white",
   },
 };
 

@@ -75,7 +75,7 @@ export default function DetailsFaqAndReviews() {
           <p className="flex items-center gap-1.5 font-sans text-sm text-slate-500">
             <Star
               aria-hidden="true"
-              className="h-4 w-4 fill-secondary text-[#C6A76B]"
+              className="h-4 w-4 fill-[#fdbe01] text-[#fdbe01]"
             />
             <span className="font-semibold text-primary">4.9 out of 5</span>
             <span>from 128 reviews</span>

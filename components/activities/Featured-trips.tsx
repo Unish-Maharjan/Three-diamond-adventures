@@ -55,7 +55,7 @@ export default function FeatureGrid() {
             className="group relative block aspect-7/10 overflow-hidden
              bg-[#173F32] text-[#F7F6EF] focus-visible:outline-none"
           >
-            <Image
+            <Image 
               src={image}
               alt={title}
               fill

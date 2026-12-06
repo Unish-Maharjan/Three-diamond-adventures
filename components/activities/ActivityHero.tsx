@@ -14,11 +14,15 @@ export default function ActivityHero({ activity }: { activity: ActivityDetail })
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center"
+        className="object-cover object-top"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-b from-[#0D281F]/50 via-[#173F32]/30 to-[#0D281F]/90"
+        className="absolute inset-0 bg-linear-to-b from-[#0D281F]/80 via-[#173F32]/35 via-45% to-[#0D281F]/90"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-r from-[#0D281F]/65 via-[#173F32]/25 via-55% to-transparent"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-[5%] pt-32 pb-14 sm:pb-18">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calendar, Clock, Compass, MapPin, Minus, Plus } from "lucide-react";
+import { Calendar, Clock, Compass, MapPin, Minus, Plus, Star } from "lucide-react";
 import Button from "@/components/ui/Button";
 import type { ActivityDetail } from "./activityData";
 
@@ -14,8 +14,12 @@ export default function ActivityCostSidebar({
 
   return (
     <aside className="lg:col-span-4">
-      <div className="border border-[#A8B99A]/60 bg-[#E9EDE3] p-6 sm:p-7 lg:sticky lg:top-24">
-        <div className="border-b border-[#A8B99A]/50 pb-5">
+      <div className="relative overflow-hidden border border-[#A8B99A]/60 bg-[#E9EDE3] p-6 sm:p-7 lg:sticky lg:top-24">
+        <span className="pointer-events-none absolute top-4 -left-9 z-10 w-32 -rotate-45 bg-[#173F32] py-1 text-center font-sans text-[10px] font-semibold tracking-wide text-[#F7F6EF]">
+          Special Offer
+        </span>
+
+        <div className="border-b border-[#A8B99A]/50 pt-3 pb-5">
           <div className="flex items-baseline gap-2">
             <span className="font-oswald text-4xl font-bold text-[#173F32]">
               {activity.pricePerPerson}
@@ -94,18 +98,29 @@ export default function ActivityCostSidebar({
             variant="primary"
             fullWidth
             arrow
-            className="h-11! border-[#173F32]! bg-[#173F32]! text-[#F7F6EF]! hover:border-[#315C45]! hover:bg-[#315C45]!"
+            className="h-11! border-[#173F32]! bg-[#173F32]! hover:text-[#173F32]!
+             text-[#F7F6EF]! hover:border-[#315C45]! hover:bg-[#315C45]!"
           >
             Book Now
           </Button>
-          <Button
-            href="/contact"
-            variant="secondary"
-            fullWidth
-            className="h-11! border-[#315C45]! bg-transparent! text-[#173F32]! hover:bg-[#173F32]/10!"
-          >
-            Inquire Now
-          </Button>
+        </div>
+
+        <div className="mt-5 border-t border-[#A8B99A]/50 pt-4">
+          <div className="flex items-center gap-1" aria-label="Rated 5 out of 5">
+            {Array.from({ length: 5 }, (_, index) => (
+              <Star
+                key={index}
+                aria-hidden="true"
+                className="h-4 w-4 fill-[#fdbe01] text-[#fdbe01]"
+              />
+            ))}
+          </div>
+          <p className="mt-2 font-sans text-sm font-medium text-[#173F32]">
+            {activity.title}, {activity.duration}
+          </p>
+          <p className="mt-0.5 font-sans text-xs text-[#315C45]">
+            5.0 / 5 (24 reviews)
+          </p>
         </div>
       </div>
     </aside>

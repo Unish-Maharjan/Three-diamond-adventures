@@ -13,6 +13,7 @@ import {
 import {
   faFacebook,
   faInstagram,
+  faTiktok,
   faWhatsapp,
 } from "@fortawesome/free-brands-svg-icons";
 import { leftNavGroups, rightNavLinks } from "./header/navData";
@@ -28,6 +29,7 @@ const navigationLinks = rightNavLinks;
 const socialLinks = [
   { label: "WhatsApp", href: "https://wa.me/9779865539323", icon: faWhatsapp },
   { label: "Instagram", href: "https://www.instagram.com/threediamondadventurespvtltd/", icon: faInstagram },
+  { label: "TikTok", href: "https://www.tiktok.com/@threediamondsdventures", icon: faTiktok },
   { label: "Facebook", href: "https://www.facebook.com/skylinetrekkingpvtltd", icon: faFacebook },
 ];
 
@@ -223,7 +225,7 @@ export default function Footer() {
         <Image
           src={
             isActivitiesPage
-              ? "/images/activities-footer.webp"
+              ? "/images/activity-footer.webp"
               : "/home/footer (2).webp"
           }
           alt=""

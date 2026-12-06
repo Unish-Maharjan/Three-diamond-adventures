@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
-  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Minus,
@@ -154,14 +152,15 @@ export default function DatesAvailability() {
           >
             Departures
           </h2>
-          <Link
+          <Button
             href="/bookings"
-            className="inline-flex items-center gap-2 bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
+            variant="primary"
+            size="sm"
+            arrow
           >
             <UserRound aria-hidden="true" className="h-4 w-4" />
             Private trip
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Link>
+          </Button>
         </div>
 
         {/* Selected dates summary */}

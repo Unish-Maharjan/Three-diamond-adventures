@@ -5,14 +5,14 @@ export default function Finalcta() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="h-[64svh] min-h-96 px-[5%] py-6 sm:h-[74svh]  sm:py-8 lg:h-[80svh]"
+      className="h-[64svh] min-h-96 py-6 sm:h-[74svh] sm:py-8 lg:h-[80svh]"
     >
-      <div className="relative mx-auto h-full max-w-[1920px] overflow-hidden rounded-xl">
+      <div className="relative h-full w-full overflow-hidden">
         <Image
           src="/home/cta/final.webp"
           alt="Snow-covered Himalayan peaks rising above the clouds"
           fill
-          sizes="(min-width: 1920px) 1920px, 90vw"
+          sizes="100vw"
           className="object-cover object-top"
         />
         <div

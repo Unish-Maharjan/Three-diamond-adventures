@@ -54,7 +54,7 @@ export default function GeneralEnquiryForm({
             id="gen-phone"
             type="tel"
             required
-            placeholder="+977 9987654321"
+            placeholder="+977 9860107268"
             className={inputClass}
           />
         </div>

@@ -8,7 +8,7 @@ export default function ActivityOverview({
   activity: ActivityDetail;
 }) {
   return (
-    <section aria-labelledby="activity-overview-heading" className="space-y-8">
+    <section id="overview" aria-labelledby="activity-overview-heading" className="scroll-mt-24 space-y-8">
       <div>
         <h2
           id="activity-overview-heading"

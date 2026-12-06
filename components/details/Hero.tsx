@@ -1,42 +1,51 @@
-"use client";
-
 import Image from "next/image";
-import { useRef } from "react";
-
+import { Clock, Compass, MapPin } from "lucide-react";
 
 export default function Detailhero() {
-  const container = useRef<HTMLElement>(null);
-
-
   return (
     <section
-      ref={container}
-      aria-label="About Three Diamond Adventures"
-      className="relative h-svh min-h-[520px] max-h-230 w-full overflow-hidden bg-slate-900 text-white"
+      aria-label="Everest Base Camp Trek"
+      className="relative flex min-h-[72svh] w-full items-end overflow-hidden bg-slate-900 text-white"
     >
-      {/* Background image */}
-      <div className="hero-bg absolute inset-0 z-0">
-        <Image
-          src="/home/hero/image.webp"
-          alt="Snow-capped Himalayan mountain range under a deep teal morning sky"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-black/30 via-55% to-black/85"
-        />
-      </div>
+      <Image
+        src="/home/hero/image.webp"
+        alt="Snow-capped Himalayan mountain range under a deep teal morning sky"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-b from-slate-950/80 via-slate-950/35 via-45% to-slate-950/90"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-r from-slate-950/65 via-slate-950/25 via-55% to-transparent"
+      />
 
-      {/* Text positioned clearly above the cloud transition */}
-      <div className="relative z-30 mx-auto flex h-full max-w-[1920px] items-end justify-center px-[5%] pb-24 sm:pb-32 md:pb-36 lg:pb-44">
-        <div className="hero-copy w-full text-center">
-          <h1 className="mx-auto max-w-[20ch] font-oswald text-4xl font-bold uppercase leading-[0.98] tracking-tight text-white drop-shadow sm:text-5xl lg:text-[60px]">
-            <span className="block">Everest</span>
-            <span className="mt-1 block">Base Camp</span>
-          </h1>
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-[5%] pt-32 pb-14 sm:pb-18">
+        <h1 className="max-w-3xl font-oswald text-4xl font-bold uppercase leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          Everest Base Camp Trek
+        </h1>
+        <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-white/90 sm:text-lg">
+          Journey through Sherpa villages, ancient monasteries, and dramatic
+          high-altitude valleys to the foot of the world&apos;s highest peak.
+        </p>
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-sm text-white/90">
+          <span className="inline-flex items-center gap-2">
+            <MapPin aria-hidden="true" className="h-4 w-4 text-[#C6A76B]" />
+            Khumbu, Nepal
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <Clock aria-hidden="true" className="h-4 w-4 text-[#C6A76B]" />
+            14 Days
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <Compass aria-hidden="true" className="h-4 w-4 text-[#C6A76B]" />
+            Moderate – Challenging
+          </span>
         </div>
       </div>
     </section>
