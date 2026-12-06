@@ -5,7 +5,7 @@ export default function Finalcta() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="h-[64svh] min-h-96 py-6 sm:h-[74svh] sm:py-8 lg:h-[80svh]"
+      className="h-[64svh] min-h-96  sm:h-[74svh] lg:h-[80svh]"
     >
       <div className="relative h-full w-full overflow-hidden">
         <Image
